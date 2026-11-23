@@ -1,0 +1,6535 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "swipeui",
+  "homepage": "https://swipeui.app",
+  "items": [
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "In-flow disclosure with explicit expanded state and no hidden focusable children.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "booking",
+          "preparation"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/accordion/use-accordion-disclosure.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-accordion-disclosure.ts"
+        },
+        {
+          "path": "registry/free/ui/accordion/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Compact or detailed wrapping status with independent pill/cross controls and a pushing banner.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/feedback-core",
+        "@swipeui/dialog",
+        "@swipeui/pressable"
+      ],
+      "meta": {
+        "version": "3.2.1",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "basic",
+          "real-world",
+          "compact",
+          "tinted",
+          "outline",
+          "accent",
+          "banner",
+          "dialog"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/alert/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "animated-counter",
+      "type": "registry:ui",
+      "title": "Animated counter",
+      "description": "UI-thread numeric interpolation with serializable locale formatting and final-value accessibility.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion",
+        "@swipeui/cn"
+      ],
+      "meta": {
+        "version": "1.1.1",
+        "releasedAt": "2026-11-15",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "integer",
+          "decimal",
+          "currency"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/animated-counter/counter-format.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/counter-format.ts"
+        },
+        {
+          "path": "registry/free/ui/animated-counter/animated-counter.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/animated-counter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A round photo with an initials fallback when there's no image or it fails to load.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "1.1.2",
+        "releasedAt": "2026-11-14",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "photos",
+          "presence",
+          "fallback",
+          "group"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/avatar/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A compact status or count label with semantic tones.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "3.1.0",
+        "releasedAt": "2026-11-13",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "secondary",
+          "outline",
+          "destructive",
+          "success",
+          "warning",
+          "info"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/badge/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "billing-toggle",
+      "type": "registry:ui",
+      "title": "Billing toggle",
+      "description": "A paywall footer: plan cards side by side with a gliding ring and corner check, savings that turn into the amount, a button that follows the plan, and Restore · Terms · Privacy.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/selection-core",
+        "@swipeui/text",
+        "@swipeui/use-async-action",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "pricing",
+          "three-plans",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/billing-toggle/billing-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/billing-toggle.tsx"
+        },
+        {
+          "path": "registry/free/ui/billing-toggle/use-billing-toggle.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-billing-toggle.ts"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A pressable button in five styles and four tones, with a light rim on solid fills, an optional glow, a press wash, labels that morph while the width springs, and loading in place.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/text-morph",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.4.1",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "overview",
+          "tones",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/button.tsx"
+        },
+        {
+          "path": "registry/free/ui/button/button-styles.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/button-styles.ts"
+        },
+        {
+          "path": "registry/free/ui/button/button-palette.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/button-palette.ts"
+        },
+        {
+          "path": "registry/free/ui/button/button-spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/button-spinner.tsx"
+        },
+        {
+          "path": "registry/free/ui/button/use-button-press.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-button-press.ts"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Related actions joined on one surface: a shared highlight glides under your finger (slide across to pick), hairlines fade beside it, labels confirm in place without shifting the row, and a chevron opens more actions.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/menu",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.2.2",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "overview",
+          "surfaces",
+          "selection",
+          "vertical"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/button-group/button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/button-group.tsx"
+        },
+        {
+          "path": "registry/free/ui/button-group/use-button-group.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-button-group.ts"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month in an elevated card: a chosen-day circle that pulls across to the next pick, months that slide under the finger, today's dot, ranges with week bars, and hold-and-drag picking that turns months at the edges.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/date-utils",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/selection-core",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "planner",
+          "booking",
+          "collapsible"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/calendar/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/calendar.tsx"
+        },
+        {
+          "path": "registry/free/ui/calendar/calendar-format.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/calendar-format.ts"
+        },
+        {
+          "path": "registry/free/ui/calendar/use-calendar-month.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-calendar-month.ts"
+        },
+        {
+          "path": "registry/free/ui/calendar/use-calendar.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-calendar.ts"
+        }
+      ]
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:ui",
+      "title": "Card stack",
+      "description": "A swipeable stack of cards with three layers showing, Pass, Keep and Reset centred below, and a deck that springs back with a stagger.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-19",
+        "pro": false,
+        "family": "card",
+        "variants": [
+          "swipe-and-review",
+          "empty-deck"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/card/card-stack/card-stack.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/card-stack.tsx"
+        },
+        {
+          "path": "registry/free/card/card-stack/use-card-stack.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/use-card-stack.ts"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Native paging with overlay navigation, thumbnails and opt-in automatic playback.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/motion",
+        "@swipeui/page-dots",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/pressable",
+        "@swipeui/cn"
+      ],
+      "meta": {
+        "version": "3.1.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "standard",
+          "icons",
+          "automatic",
+          "thumbnails"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/carousel/use-carousel-autoplay.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-carousel-autoplay.ts"
+        },
+        {
+          "path": "registry/free/ui/carousel/carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-core",
+      "type": "registry:lib",
+      "title": "Chart core",
+      "description": "Measured chart geometry, readonly data, formatting, SVG motion and accessible value selection.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-svg",
+        "react-native-gesture-handler",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/pressable",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics",
+        "@swipeui/skeleton"
+      ],
+      "meta": {
+        "version": "4.2.0",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "lib",
+        "variants": [
+          "default",
+          "details",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/chart-core/chart-core.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/chart-core.ts"
+        },
+        {
+          "path": "registry/free/lib/chart-core/chart-types.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/chart-types.ts"
+        },
+        {
+          "path": "registry/free/lib/chart-core/chart-math.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/chart-math.ts"
+        },
+        {
+          "path": "registry/free/lib/chart-core/chart-runtime.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/chart-runtime.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A box that fills and draws its check on, morphs to a dash when mixed, sits on the label's first line, and a group with a tri-state parent, a limit and ★ hold-and-drag ticking.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/selection-core",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.1",
+        "releasedAt": "2026-11-11",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "settings",
+          "todo",
+          "tree",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/checkbox/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/checkbox.tsx"
+        },
+        {
+          "path": "registry/free/ui/checkbox/use-checkbox.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-checkbox.ts"
+        }
+      ]
+    },
+    {
+      "name": "checkout-button",
+      "type": "registry:ui",
+      "title": "Checkout button",
+      "description": "A full-width checkout action with an exact rolling total and centered payment feedback.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind",
+        "react-native-svg"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-async-action",
+        "@swipeui/icon-morph",
+        "@swipeui/slot-text",
+        "@swipeui/pressable"
+      ],
+      "meta": {
+        "version": "2.1.1",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "cart",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/checkout-button/checkout-button.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/checkout-button.tsx"
+        },
+        {
+          "path": "registry/free/ui/checkout-button/use-checkout-button.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-checkout-button.ts"
+        }
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "A compact chip in the button language (variants, tones, sizes, shapes) that toggles with a drawn check or acts as a plain button.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/selection-core",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-10",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "filters",
+          "styles",
+          "actions"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/chip/chip.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/chip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chip-group",
+      "type": "registry:ui",
+      "title": "Chip group",
+      "description": "Chips that wrap with gliding neighbours, fold behind \"+N more\" without hiding chosen ones, or scroll in one soft-edged row; single or multiple, with a limit and long-press \"only this\".",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/chip",
+        "@swipeui/cn",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/selection-core",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-10",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "filters",
+          "scroll",
+          "single"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/chip-group/chip-group.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/chip-group.tsx"
+        },
+        {
+          "path": "registry/free/ui/chip-group/use-chip-group.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-chip-group.ts"
+        }
+      ]
+    },
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "title": "cn",
+      "description": "Joins conditional class names and resolves conflicting Tailwind utilities, including the SwipeUI type scale.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.0"
+      ],
+      "meta": {
+        "version": "1.3.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/cn/cn.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/cn.ts"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A text input whose results open under it: accent-insensitive ranked matching with bold matches, recent picks, server results with a spinner, a create row, keys, and results that stay above the keyboard.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/dropdown",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/popover",
+        "@swipeui/selection-core",
+        "@swipeui/text",
+        "@swipeui/text-field",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-10",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "assign",
+          "search-cities",
+          "async",
+          "create"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/combobox/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/combobox.tsx"
+        },
+        {
+          "path": "registry/free/ui/combobox/use-combobox.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-combobox.ts"
+        }
+      ]
+    },
+    {
+      "name": "confirm-morph",
+      "type": "registry:ui",
+      "title": "Confirm morph",
+      "description": "Centered split, second-tap and hold confirmation with colored countdown outlines, asynchronous feedback and timed Undo.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-async-action"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "split",
+          "tap-again",
+          "hold"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/confirm-morph/confirm-morph.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/confirm-morph.tsx"
+        },
+        {
+          "path": "registry/free/ui/confirm-morph/use-confirm-morph.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-confirm-morph.ts"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copy text, generate a share link or reveal a masked value, with pending and outcome feedback on the control.",
+      "dependencies": [
+        "expo-clipboard",
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/icon-morph",
+        "@swipeui/text",
+        "@swipeui/toast",
+        "@swipeui/use-haptics",
+        "@swipeui/use-async-action",
+        "@swipeui/cn",
+        "@swipeui/motion"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "appearances",
+          "share-link",
+          "secrets",
+          "failure"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/copy-button/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/copy-button.tsx"
+        },
+        {
+          "path": "registry/free/ui/copy-button/use-copy-button.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-copy-button.ts"
+        }
+      ]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "description": "Deadline-based countdown with rolling digits and a single completion confetti burst.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/motion",
+        "@swipeui/slot-text",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/use-ambient-motion"
+      ],
+      "meta": {
+        "version": "3.1.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "counting",
+          "tiles",
+          "number-card"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/countdown/countdown.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/countdown.tsx"
+        },
+        {
+          "path": "registry/free/ui/countdown/countdown-confetti.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/countdown-confetti.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Shared date API for the OS native picker or a token-aware calendar sheet.",
+      "dependencies": [
+        "react-native-svg",
+        "@expo/ui",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/slot-text",
+        "@swipeui/popover",
+        "@swipeui/selection-core",
+        "@swipeui/button",
+        "@swipeui/calendar",
+        "@swipeui/date-utils",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/sheet",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.2",
+        "releasedAt": "2026-11-11",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "custom",
+          "booking",
+          "birthday",
+          "due-date",
+          "states",
+          "native"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/date-picker/use-date-picker.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-date-picker.ts"
+        },
+        {
+          "path": "registry/free/ui/date-picker/picker-support.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/picker-support.ts"
+        },
+        {
+          "path": "registry/free/ui/date-picker/use-picker-warning.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-picker-warning.ts"
+        },
+        {
+          "path": "registry/free/ui/date-picker/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "Date range picker",
+      "description": "A field that opens a calendar for a range: hold a day and drag (turning months at the edge), shortcuts, a draft until Apply, length limits and a rolling \"5 nights\".",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/calendar",
+        "@swipeui/cn",
+        "@swipeui/date-utils",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/popover",
+        "@swipeui/selection-core",
+        "@swipeui/sheet",
+        "@swipeui/slot-text",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.0.1",
+        "releasedAt": "2026-11-11",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "trip",
+          "report",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/date-range-picker/date-range-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/date-range-picker.tsx"
+        },
+        {
+          "path": "registry/free/ui/date-range-picker/use-date-range-picker.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-date-range-picker.ts"
+        }
+      ]
+    },
+    {
+      "name": "date-utils",
+      "type": "registry:lib",
+      "title": "Date utilities",
+      "description": "Local calendar-day arithmetic and inclusive bounds without UTC day conversion.",
+      "meta": {
+        "version": "1.0.0",
+        "releasedAt": "2026-10-27",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/date-utils/date-utils.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/date-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Ask for a decision with clear primary and secondary actions, including pending and retry states.",
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/button",
+        "@swipeui/motion",
+        "@swipeui/overlay-host",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.3.1",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "overlay",
+        "variants": [
+          "basic",
+          "delete-account",
+          "read-terms",
+          "native"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/overlay/dialog/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/overlay/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "download-button",
+      "type": "registry:ui",
+      "title": "Download button",
+      "description": "Caller-owned transfer progress that folds Get into a stop ring, then Success or Retry.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind",
+        "react-native-svg"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-async-action",
+        "@swipeui/icon-morph",
+        "@swipeui/slot-text"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "install",
+          "failure",
+          "sizes"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/download-button/download-button.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/download-button.tsx"
+        },
+        {
+          "path": "registry/free/ui/download-button/use-download-button.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-download-button.ts"
+        }
+      ]
+    },
+    {
+      "name": "dropdown",
+      "type": "registry:ui",
+      "title": "Dropdown",
+      "description": "A field that opens its options in an anchored popover or a sheet, with a gliding highlight, drawn checks, a rolling value, hold-drag-release and swipe to cycle.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "@swipeui/checkbox",
+        "@swipeui/cn",
+        "@swipeui/field",
+        "@swipeui/morph-select",
+        "@swipeui/motion",
+        "@swipeui/popover",
+        "@swipeui/selection-core",
+        "@swipeui/sheet",
+        "@swipeui/text",
+        "@swipeui/text-field",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "3.1.2",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "profile",
+          "grouped",
+          "gestures",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/dropdown/dropdown.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/dropdown.tsx"
+        },
+        {
+          "path": "registry/free/ui/dropdown/use-dropdown.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-dropdown.ts"
+        }
+      ]
+    },
+    {
+      "name": "elastic-slider",
+      "type": "registry:ui",
+      "title": "Elastic slider",
+      "description": "A slider that stretches with resistance past its ends, grows its thumb, trails a leaning value tag and holds on detents; ★ the end icon swells with the pull.",
+      "registryDependencies": [
+        "@swipeui/slider"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-10",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "volume",
+          "speed",
+          "brightness"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/elastic-slider/elastic-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/elastic-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "Intrinsic illustration, message and next-action layout.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/feedback-core",
+        "@swipeui/avatar"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "offline-user",
+          "no-teammates",
+          "no-matches",
+          "empty-inbox",
+          "no-files",
+          "load-failed"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/empty-state/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "expandable-card",
+      "type": "registry:ui",
+      "title": "Expandable card",
+      "description": "A square tile that opens into a full-width card, in a grid whose other tiles reflow around it and return when it closes.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-native-reanimated",
+        "react-native-svg",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "card",
+        "variants": [
+          "two-column",
+          "three-column",
+          "standalone"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/card/expandable-card/expandable-card.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/expandable-card.tsx"
+        },
+        {
+          "path": "registry/free/card/expandable-card/use-expandable-grid.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/use-expandable-grid.ts"
+        }
+      ]
+    },
+    {
+      "name": "expandable-text",
+      "type": "registry:ui",
+      "title": "Expandable text",
+      "description": "Line-clamped text with an explicitly labelled disclosure, shown only when needed.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/pressable"
+      ],
+      "meta": {
+        "version": "2.0.1",
+        "releasedAt": "2026-11-15",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "review",
+          "bio",
+          "caption"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/expandable-text/expandable-text.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/expandable-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "expanding-button-group",
+      "type": "registry:ui",
+      "title": "Expanding button group",
+      "description": "Icon segments where only the selected one shows its label and the rest make room, with Button group's gliding highlight and slide-to-choose.",
+      "registryDependencies": [
+        "@swipeui/button-group"
+      ],
+      "meta": {
+        "version": "2.0.3",
+        "releasedAt": "2026-11-04",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/expanding-button-group/expanding-button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/expanding-button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "expanding-search",
+      "type": "registry:ui",
+      "title": "Expanding search",
+      "description": "A search circle that stretches into a field toward either side, with a cross, a tick or both beside it.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion",
+        "@swipeui/search-field",
+        "@swipeui/text-field",
+        "@swipeui/use-controllable-state",
+        "@swipeui/field",
+        "@swipeui/pressable",
+        "@swipeui/cn",
+        "@swipeui/theme"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "collapsed",
+          "expanded",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/expanding-search/expanding-search.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/expanding-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fab",
+      "type": "registry:ui",
+      "title": "Floating action button",
+      "description": "A floating action whose extended label can fold separately from scroll hiding.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind",
+        "react-native-safe-area-context"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-async-action",
+        "@swipeui/icon-morph",
+        "@swipeui/slot-text",
+        "@swipeui/icon-button"
+      ],
+      "meta": {
+        "version": "2.0.3",
+        "releasedAt": "2026-11-05",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "extended",
+          "icon",
+          "hide"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/fab/fab.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/fab.tsx"
+        },
+        {
+          "path": "registry/free/ui/fab/use-fab.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-fab.ts"
+        }
+      ]
+    },
+    {
+      "name": "fade-in-view",
+      "type": "registry:ui",
+      "title": "Fade in view",
+      "description": "UI-scroll-linked reveal measured from a separate static wrapper.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion"
+      ],
+      "meta": {
+        "version": "1.2.0",
+        "releasedAt": "2026-11-15",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "once",
+          "repeat"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/fade-in-view/use-fade-in-view-scroll.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-fade-in-view-scroll.ts"
+        },
+        {
+          "path": "registry/free/ui/fade-in-view/fade-in-view.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/fade-in-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feedback-core",
+      "type": "registry:lib",
+      "title": "Feedback core",
+      "description": "Typed notice presets, semantic colours and original status glyphs.",
+      "dependencies": [
+        "react-native-svg",
+        "uniwind"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-11-14",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/feedback-core/feedback-core.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/feedback-core.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "The shared field language: a label, a filled surface with a focus ring and halo, and a message row that springs open for helper, error, success and counter text.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-native-reanimated",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/slot-text",
+        "@swipeui/text",
+        "@swipeui/text-morph"
+      ],
+      "meta": {
+        "version": "2.4.1",
+        "releasedAt": "2026-11-23",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "appearances",
+          "labels",
+          "messages",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/field/field.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/field.tsx"
+        },
+        {
+          "path": "registry/free/ui/field/field-context.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/field-context.ts"
+        },
+        {
+          "path": "registry/free/ui/field/field-styles.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/field-styles.ts"
+        },
+        {
+          "path": "registry/free/ui/field/field-surface.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/field-surface.tsx"
+        },
+        {
+          "path": "registry/free/ui/field/field-message.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/field-message.tsx"
+        },
+        {
+          "path": "registry/free/ui/field/field-glyphs.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/field-glyphs.tsx"
+        },
+        {
+          "path": "registry/free/ui/field/field-action.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/field-action.tsx"
+        },
+        {
+          "path": "registry/free/ui/field/field-trigger.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/field-trigger.tsx"
+        },
+        {
+          "path": "registry/free/ui/field/use-field-focus.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-field-focus.ts"
+        }
+      ]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter bar",
+      "description": "Quick filter chips with inline or sheet-based additional controls.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/button",
+        "@swipeui/chip",
+        "@swipeui/motion",
+        "@swipeui/sheet",
+        "@swipeui/use-controllable-state",
+        "@swipeui/pressable",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "stays"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/filter-bar/filter-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/filter-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flip-card",
+      "type": "registry:ui",
+      "title": "Flip card",
+      "description": "Two faces of one card that turn over in 3D, with the flip button centred below the card instead of on it.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.0.1",
+        "releasedAt": "2026-11-03",
+        "pro": false,
+        "family": "card",
+        "variants": [
+          "card-reveal"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/card/flip-card/flip-card.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/flip-card.tsx"
+        },
+        {
+          "path": "registry/free/card/flip-card/use-flip-card.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/use-flip-card.ts"
+        }
+      ]
+    },
+    {
+      "name": "food-card",
+      "type": "registry:ui",
+      "title": "Food card",
+      "description": "A food category: a round cutout with a soft plate shadow and a centred label, plain or on an outline, filled or elevated surface.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "expo-image",
+        "react-native-reanimated",
+        "react-native-svg"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "1.3.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "card",
+        "variants": [
+          "plain",
+          "outline",
+          "filled",
+          "elevated"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/card/food-card/food-card.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/food-card.tsx"
+        },
+        {
+          "path": "registry/free/card/food-card/food-card-palette.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/food-card-palette.ts"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "A shared keyboard provider, focused-input scroll view and token-coloured keyboard toolbar.",
+      "dependencies": [
+        "react-native-keyboard-controller",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/overlay-host"
+      ],
+      "meta": {
+        "version": "1.1.1",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "toolbar"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/form/form.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-collapsing",
+      "type": "registry:component",
+      "title": "Header collapsing",
+      "description": "Large title folds into a compact title with UI-thread scroll.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion",
+        "@swipeui/tokens",
+        "@swipeui/cn"
+      ],
+      "meta": {
+        "version": "1.3.1",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "header",
+        "variants": [
+          "default"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/header/header-collapsing/header-collapsing.tsx",
+          "type": "registry:component",
+          "target": "components/swipeui/header/header-collapsing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-large-title-preset",
+      "type": "registry:lib",
+      "title": "Header large title preset",
+      "description": "Token-based native-stack large-title options for both routers.",
+      "dependencies": [
+        "uniwind"
+      ],
+      "registryDependencies": [],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-11-15",
+        "pro": false,
+        "family": "header",
+        "variants": [
+          "default"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/header/header-large-title-preset/header-large-title-preset.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/header/header-large-title-preset.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hold-to-confirm",
+      "type": "registry:ui",
+      "title": "Hold to confirm",
+      "description": "A continuous intentional hold with a tone fill, detents and safe async confirmation.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-async-action",
+        "@swipeui/icon-morph",
+        "@swipeui/slot-text"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-05",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "confirm",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/hold-to-confirm/hold-to-confirm.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/hold-to-confirm.tsx"
+        },
+        {
+          "path": "registry/free/ui/hold-to-confirm/use-hold-to-confirm.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-hold-to-confirm.ts"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon button",
+      "description": "The Button palette in an icon target with selection morphs, badge counts and three shapes.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-async-action",
+        "@swipeui/icon-morph",
+        "@swipeui/slot-text"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "styles",
+          "toggles",
+          "badges"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/icon-button/icon-button.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/icon-button.tsx"
+        },
+        {
+          "path": "registry/free/ui/icon-button/use-icon-button.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-icon-button.ts"
+        }
+      ]
+    },
+    {
+      "name": "icon-morph",
+      "type": "registry:ui",
+      "title": "Icon morph",
+      "description": "Twenty-five original icon morphs, three level sequences and shared-value scrubbing, with an API for your own geometry.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion"
+      ],
+      "meta": {
+        "version": "2.0.1",
+        "releasedAt": "2026-11-04",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "library",
+          "sequences",
+          "scrub",
+          "in-buttons"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/icon-morph/icon-morph.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/icon-morph.tsx"
+        },
+        {
+          "path": "registry/free/ui/icon-morph/icon-morph-geometry.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/icon-morph-geometry.ts"
+        },
+        {
+          "path": "registry/free/ui/icon-morph/icon-morph-library.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/icon-morph-library.ts"
+        },
+        {
+          "path": "registry/free/ui/icon-morph/use-icon-morph.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-icon-morph.ts"
+        }
+      ]
+    },
+    {
+      "name": "info-card",
+      "type": "registry:ui",
+      "title": "Info card",
+      "description": "A topic, its description, a chip and a chevron on a deep, softly curved surface, in large, medium and small sizes.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "1.2.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "card",
+        "variants": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/card/info-card/info-card.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/info-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "A saved text value becomes an editor in place with explicit Save and Cancel actions.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/field",
+        "@swipeui/icon-button",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/text-field",
+        "@swipeui/use-async-action",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-18",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "empty",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/inline-edit/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/inline-edit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list-row",
+      "type": "registry:ui",
+      "title": "List row",
+      "description": "A row for lists and settings screens with a title, subtitle, leading and trailing content, and an optional chevron.",
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/swipe-actions",
+        "@swipeui/text",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-18",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "inbox",
+          "navigation"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/list-row/list-row.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/list-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list-section",
+      "type": "registry:ui",
+      "title": "List section",
+      "description": "A labelled group of independently accessible rows.",
+      "dependencies": [
+        "react-native-reanimated@^4.7.1"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/text",
+        "@swipeui/motion"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "preferences",
+          "team"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/list-section/list-section.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/list-section.tsx"
+        }
+      ]
+    },
+    {
+      "name": "listing-card",
+      "type": "registry:ui",
+      "title": "Minimal listing card",
+      "description": "A minimal listing: a rounded photo that pages sideways with dots, a heart to save it, then the title, price line and a star rating.",
+      "dependencies": [
+        "expo-image",
+        "react-native-reanimated",
+        "react-native-svg"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "1.0.3",
+        "releasedAt": "2026-11-19",
+        "pro": false,
+        "family": "card",
+        "variants": [
+          "grid",
+          "gallery"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/card/listing-card/listing-card.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/listing-card.tsx"
+        },
+        {
+          "path": "registry/free/card/listing-card/use-listing-card.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/use-listing-card.ts"
+        },
+        {
+          "path": "registry/free/card/listing-card/listing-card-palette.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/listing-card-palette.ts"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Open the same action collection from a tap, a hold, an anchored panel or an action sheet.",
+      "dependencies": [
+        "@expo/ui",
+        "uniwind",
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/button",
+        "@swipeui/motion",
+        "@swipeui/popover",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics",
+        "@swipeui/text",
+        "@swipeui/sheet",
+        "@swipeui/pressable",
+        "@swipeui/icon-morph"
+      ],
+      "meta": {
+        "version": "1.7.1",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "overlay",
+        "variants": [
+          "standard",
+          "nested",
+          "placements",
+          "action-sheet"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/overlay/menu/menu-support.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/overlay/menu-support.ts"
+        },
+        {
+          "path": "registry/free/overlay/menu/menu.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/overlay/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:ui",
+      "title": "Metric card",
+      "description": "A key number with its trend: a muted title, a tinted trend chip, a very large value that counts to each new number, a description and the metric's history as a line behind it.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-native-reanimated",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/animated-counter",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-reduce-transparency"
+      ],
+      "meta": {
+        "version": "2.4.0",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "card",
+        "variants": [
+          "usage-trends"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/card/metric-card/metric-card.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/metric-card.tsx"
+        },
+        {
+          "path": "registry/free/card/metric-card/use-metric-trend.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/use-metric-trend.ts"
+        }
+      ]
+    },
+    {
+      "name": "modal-presets",
+      "type": "registry:ui",
+      "title": "iOS Native Modal",
+      "description": "A themed screen and typed presentation options for a system iOS modal.",
+      "dependencies": [
+        "uniwind",
+        "react-native-safe-area-context"
+      ],
+      "registryDependencies": [
+        "@swipeui/overlay-host",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "1.2.1",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "overlay",
+        "variants": [
+          "edit-route"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/overlay/modal-presets/modal-presets.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/overlay/modal-presets.ts"
+        },
+        {
+          "path": "registry/free/overlay/modal-presets/native-modal-content.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/overlay/native-modal-content.tsx"
+        }
+      ]
+    },
+    {
+      "name": "money-input",
+      "type": "registry:ui",
+      "title": "Money input",
+      "description": "Locale-aware currency entry that reports exact integer minor units while retaining incomplete drafts.",
+      "dependencies": [
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/field",
+        "@swipeui/popover",
+        "@swipeui/slot-text",
+        "@swipeui/text",
+        "@swipeui/text-field",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-06",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "currency-picker",
+          "validation"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/money-input/money-format.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/money-format.ts"
+        },
+        {
+          "path": "registry/free/ui/money-input/money-input.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/money-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "morph-select",
+      "type": "registry:ui",
+      "title": "Morph select",
+      "description": "A pill that grows into its own option list and folds back, with a gliding highlight, a label that flies back into the pill, automatic search, ★ hold-drag-release and ★ swipe down to close.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/overlay-host",
+        "@swipeui/pressable",
+        "@swipeui/selection-core",
+        "@swipeui/text",
+        "@swipeui/text-field",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "1.1.1",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "toolbar",
+          "timezones",
+          "inline"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/morph-select/morph-select.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/morph-select.tsx"
+        },
+        {
+          "path": "registry/free/ui/morph-select/use-morph-select.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-morph-select.ts"
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "Motion",
+      "description": "Shared role springs, generated CSS curves, reduced-motion fallbacks and app-wide feels.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "meta": {
+        "version": "1.2.0",
+        "releasedAt": "2026-10-27",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/motion/motion.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/motion.tsx"
+        },
+        {
+          "path": "registry/free/lib/motion/motion-tokens.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/motion-tokens.ts"
+        },
+        {
+          "path": "registry/free/lib/motion/motion-curves.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/motion-curves.ts"
+        },
+        {
+          "path": "registry/free/lib/motion/spring-curve.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/spring-curve.ts"
+        },
+        {
+          "path": "registry/free/lib/motion/use-motion-value.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-motion-value.ts"
+        }
+      ]
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "Multi select",
+      "description": "A field that opens a list for several choices: chips with a rolling \"+N\", drawn checks, chosen first, Select all and Clear, a limit, a draft until Done, search and ★ hold-and-drag ticking.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/popover",
+        "@swipeui/selection-core",
+        "@swipeui/sheet",
+        "@swipeui/slot-text",
+        "@swipeui/text",
+        "@swipeui/text-field",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.3",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "filters",
+          "team",
+          "apply",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/multi-select/multi-select.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/multi-select.tsx"
+        },
+        {
+          "path": "registry/free/ui/multi-select/use-multi-select.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-multi-select.ts"
+        }
+      ]
+    },
+    {
+      "name": "native-tabs-preset",
+      "type": "registry:lib",
+      "title": "Native tabs preset",
+      "description": "SwipeUI's tint, label and badge tokens and a matched SF Symbol and Material Symbol icon set for Expo Router's native tabs.",
+      "dependencies": [
+        "expo-router",
+        "expo-symbols",
+        "uniwind"
+      ],
+      "meta": {
+        "version": "1.3.0",
+        "releasedAt": "2026-11-17",
+        "pro": false,
+        "family": "tab-bar",
+        "variants": [
+          "default"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 58,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/tab-bar/native-tabs-preset/native-tabs-preset.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/tab-bar/native-tabs-preset.ts"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number field",
+      "description": "Bounded numeric entry with step buttons, cancellable hold-repeat and a UI-thread scrub variant.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/slot-text",
+        "@swipeui/text-field",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "stepper",
+          "scrub",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/number-field/number-field.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist",
+      "type": "registry:ui",
+      "title": "Onboarding checklist",
+      "description": "Application-owned setup tasks with drawn checks and a completion summary.",
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/checkbox",
+        "@swipeui/motion",
+        "@swipeui/progress",
+        "@swipeui/text",
+        "@swipeui/cn"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "workspace-setup"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/onboarding-checklist/onboarding-checklist.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/onboarding-checklist.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP input",
+      "description": "Visual digit cells backed by one native text input for paste and system one-time-code autofill.",
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/field",
+        "@swipeui/text",
+        "@swipeui/text-field",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-06",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "six",
+          "four",
+          "error",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/otp-input/otp-input.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/otp-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "overlay-host",
+      "type": "registry:lib",
+      "title": "Overlay host",
+      "description": "Shared modal compositor with scoped hosts, exit retention, topmost dismissal and focus restoration.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-safe-area-context",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/motion"
+      ],
+      "meta": {
+        "version": "1.5.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/overlay-host/overlay-host.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/overlay-host.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-dots",
+      "type": "registry:ui",
+      "title": "Page dots",
+      "description": "Expanding current-page markers with optional named page navigation.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable"
+      ],
+      "meta": {
+        "version": "1.2.0",
+        "releasedAt": "2026-11-18",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "round",
+          "interactive"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/page-dots/page-dots.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/page-dots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password field",
+      "description": "Secure entry with an accessible reveal action and platform-specific password-manager hints.",
+      "registryDependencies": [
+        "@swipeui/field",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/text-field",
+        "@swipeui/icon-morph"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-11-06",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "current",
+          "new",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/password-field/password-field.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/password-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-strength",
+      "type": "registry:ui",
+      "title": "Password strength",
+      "description": "A local meter of length and character hints with an optional application estimator.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "2.3.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "complete"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/password-strength/password-strength.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/password-strength.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone input",
+      "description": "Local as-you-type phone formatting, a searchable country dropdown and validated E.164 output.",
+      "dependencies": [
+        "libphonenumber-js@^1.13.15"
+      ],
+      "registryDependencies": [
+        "@swipeui/field",
+        "@swipeui/text",
+        "@swipeui/text-field",
+        "@swipeui/use-controllable-state",
+        "@swipeui/popover",
+        "@swipeui/use-haptics",
+        "@swipeui/cn"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "country-picker",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/phone-input/phone-input.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/phone-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Show interactive details or a short hint by anchoring content to a trigger.",
+      "dependencies": [
+        "react-native-safe-area-context"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/motion",
+        "@swipeui/overlay-host",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "1.10.1",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "overlay",
+        "variants": [
+          "fun-fact",
+          "placements",
+          "alignment"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/overlay/popover/placement.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/overlay/placement.ts"
+        },
+        {
+          "path": "registry/free/overlay/popover/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/overlay/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pressable",
+      "type": "registry:ui",
+      "title": "Pressable",
+      "description": "Shared press feedback with role-based scaling, interruption, haptics and reduced-motion support.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/use-haptics",
+        "@swipeui/cn",
+        "@swipeui/motion"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-10-27",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/pressable/pressable.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/pressable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Determinate linear, circular and segmented progress driven on UI.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-ambient-motion"
+      ],
+      "meta": {
+        "version": "3.0.0",
+        "releasedAt": "2026-11-13",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "linear",
+          "circular",
+          "segmented"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/progress/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quantity-button",
+      "type": "registry:ui",
+      "title": "Quantity button",
+      "description": "A centered Add action that becomes an adjustable stepper with accelerating hold repeat and safe async rollback.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/text",
+        "@swipeui/slot-text",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-async-action"
+      ],
+      "meta": {
+        "version": "1.2.0",
+        "releasedAt": "2026-11-05",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "checkout"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/quantity-button/quantity-button.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/quantity-button.tsx"
+        },
+        {
+          "path": "registry/free/ui/quantity-button/use-quantity-button.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-quantity-button.ts"
+        }
+      ]
+    },
+    {
+      "name": "quick-actions",
+      "type": "registry:component",
+      "title": "Quick actions",
+      "description": "Quick-action rows, the runner behind them and a bottom sheet of them: one action at a time, progress in its row, a retry in place after a failure, shared by menus and sheets.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-safe-area-context"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/spinner",
+        "@swipeui/text",
+        "@swipeui/sheet"
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "releasedAt": "2026-11-17",
+        "pro": false,
+        "family": "tab-bar",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/tab-bar/quick-actions/quick-actions.tsx",
+          "type": "registry:component",
+          "target": "components/swipeui/tab-bar/quick-actions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-cards",
+      "type": "registry:ui",
+      "title": "Radio cards",
+      "description": "Selectable radio cards with a measured sliding selection ring.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/selection-core",
+        "@swipeui/field",
+        "@swipeui/pressable",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "plans",
+          "carousel",
+          "stack"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/radio-cards/use-radio-cards.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-radio-cards.ts"
+        },
+        {
+          "path": "registry/free/ui/radio-cards/radio-cards.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/radio-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "Mutually exclusive named choices with rows or card presentation.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-gesture-handler",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/radio-cards",
+        "@swipeui/selection-core",
+        "@swipeui/field",
+        "@swipeui/pressable",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-10",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "shipping",
+          "privacy",
+          "states",
+          "rows",
+          "cards"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/radio-group/use-radio-group.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-radio-group.ts"
+        },
+        {
+          "path": "registry/free/ui/radio-group/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "range-histogram-slider",
+      "type": "registry:ui",
+      "title": "Range histogram slider",
+      "description": "A range slider over a histogram of results: bars inside the range tinted, heights that spring with new data, a rolling \"N results\" and ★ a tick per bar crossed.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/selection-core",
+        "@swipeui/slider",
+        "@swipeui/slot-text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-10",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "price",
+          "distance"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/range-histogram-slider/range-histogram-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/range-histogram-slider.tsx"
+        },
+        {
+          "path": "registry/free/ui/range-histogram-slider/use-range-histogram.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-range-histogram.ts"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Animated star selection with accessible increment and decrement actions.",
+      "dependencies": [
+        "uniwind",
+        "react-native-gesture-handler",
+        "react-native-worklets",
+        "react-native-svg",
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/slot-text",
+        "@swipeui/field",
+        "@swipeui/selection-core",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.0.1",
+        "releasedAt": "2026-11-11",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "review",
+          "readonly",
+          "hearts"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/rating/rating-palette.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/ui/rating-palette.ts"
+        },
+        {
+          "path": "registry/free/ui/rating/use-rating.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-rating.ts"
+        },
+        {
+          "path": "registry/free/ui/rating/rating.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reorderable-list",
+      "type": "registry:ui",
+      "title": "Reorderable list",
+      "description": "Variable-height reordering for bounded collections; parent owns scrolling, without edge autoscroll.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-haptics",
+        "@swipeui/pressable"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "playlist"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/reorderable-list/reorderable-list.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/reorderable-list.tsx"
+        },
+        {
+          "path": "registry/free/ui/reorderable-list/use-reorderable-row.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-reorderable-row.ts"
+        }
+      ]
+    },
+    {
+      "name": "resend-button",
+      "type": "registry:ui",
+      "title": "Resend button",
+      "description": "A resend action with an absolute cooldown, rolling time and capped backoff.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-async-action",
+        "@swipeui/icon-morph",
+        "@swipeui/slot-text"
+      ],
+      "meta": {
+        "version": "1.0.1",
+        "releasedAt": "2026-11-05",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "otp",
+          "backoff"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/resend-button/resend-button.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/resend-button.tsx"
+        },
+        {
+          "path": "registry/free/ui/resend-button/use-resend-button.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-resend-button.ts"
+        }
+      ]
+    },
+    {
+      "name": "responsive-layout",
+      "type": "registry:lib",
+      "title": "Responsive layout",
+      "description": "Container measurement and adaptive composition policy for phones and tablets.",
+      "meta": {
+        "version": "1.0.0",
+        "releasedAt": "2026-10-29",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/responsive-layout/responsive-layout.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/responsive-layout.ts"
+        }
+      ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search field",
+      "description": "Filled search entry with an internal clear icon and an explicit Search submission callback.",
+      "dependencies": [
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/field",
+        "@swipeui/text-field",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-06",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "no-cancel",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/search-field/search-field.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/search-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "description": "Backwards-compatible tab segments with a draggable UI-thread indicator and shared selection motion.",
+      "dependencies": [
+        "uniwind",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "react-native-gesture-handler"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/field",
+        "@swipeui/selection-core",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.3.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "views",
+          "badges",
+          "overflow"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/segmented-control/use-segmented-control.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-segmented-control.ts"
+        },
+        {
+          "path": "registry/free/ui/segmented-control/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/segmented-control.tsx"
+        },
+        {
+          "path": "registry/free/ui/segmented-control/use-segment-drag.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-segment-drag.ts"
+        }
+      ]
+    },
+    {
+      "name": "selection-core",
+      "type": "registry:lib",
+      "title": "Selection core",
+      "description": "The selection language: one option shape, a gliding highlight, drawn checks, option rows, matching, keys, paint-select, press-drag-release, roll direction, presentation and per-part haptics.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-svg",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-11-08",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/selection-core/selection-core.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/selection-core.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/selection-types.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/selection-types.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/use-selection-highlight.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-selection-highlight.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/selection-glyph.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/selection-glyph.tsx"
+        },
+        {
+          "path": "registry/free/lib/selection-core/option-list.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/option-list.tsx"
+        },
+        {
+          "path": "registry/free/lib/selection-core/match-options.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/match-options.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/use-roving-keys.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-roving-keys.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/paint-shared.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/paint-shared.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/use-paint-select.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-paint-select.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/use-paint-select.native.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-paint-select.native.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/press-drag-shared.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/press-drag-shared.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/use-press-drag-release.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-press-drag-release.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/use-press-drag-release.native.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-press-drag-release.native.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/use-direction.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-direction.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/presentation.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/presentation.ts"
+        },
+        {
+          "path": "registry/free/lib/selection-core/use-selection-haptics.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-selection-haptics.ts"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Bottom Sheet",
+      "description": "Present compact tasks, an inset iOS sheet, a blurred backdrop, or a scrollable panel with snap points.",
+      "dependencies": [
+        "@expo/ui",
+        "@gorhom/bottom-sheet",
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "react-native-safe-area-context",
+        "uniwind",
+        "expo-blur"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-reduce-transparency",
+        "@swipeui/overlay-host"
+      ],
+      "meta": {
+        "version": "1.6.1",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "sheet",
+        "variants": [
+          "basic",
+          "detached",
+          "scrollable-snap-points",
+          "keyboard-aware"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/sheet/sheet/sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/sheet/sheet.tsx"
+        },
+        {
+          "path": "registry/free/sheet/sheet/sheet-support.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/sheet/sheet-support.ts"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "Signature pad",
+      "description": "A pad you sign with a finger: ink that thins with speed, undo and clear, strokes as data, one SVG path and an image through your own capture adapter.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-svg",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "releasedAt": "2026-11-11",
+        "pro": false,
+        "family": "special",
+        "variants": [
+          "sign",
+          "thin-ink",
+          "readonly"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/special/signature-pad/signature-pad.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/special/signature-pad.tsx"
+        },
+        {
+          "path": "registry/free/special/signature-pad/use-signature-pad.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/special/use-signature-pad.ts"
+        },
+        {
+          "path": "registry/free/special/signature-pad/signature-ink.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/special/signature-ink.ts"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Token placeholder shimmer with reduced-motion, background and viewport pause.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-ambient-motion"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "profile",
+          "feed",
+          "list",
+          "stats"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/skeleton/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A slider with momentum and snapping, a bubble over the thumb, a rolling readout, pressable marks, limit strain, a range gap, end icons and ★ fine scrubbing.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/selection-core",
+        "@swipeui/slot-text",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.1",
+        "releasedAt": "2026-11-11",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "player",
+          "price-range",
+          "marks",
+          "fine"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/slider/use-slider-gesture.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-slider-gesture.ts"
+        },
+        {
+          "path": "registry/free/ui/slider/slider.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slot-text",
+      "type": "registry:ui",
+      "title": "Slot text",
+      "description": "Exact display strings roll through staggered reels while preserving shaped scripts and right-to-left text.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/text-segments"
+      ],
+      "meta": {
+        "version": "1.2.2",
+        "releasedAt": "2026-11-15",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "price",
+          "gate",
+          "joined"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/slot-text/slot-text.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/slot-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "snackbar",
+      "type": "registry:ui",
+      "title": "Snackbar",
+      "description": "Single-action notifications sharing the toast queue.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-safe-area-context",
+        "react-native-worklets",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/toast"
+      ],
+      "meta": {
+        "version": "2.0.2",
+        "releasedAt": "2026-11-14",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "archive"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/snackbar/snackbar.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/snackbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Continuous fading comet with constant rotation and configurable speed.",
+      "dependencies": [
+        "uniwind",
+        "react-native-svg",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-ambient-motion"
+      ],
+      "meta": {
+        "version": "3.0.0",
+        "releasedAt": "2026-11-14",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "sizes",
+          "colors"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/spinner/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split button",
+      "description": "A joined main action and stable chevron menu, with hold-drag alternatives and optional remembered selection.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/button",
+        "@swipeui/menu",
+        "@swipeui/icon-morph",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/use-controllable-state",
+        "@swipeui/text-morph"
+      ],
+      "meta": {
+        "version": "1.1.1",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "styles",
+          "remember",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/split-button/split-button.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/split-button.tsx"
+        },
+        {
+          "path": "registry/free/ui/split-button/use-split-button.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-split-button.ts"
+        },
+        {
+          "path": "registry/free/ui/split-button/use-split-button.native.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-split-button.native.ts"
+        }
+      ]
+    },
+    {
+      "name": "state-button",
+      "type": "registry:ui",
+      "title": "State button",
+      "description": "An explicit state graph on a shared Button surface, with optimistic rollback, confirmation and three pending presentations.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/pressable",
+        "@swipeui/icon-morph",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-async-action"
+      ],
+      "meta": {
+        "version": "1.1.1",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "follow",
+          "save",
+          "upload",
+          "cycle"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/state-button/state-button.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/state-button.tsx"
+        },
+        {
+          "path": "registry/free/ui/state-button/use-state-button.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-state-button.ts"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Flow position and completion states with optional named step navigation.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/progress",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "4.1.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "vertical",
+          "horizontal"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/stepper/stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swipe-actions",
+      "type": "registry:ui",
+      "title": "Swipe actions",
+      "description": "Logical start/end row actions with optional full-swipe commit and accessible alternatives.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "1.2.0",
+        "releasedAt": "2026-11-18",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "end",
+          "start",
+          "both",
+          "no-full-swipe",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/swipe-actions/use-swipe-actions.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-swipe-actions.ts"
+        },
+        {
+          "path": "registry/free/ui/swipe-actions/swipe-actions.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/swipe-actions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An accessible switch with a draggable, stretching thumb and optimistic setting updates.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-worklets",
+        "react-native-gesture-handler",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/selection-core",
+        "@swipeui/icon-morph",
+        "@swipeui/button",
+        "@swipeui/text",
+        "@swipeui/use-async-action",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "settings",
+          "async",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/switch/use-switch.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-switch.ts"
+        },
+        {
+          "path": "registry/free/ui/switch/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tab-bar-basic",
+      "type": "registry:block",
+      "title": "Basic tab bar",
+      "description": "A clean, standard tab bar with labels, badges and the safe-area inset, for Expo Router and React Navigation.",
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/tab-bar-core",
+        "@swipeui/tab-bar-icon",
+        "@swipeui/text",
+        "@swipeui/tokens"
+      ],
+      "meta": {
+        "version": "1.2.0",
+        "releasedAt": "2026-11-15",
+        "pro": false,
+        "family": "tab-bar",
+        "variants": [
+          "default",
+          "selected-label",
+          "icon-only"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/tab-bar/tab-bar-basic/tab-bar-basic.tsx",
+          "type": "registry:component",
+          "target": "components/swipeui/tab-bar/tab-bar-basic.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tab-bar-core",
+      "type": "registry:lib",
+      "title": "Tab bar core",
+      "description": "The headless model behind every SwipeUI tab bar: routes, the active tab, badges, accessibility, haptics, hiding for the keyboard, minimise-on-scroll state and a selection indicator a finger can drag, for Expo Router and React Navigation.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-worklets",
+        "uniwind",
+        "react-native-gesture-handler"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "1.3.0",
+        "releasedAt": "2026-11-17",
+        "pro": false,
+        "family": "tab-bar",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/tab-bar/tab-bar-core/use-tab-bar.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/tab-bar/use-tab-bar.ts"
+        },
+        {
+          "path": "registry/free/tab-bar/tab-bar-core/tab-bar-scroll.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/tab-bar/tab-bar-scroll.tsx"
+        },
+        {
+          "path": "registry/free/tab-bar/tab-bar-core/use-tab-indicator.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/tab-bar/use-tab-indicator.ts"
+        }
+      ]
+    },
+    {
+      "name": "tab-bar-icon",
+      "type": "registry:ui",
+      "title": "Tab bar icon",
+      "description": "A tab's icon with its badge, and the shared tab (icon, one-line label, press and spoken name) that SwipeUI tab bars render.",
+      "registryDependencies": [
+        "@swipeui/badge",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/tab-bar-core",
+        "@swipeui/text",
+        "@swipeui/tokens"
+      ],
+      "meta": {
+        "version": "1.2.0",
+        "releasedAt": "2026-11-17",
+        "pro": false,
+        "family": "tab-bar",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/tab-bar/tab-bar-icon/tab-bar-icon.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/tab-bar/tab-bar-icon.tsx"
+        },
+        {
+          "path": "registry/free/tab-bar/tab-bar-icon/tab-bar-tab.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/tab-bar/tab-bar-tab.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-card",
+      "type": "registry:ui",
+      "title": "Table card",
+      "description": "Label and value rows with wrapping text, hairline separators and optional row actions.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "1.2.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "card",
+        "variants": [
+          "outline",
+          "raised",
+          "filled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/card/table-card/table-card.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/table-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag input",
+      "description": "Text becomes trimmed unique chips with named removal actions and optional count limits.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-svg"
+      ],
+      "registryDependencies": [
+        "@swipeui/field",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/text-field",
+        "@swipeui/use-controllable-state",
+        "@swipeui/motion",
+        "@swipeui/cn"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-06",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "filled",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/tag-input/tag-input.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/tag-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "Text on the SwipeUI type scale, with headings announced to screen readers and a context that lets parents set label colours.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-10-26",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "scale",
+          "article"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/text/text.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "Text field",
+      "description": "Labelled text entry on a soft filled surface: a primary ring and halo on focus, inset or floating labels, icons, clear with undo, a rolling counter and messages that rise in.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.0.2",
+        "releasedAt": "2026-11-06",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "profile",
+          "appearances",
+          "labels",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/text-field/text-field.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/text-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-morph",
+      "type": "registry:ui",
+      "title": "Text morph",
+      "description": "Per-character label replacement with intrinsic width transitions and shaped-run fades.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/text-segments"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-11-04",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "button",
+          "status"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/text-morph/text-morph.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/text-morph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:ui",
+      "title": "Text reveal",
+      "description": "A restrained staggered line with whole-run shaping fallbacks.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/text-segments"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-11-14",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "word",
+          "character",
+          "line"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/text-reveal/text-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/text-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-segments",
+      "type": "registry:lib",
+      "title": "Text segments",
+      "description": "Conservative shaping-safe motion segmentation with whole-run fallbacks.",
+      "meta": {
+        "version": "1.0.0",
+        "releasedAt": "2026-10-27",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/text-segments/text-segments.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/text-segments.ts"
+        }
+      ]
+    },
+    {
+      "name": "text-shimmer",
+      "type": "registry:ui",
+      "title": "Text shimmer",
+      "description": "Token-colour text sweep with viewport/background/reduced-motion pause.",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion",
+        "@swipeui/text-segments",
+        "@swipeui/use-ambient-motion"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-11-14",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "status",
+          "colors"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/text-shimmer/text-shimmer.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/text-shimmer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multiline text field that grows to a maximum height, then scrolls.",
+      "registryDependencies": [
+        "@swipeui/text-field"
+      ],
+      "meta": {
+        "version": "1.0.1",
+        "releasedAt": "2026-11-06",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "long",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/textarea/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:lib",
+      "title": "Theme",
+      "description": "App and subtree presets, light/dark/system schemes, runtime brand overrides and preset haptics.",
+      "dependencies": [
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/theme/theme.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/theme.tsx"
+        },
+        {
+          "path": "registry/free/lib/theme/haptics-context.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/haptics-context.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme-cinema",
+      "type": "registry:theme",
+      "title": "Cinema",
+      "description": "True-black surfaces, rose-red actions and compact corners.",
+      "meta": {
+        "version": "3.1.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "theme",
+        "variants": [
+          "light",
+          "dark"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "preset": {
+          "look": "True-black surfaces, rose-red actions and compact corners.",
+          "motion": "snappy",
+          "haptics": "rigid",
+          "glass": "blur",
+          "schemes": [
+            "light",
+            "dark"
+          ]
+        }
+      },
+      "cssVars": {
+        "theme": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "4px",
+          "radius-demo-action": "4px",
+          "radius-field": "4px",
+          "swipeui-material": "preset",
+          "radius-card": "4px",
+          "radius-sheet": "8px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "0 2px 8px #00000014",
+          "shadow-floating": "0 8px 24px #00000029",
+          "shadow-raised": "0 1px 2px #0000000a, 0 10px 28px #00000014, 0 28px 56px #0000000f"
+        },
+        "light": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "4px",
+          "radius-demo-action": "4px",
+          "radius-field": "4px",
+          "swipeui-material": "preset",
+          "radius-card": "4px",
+          "radius-sheet": "8px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "0 2px 8px #00000014",
+          "shadow-floating": "0 8px 24px #00000029",
+          "shadow-raised": "0 1px 2px #0000000a, 0 10px 28px #00000014, 0 28px 56px #0000000f",
+          "color-background": "#faf8f8",
+          "color-foreground": "#20191b",
+          "color-card": "#ffffff",
+          "color-card-foreground": "#20191b",
+          "color-popover": "#ffffff",
+          "color-popover-foreground": "#20191b",
+          "color-primary": "#9f1239",
+          "color-primary-foreground": "#ffffff",
+          "color-secondary": "#ece6e7",
+          "color-secondary-foreground": "#20191b",
+          "color-muted": "#f2ecee",
+          "color-muted-foreground": "#63585c",
+          "color-accent": "#f9e4e8",
+          "color-accent-foreground": "#901637",
+          "color-destructive": "#b91c1c",
+          "color-destructive-foreground": "#ffffff",
+          "color-border": "#c9b9bf",
+          "color-input": "#7c6970",
+          "color-ring": "#9f1239",
+          "color-surface": "#ffffff",
+          "color-surface-elevated": "#ece6e7",
+          "color-glass-tint": "#ffffff99",
+          "color-tab-active": "#9f1239",
+          "color-tab-inactive": "#63585c",
+          "color-success": "#66ff00",
+          "color-success-foreground": "#081400",
+          "color-warning": "#92400e",
+          "color-warning-foreground": "#ffffff",
+          "color-info": "#075985",
+          "color-info-foreground": "#ffffff",
+          "color-chart-1": "#9f1239",
+          "color-chart-2": "#0f766e",
+          "color-chart-3": "#c2410c",
+          "color-chart-4": "#7e22ce",
+          "color-chart-5": "#be185d",
+          "color-scrim": "#00000080"
+        },
+        "dark": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "4px",
+          "radius-demo-action": "4px",
+          "radius-field": "4px",
+          "swipeui-material": "preset",
+          "radius-card": "4px",
+          "radius-sheet": "8px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "0 2px 8px #00000029",
+          "shadow-floating": "0 8px 24px #00000052",
+          "shadow-raised": "0 1px 2px #00000066, 0 12px 32px #0000006b, 0 28px 64px #00000052",
+          "color-background": "#000000",
+          "color-foreground": "#faf7f8",
+          "color-card": "#141012",
+          "color-card-foreground": "#faf7f8",
+          "color-popover": "#141012",
+          "color-popover-foreground": "#faf7f8",
+          "color-primary": "#ff91ad",
+          "color-primary-foreground": "#320712",
+          "color-secondary": "#292023",
+          "color-secondary-foreground": "#faf7f8",
+          "color-muted": "#21191c",
+          "color-muted-foreground": "#c8b8be",
+          "color-accent": "#36111e",
+          "color-accent-foreground": "#ffc0d1",
+          "color-destructive": "#ffb4b4",
+          "color-destructive-foreground": "#3f0808",
+          "color-border": "#665058",
+          "color-input": "#a78b95",
+          "color-ring": "#ff91ad",
+          "color-surface": "#141012",
+          "color-surface-elevated": "#292023",
+          "color-glass-tint": "#141012cc",
+          "color-tab-active": "#ff91ad",
+          "color-tab-inactive": "#c8b8be",
+          "color-success": "#66ff00",
+          "color-success-foreground": "#081400",
+          "color-warning": "#fcd34d",
+          "color-warning-foreground": "#451a03",
+          "color-info": "#7dd3fc",
+          "color-info-foreground": "#082f49",
+          "color-chart-1": "#ff91ad",
+          "color-chart-2": "#5eead4",
+          "color-chart-3": "#fdba74",
+          "color-chart-4": "#d8b4fe",
+          "color-chart-5": "#f9a8d4",
+          "color-scrim": "#000000a3"
+        }
+      },
+      "files": []
+    },
+    {
+      "name": "theme-cupertino",
+      "type": "registry:theme",
+      "title": "Cupertino",
+      "description": "Grouped neutral surfaces, blue actions and continuous corners.",
+      "meta": {
+        "version": "3.1.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "theme",
+        "variants": [
+          "light",
+          "dark"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "preset": {
+          "look": "Grouped neutral surfaces, blue actions and continuous corners.",
+          "motion": "springy",
+          "haptics": "light",
+          "glass": "liquid",
+          "schemes": [
+            "light",
+            "dark"
+          ]
+        }
+      },
+      "cssVars": {
+        "theme": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "9999px",
+          "radius-demo-action": "9999px",
+          "radius-field": "16px",
+          "swipeui-material": "preset",
+          "radius-card": "16px",
+          "radius-sheet": "24px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "0 2px 8px #00000014",
+          "shadow-floating": "0 8px 24px #00000029",
+          "shadow-raised": "0 1px 2px #0000000a, 0 10px 28px #00000014, 0 28px 56px #0000000f"
+        },
+        "light": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "9999px",
+          "radius-demo-action": "9999px",
+          "radius-field": "16px",
+          "swipeui-material": "preset",
+          "radius-card": "16px",
+          "radius-sheet": "24px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "0 2px 8px #00000014",
+          "shadow-floating": "0 8px 24px #00000029",
+          "shadow-raised": "0 1px 2px #0000000a, 0 10px 28px #00000014, 0 28px 56px #0000000f",
+          "color-background": "#f2f2f7",
+          "color-foreground": "#19191d",
+          "color-card": "#ffffff",
+          "color-card-foreground": "#19191d",
+          "color-popover": "#ffffff",
+          "color-popover-foreground": "#19191d",
+          "color-primary": "#185abd",
+          "color-primary-foreground": "#ffffff",
+          "color-secondary": "#e5e5eb",
+          "color-secondary-foreground": "#19191d",
+          "color-muted": "#e9e9ef",
+          "color-muted-foreground": "#555560",
+          "color-accent": "#e2ecff",
+          "color-accent-foreground": "#173f80",
+          "color-destructive": "#b91c1c",
+          "color-destructive-foreground": "#ffffff",
+          "color-border": "#c5c5d0",
+          "color-input": "#777784",
+          "color-ring": "#185abd",
+          "color-surface": "#ffffff",
+          "color-surface-elevated": "#e5e5eb",
+          "color-glass-tint": "#ffffff99",
+          "color-tab-active": "#185abd",
+          "color-tab-inactive": "#555560",
+          "color-success": "#66ff00",
+          "color-success-foreground": "#081400",
+          "color-warning": "#92400e",
+          "color-warning-foreground": "#ffffff",
+          "color-info": "#075985",
+          "color-info-foreground": "#ffffff",
+          "color-chart-1": "#185abd",
+          "color-chart-2": "#0f766e",
+          "color-chart-3": "#c2410c",
+          "color-chart-4": "#7e22ce",
+          "color-chart-5": "#be185d",
+          "color-scrim": "#00000080"
+        },
+        "dark": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "9999px",
+          "radius-demo-action": "9999px",
+          "radius-field": "16px",
+          "swipeui-material": "preset",
+          "radius-card": "16px",
+          "radius-sheet": "24px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "0 2px 8px #00000029",
+          "shadow-floating": "0 8px 24px #00000052",
+          "shadow-raised": "0 1px 2px #00000066, 0 12px 32px #0000006b, 0 28px 64px #00000052",
+          "color-background": "#000000",
+          "color-foreground": "#f7f7fb",
+          "color-card": "#1c1c20",
+          "color-card-foreground": "#f7f7fb",
+          "color-popover": "#1c1c20",
+          "color-popover-foreground": "#f7f7fb",
+          "color-primary": "#9ac3ff",
+          "color-primary-foreground": "#08264c",
+          "color-secondary": "#303038",
+          "color-secondary-foreground": "#f7f7fb",
+          "color-muted": "#26262d",
+          "color-muted-foreground": "#c1c1ce",
+          "color-accent": "#142c50",
+          "color-accent-foreground": "#b5d3ff",
+          "color-destructive": "#ffb4b4",
+          "color-destructive-foreground": "#3f0808",
+          "color-border": "#565664",
+          "color-input": "#9191a2",
+          "color-ring": "#9ac3ff",
+          "color-surface": "#1c1c20",
+          "color-surface-elevated": "#303038",
+          "color-glass-tint": "#1c1c20cc",
+          "color-tab-active": "#9ac3ff",
+          "color-tab-inactive": "#c1c1ce",
+          "color-success": "#66ff00",
+          "color-success-foreground": "#081400",
+          "color-warning": "#fcd34d",
+          "color-warning-foreground": "#451a03",
+          "color-info": "#7dd3fc",
+          "color-info-foreground": "#082f49",
+          "color-chart-1": "#9ac3ff",
+          "color-chart-2": "#5eead4",
+          "color-chart-3": "#fdba74",
+          "color-chart-4": "#d8b4fe",
+          "color-chart-5": "#f9a8d4",
+          "color-scrim": "#000000a3"
+        }
+      },
+      "files": []
+    },
+    {
+      "name": "theme-ink",
+      "type": "registry:theme",
+      "title": "Ink",
+      "description": "Pure black and white surfaces, hairline separators and blue actions.",
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "theme",
+        "variants": [
+          "light",
+          "dark"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "preset": {
+          "look": "Pure black and white surfaces, hairline separators and blue actions.",
+          "motion": "smooth",
+          "haptics": "light",
+          "glass": "navigation",
+          "schemes": [
+            "light",
+            "dark"
+          ]
+        }
+      },
+      "cssVars": {
+        "theme": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "var(--radius-md)",
+          "radius-demo-action": "9999px",
+          "radius-field": "10px",
+          "swipeui-material": "preset",
+          "radius-card": "var(--radius-lg)",
+          "radius-sheet": "var(--radius-xl)",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "inset 0 0 0 1px #00000014, 0 2px 8px #00000014",
+          "shadow-floating": "inset 0 0 0 1px #00000014, 0 8px 24px #00000029",
+          "shadow-raised": "inset 0 0 0 1px #00000014, 0 1px 2px #0000000a, 0 10px 28px #00000014, 0 28px 56px #0000000f"
+        },
+        "light": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "var(--radius-md)",
+          "radius-demo-action": "9999px",
+          "radius-field": "10px",
+          "swipeui-material": "preset",
+          "radius-card": "var(--radius-lg)",
+          "radius-sheet": "var(--radius-xl)",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "inset 0 0 0 1px #00000014, 0 2px 8px #00000014",
+          "shadow-floating": "inset 0 0 0 1px #00000014, 0 8px 24px #00000029",
+          "shadow-raised": "inset 0 0 0 1px #00000014, 0 1px 2px #0000000a, 0 10px 28px #00000014, 0 28px 56px #0000000f",
+          "color-background": "#ffffff",
+          "color-foreground": "#000000",
+          "color-card": "#f7f7f7",
+          "color-card-foreground": "#000000",
+          "color-popover": "#ffffff",
+          "color-popover-foreground": "#000000",
+          "color-primary": "#2b54e0",
+          "color-primary-foreground": "#ffffff",
+          "color-secondary": "#efefef",
+          "color-secondary-foreground": "#000000",
+          "color-muted": "#f7f7f7",
+          "color-muted-foreground": "#4a4a4a",
+          "color-accent": "#eaeefc",
+          "color-accent-foreground": "#2b54e0",
+          "color-destructive": "#b42323",
+          "color-destructive-foreground": "#ffffff",
+          "color-border": "#d4d4d4",
+          "color-input": "#a3a3a3",
+          "color-ring": "#2b54e0",
+          "color-surface": "#ffffff",
+          "color-surface-elevated": "#f7f7f7",
+          "color-glass-tint": "#ffffff99",
+          "color-tab-active": "#2b54e0",
+          "color-tab-inactive": "#4a4a4a",
+          "color-success": "#66ff00",
+          "color-success-foreground": "#081400",
+          "color-warning": "#92400e",
+          "color-warning-foreground": "#ffffff",
+          "color-info": "#075985",
+          "color-info-foreground": "#ffffff",
+          "color-chart-1": "#1c5fd4",
+          "color-chart-2": "#0a8a7f",
+          "color-chart-3": "#d9480f",
+          "color-chart-4": "#6f42d9",
+          "color-chart-5": "#c2255c",
+          "color-scrim": "#00000080"
+        },
+        "dark": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "var(--radius-md)",
+          "radius-demo-action": "9999px",
+          "radius-field": "10px",
+          "swipeui-material": "preset",
+          "radius-card": "var(--radius-lg)",
+          "radius-sheet": "var(--radius-xl)",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "inset 0 0 0 1px #ffffff1a",
+          "shadow-floating": "inset 0 0 0 1px #ffffff1f, 0 8px 24px #00000052",
+          "shadow-raised": "inset 0 0 0 1px #ffffff1a, 0 1px 2px #00000066, 0 12px 32px #0000006b, 0 28px 64px #00000052",
+          "color-background": "#000000",
+          "color-foreground": "#ffffff",
+          "color-card": "#0d0d0d",
+          "color-card-foreground": "#ffffff",
+          "color-popover": "#171717",
+          "color-popover-foreground": "#ffffff",
+          "color-primary": "#6d8dff",
+          "color-primary-foreground": "#000000",
+          "color-secondary": "#1f1f1f",
+          "color-secondary-foreground": "#ffffff",
+          "color-muted": "#0d0d0d",
+          "color-muted-foreground": "#9b9b9b",
+          "color-accent": "#0f1424",
+          "color-accent-foreground": "#6d8dff",
+          "color-destructive": "#ff8f8f",
+          "color-destructive-foreground": "#000000",
+          "color-border": "#2e2e2e",
+          "color-input": "#474747",
+          "color-ring": "#6d8dff",
+          "color-surface": "#000000",
+          "color-surface-elevated": "#171717",
+          "color-glass-tint": "#000000cc",
+          "color-tab-active": "#6d8dff",
+          "color-tab-inactive": "#9b9b9b",
+          "color-success": "#66ff00",
+          "color-success-foreground": "#081400",
+          "color-warning": "#fcd34d",
+          "color-warning-foreground": "#451a03",
+          "color-info": "#7dd3fc",
+          "color-info-foreground": "#082f49",
+          "color-chart-1": "#5b9dff",
+          "color-chart-2": "#3ddbc4",
+          "color-chart-3": "#ff8a5c",
+          "color-chart-4": "#b07cff",
+          "color-chart-5": "#ff5fa2",
+          "color-scrim": "#000000a3"
+        }
+      },
+      "files": []
+    },
+    {
+      "name": "theme-ride",
+      "type": "registry:theme",
+      "title": "Ride",
+      "description": "Clear black-and-white hierarchy, blue actions and generous targets.",
+      "meta": {
+        "version": "3.1.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "theme",
+        "variants": [
+          "light",
+          "dark"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "preset": {
+          "look": "Clear black-and-white hierarchy, blue actions and generous targets.",
+          "motion": "smooth",
+          "haptics": "light",
+          "glass": "solid",
+          "schemes": [
+            "light",
+            "dark"
+          ]
+        }
+      },
+      "cssVars": {
+        "theme": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "8px",
+          "radius-demo-action": "8px",
+          "radius-field": "8px",
+          "swipeui-material": "preset",
+          "radius-card": "12px",
+          "radius-sheet": "16px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "44px",
+          "spacing-control-md": "52px",
+          "spacing-control-lg": "60px",
+          "shadow-card": "0 2px 8px #00000014",
+          "shadow-floating": "0 8px 24px #00000029",
+          "shadow-raised": "0 1px 2px #0000000a, 0 10px 28px #00000014, 0 28px 56px #0000000f"
+        },
+        "light": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "8px",
+          "radius-demo-action": "8px",
+          "radius-field": "8px",
+          "swipeui-material": "preset",
+          "radius-card": "12px",
+          "radius-sheet": "16px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "44px",
+          "spacing-control-md": "52px",
+          "spacing-control-lg": "60px",
+          "shadow-card": "0 2px 8px #00000014",
+          "shadow-floating": "0 8px 24px #00000029",
+          "shadow-raised": "0 1px 2px #0000000a, 0 10px 28px #00000014, 0 28px 56px #0000000f",
+          "color-background": "#ffffff",
+          "color-foreground": "#101419",
+          "color-card": "#f5f7fa",
+          "color-card-foreground": "#101419",
+          "color-popover": "#f5f7fa",
+          "color-popover-foreground": "#101419",
+          "color-primary": "#174ea6",
+          "color-primary-foreground": "#ffffff",
+          "color-secondary": "#e6ebf0",
+          "color-secondary-foreground": "#101419",
+          "color-muted": "#eef1f5",
+          "color-muted-foreground": "#465261",
+          "color-accent": "#e0ecff",
+          "color-accent-foreground": "#123e80",
+          "color-destructive": "#b91c1c",
+          "color-destructive-foreground": "#ffffff",
+          "color-border": "#b8c2cf",
+          "color-input": "#63758a",
+          "color-ring": "#174ea6",
+          "color-surface": "#f5f7fa",
+          "color-surface-elevated": "#e6ebf0",
+          "color-glass-tint": "#f5f7fa99",
+          "color-tab-active": "#174ea6",
+          "color-tab-inactive": "#465261",
+          "color-success": "#66ff00",
+          "color-success-foreground": "#081400",
+          "color-warning": "#92400e",
+          "color-warning-foreground": "#ffffff",
+          "color-info": "#075985",
+          "color-info-foreground": "#ffffff",
+          "color-chart-1": "#174ea6",
+          "color-chart-2": "#0f766e",
+          "color-chart-3": "#c2410c",
+          "color-chart-4": "#7e22ce",
+          "color-chart-5": "#be185d",
+          "color-scrim": "#00000080"
+        },
+        "dark": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "8px",
+          "radius-demo-action": "8px",
+          "radius-field": "8px",
+          "swipeui-material": "preset",
+          "radius-card": "12px",
+          "radius-sheet": "16px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "44px",
+          "spacing-control-md": "52px",
+          "spacing-control-lg": "60px",
+          "shadow-card": "0 2px 8px #00000029",
+          "shadow-floating": "0 8px 24px #00000052",
+          "shadow-raised": "0 1px 2px #00000066, 0 12px 32px #0000006b, 0 28px 64px #00000052",
+          "color-background": "#0a0e13",
+          "color-foreground": "#f8fafc",
+          "color-card": "#151c26",
+          "color-card-foreground": "#f8fafc",
+          "color-popover": "#151c26",
+          "color-popover-foreground": "#f8fafc",
+          "color-primary": "#9dc3ff",
+          "color-primary-foreground": "#0c244a",
+          "color-secondary": "#253143",
+          "color-secondary-foreground": "#f8fafc",
+          "color-muted": "#1c2634",
+          "color-muted-foreground": "#b8c4d5",
+          "color-accent": "#112b50",
+          "color-accent-foreground": "#b5d3ff",
+          "color-destructive": "#fca5a5",
+          "color-destructive-foreground": "#450a0a",
+          "color-border": "#46576d",
+          "color-input": "#90a5bf",
+          "color-ring": "#9dc3ff",
+          "color-surface": "#151c26",
+          "color-surface-elevated": "#253143",
+          "color-glass-tint": "#151c26cc",
+          "color-tab-active": "#9dc3ff",
+          "color-tab-inactive": "#b8c4d5",
+          "color-success": "#66ff00",
+          "color-success-foreground": "#081400",
+          "color-warning": "#fcd34d",
+          "color-warning-foreground": "#451a03",
+          "color-info": "#7dd3fc",
+          "color-info-foreground": "#082f49",
+          "color-chart-1": "#9dc3ff",
+          "color-chart-2": "#5eead4",
+          "color-chart-3": "#fdba74",
+          "color-chart-4": "#d8b4fe",
+          "color-chart-5": "#f9a8d4",
+          "color-scrim": "#000000a3"
+        }
+      },
+      "files": []
+    },
+    {
+      "name": "theme-switch",
+      "type": "registry:ui",
+      "title": "Theme switch",
+      "description": "A light, dark and system scheme control wired to the theme provider: a sliding choice or a morphing icon, with an optional full-screen ripple or bars transition.",
+      "dependencies": [
+        "react-native-svg",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/use-haptics",
+        "@swipeui/cn",
+        "@swipeui/theme",
+        "@swipeui/motion",
+        "@swipeui/icon-morph",
+        "@swipeui/pressable",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "slider",
+          "icon-cycle",
+          "transition"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/theme-switch/theme-switch.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/theme-switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-tempo",
+      "type": "registry:theme",
+      "title": "Tempo",
+      "description": "Forest-black surfaces, fresh green actions and capsule controls.",
+      "meta": {
+        "version": "3.1.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "theme",
+        "variants": [
+          "light",
+          "dark"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "preset": {
+          "look": "Forest-black surfaces, fresh green actions and capsule controls.",
+          "motion": "bouncy",
+          "haptics": "soft",
+          "glass": "navigation",
+          "schemes": [
+            "light",
+            "dark"
+          ]
+        }
+      },
+      "cssVars": {
+        "theme": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "9999px",
+          "radius-demo-action": "9999px",
+          "radius-field": "12px",
+          "swipeui-material": "preset",
+          "radius-card": "12px",
+          "radius-sheet": "16px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "0 2px 8px #00000014",
+          "shadow-floating": "0 8px 24px #00000029",
+          "shadow-raised": "0 1px 2px #0000000a, 0 10px 28px #00000014, 0 28px 56px #0000000f"
+        },
+        "light": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "9999px",
+          "radius-demo-action": "9999px",
+          "radius-field": "12px",
+          "swipeui-material": "preset",
+          "radius-card": "12px",
+          "radius-sheet": "16px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "0 2px 8px #00000014",
+          "shadow-floating": "0 8px 24px #00000029",
+          "shadow-raised": "0 1px 2px #0000000a, 0 10px 28px #00000014, 0 28px 56px #0000000f",
+          "color-background": "#f7faf7",
+          "color-foreground": "#112019",
+          "color-card": "#ffffff",
+          "color-card-foreground": "#112019",
+          "color-popover": "#ffffff",
+          "color-popover-foreground": "#112019",
+          "color-primary": "#146c3b",
+          "color-primary-foreground": "#ffffff",
+          "color-secondary": "#e0ece3",
+          "color-secondary-foreground": "#112019",
+          "color-muted": "#eaf2ec",
+          "color-muted-foreground": "#40564a",
+          "color-accent": "#d5f4df",
+          "color-accent-foreground": "#12502d",
+          "color-destructive": "#b91c1c",
+          "color-destructive-foreground": "#ffffff",
+          "color-border": "#b6cbbd",
+          "color-input": "#5e7d69",
+          "color-ring": "#146c3b",
+          "color-surface": "#ffffff",
+          "color-surface-elevated": "#e0ece3",
+          "color-glass-tint": "#ffffff99",
+          "color-tab-active": "#146c3b",
+          "color-tab-inactive": "#40564a",
+          "color-success": "#66ff00",
+          "color-success-foreground": "#081400",
+          "color-warning": "#92400e",
+          "color-warning-foreground": "#ffffff",
+          "color-info": "#075985",
+          "color-info-foreground": "#ffffff",
+          "color-chart-1": "#146c3b",
+          "color-chart-2": "#0f766e",
+          "color-chart-3": "#c2410c",
+          "color-chart-4": "#7e22ce",
+          "color-chart-5": "#be185d",
+          "color-scrim": "#00000080"
+        },
+        "dark": {
+          "radius-sm": "6px",
+          "radius-md": "10px",
+          "radius-lg": "14px",
+          "radius-xl": "20px",
+          "radius-full": "9999px",
+          "text-large-title": "34px",
+          "text-title-1": "28px",
+          "text-title-2": "22px",
+          "text-title-3": "20px",
+          "text-headline": "17px",
+          "text-body": "17px",
+          "text-callout": "16px",
+          "text-subheadline": "15px",
+          "text-footnote": "13px",
+          "text-caption-1": "12px",
+          "text-caption-2": "11px",
+          "radius-control": "9999px",
+          "radius-demo-action": "9999px",
+          "radius-field": "12px",
+          "swipeui-material": "preset",
+          "radius-card": "12px",
+          "radius-sheet": "16px",
+          "font-sans": "system-ui",
+          "font-display": "system-ui",
+          "font-mono": "ui-monospace",
+          "spacing-control-sm": "36px",
+          "spacing-control-md": "44px",
+          "spacing-control-lg": "52px",
+          "shadow-card": "0 2px 8px #00000029",
+          "shadow-floating": "0 8px 24px #00000052",
+          "shadow-raised": "0 1px 2px #00000066, 0 12px 32px #0000006b, 0 28px 64px #00000052",
+          "color-background": "#080e0b",
+          "color-foreground": "#f1faf4",
+          "color-card": "#142019",
+          "color-card-foreground": "#f1faf4",
+          "color-popover": "#142019",
+          "color-popover-foreground": "#f1faf4",
+          "color-primary": "#63df8e",
+          "color-primary-foreground": "#082813",
+          "color-secondary": "#253a2d",
+          "color-secondary-foreground": "#f1faf4",
+          "color-muted": "#1b2c22",
+          "color-muted-foreground": "#b0c9b9",
+          "color-accent": "#123a24",
+          "color-accent-foreground": "#9ef3bb",
+          "color-destructive": "#ffb4b4",
+          "color-destructive-foreground": "#3f0808",
+          "color-border": "#466351",
+          "color-input": "#82a990",
+          "color-ring": "#63df8e",
+          "color-surface": "#142019",
+          "color-surface-elevated": "#253a2d",
+          "color-glass-tint": "#142019cc",
+          "color-tab-active": "#63df8e",
+          "color-tab-inactive": "#b0c9b9",
+          "color-success": "#66ff00",
+          "color-success-foreground": "#081400",
+          "color-warning": "#fcd34d",
+          "color-warning-foreground": "#451a03",
+          "color-info": "#7dd3fc",
+          "color-info-foreground": "#082f49",
+          "color-chart-1": "#63df8e",
+          "color-chart-2": "#5eead4",
+          "color-chart-3": "#fdba74",
+          "color-chart-4": "#d8b4fe",
+          "color-chart-5": "#f9a8d4",
+          "color-scrim": "#000000a3"
+        }
+      },
+      "files": []
+    },
+    {
+      "name": "time-of-day-card",
+      "type": "registry:ui",
+      "title": "Time-of-day card",
+      "description": "A daily summary over morning, afternoon and night skies that follow the local device clock.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-native-svg",
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/text",
+        "@swipeui/motion",
+        "@swipeui/use-ambient-motion",
+        "@swipeui/use-reduce-transparency"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-11-19",
+        "pro": false,
+        "family": "card",
+        "variants": [
+          "daily-focus"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/card/time-of-day-card/time-of-day-card.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/time-of-day-card.tsx"
+        },
+        {
+          "path": "registry/free/card/time-of-day-card/time-of-day-sky.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/card/time-of-day-sky.tsx"
+        },
+        {
+          "path": "registry/free/card/time-of-day-card/time-of-day-palette.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/card/time-of-day-palette.ts"
+        },
+        {
+          "path": "registry/free/card/time-of-day-card/use-time-of-day.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/card/use-time-of-day.ts"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time picker",
+      "description": "OS-native time entry or accessible custom snap wheels with explicit wall-clock values.",
+      "dependencies": [
+        "react-native-svg",
+        "@expo/ui",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/pressable",
+        "@swipeui/slot-text",
+        "@swipeui/popover",
+        "@swipeui/selection-core",
+        "@swipeui/button",
+        "@swipeui/date-picker",
+        "@swipeui/field",
+        "@swipeui/sheet",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.0.4",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "custom",
+          "alarm",
+          "meeting",
+          "states",
+          "native"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/time-picker/use-time-picker.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-time-picker.ts"
+        },
+        {
+          "path": "registry/free/ui/time-picker/time-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/time-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Activity history with explicit status text and a reading-direction-aware rail.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/text",
+        "@swipeui/motion",
+        "@swipeui/cn",
+        "@swipeui/use-ambient-motion"
+      ],
+      "meta": {
+        "version": "3.1.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "delivery",
+          "activity"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/timeline/timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Compact status notifications with an icon, title, detail and close control at either safe-area edge.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-safe-area-context",
+        "react-native-svg",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/overlay-host",
+        "@swipeui/text",
+        "@swipeui/use-haptics",
+        "@swipeui/feedback-core",
+        "@swipeui/pressable"
+      ],
+      "meta": {
+        "version": "5.1.2",
+        "releasedAt": "2026-11-22",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "stack",
+          "top",
+          "pill",
+          "details",
+          "expanded"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/toast/use-toast-gesture.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-toast-gesture.ts"
+        },
+        {
+          "path": "registry/free/ui/toast/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/toast.tsx"
+        },
+        {
+          "path": "registry/free/ui/toast/toast-icon.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/toast-icon.tsx"
+        },
+        {
+          "path": "registry/free/ui/toast/toast-details.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/toast-details.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "Connected state choices for editing tools, layouts and filters.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-gesture-handler",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/selection-core",
+        "@swipeui/field",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-controllable-state",
+        "@swipeui/popover",
+        "@swipeui/pressable",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "1.0.1",
+        "releasedAt": "2026-11-18",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "editor",
+          "view",
+          "filters"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/toggle-group/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/toggle-group.tsx"
+        },
+        {
+          "path": "registry/free/ui/toggle-group/use-toggle-group.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/use-toggle-group.ts"
+        }
+      ]
+    },
+    {
+      "name": "tokens",
+      "type": "registry:lib",
+      "title": "Tokens",
+      "description": "SwipeUI's colour token names, radii, type scale and touch-target size as TypeScript values, for styles that can't use class names.",
+      "meta": {
+        "version": "1.2.0",
+        "releasedAt": "2026-11-02",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/tokens/tokens.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/tokens.ts"
+        }
+      ]
+    },
+    {
+      "name": "top-tabs",
+      "type": "registry:component",
+      "title": "Top tabs",
+      "description": "Tabs for sections inside a screen: a label strip with icons, badges and an underline or pill indicator, over swipeable pages.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/badge",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/tab-bar-core",
+        "@swipeui/tab-bar-icon",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "1.1.2",
+        "releasedAt": "2026-11-15",
+        "pro": false,
+        "family": "tab-bar",
+        "variants": [
+          "default"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/tab-bar/top-tabs/top-tabs.tsx",
+          "type": "registry:component",
+          "target": "components/swipeui/tab-bar/top-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "type": "registry:ui",
+      "title": "Usage meter",
+      "description": "Allowance progress and written category contributions with explicit near/exceeded status.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/badge",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/slot-text",
+        "@swipeui/pressable",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "4.1.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "storage",
+          "credits"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/usage-meter/usage-meter.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/usage-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-ambient-motion",
+      "type": "registry:hook",
+      "title": "Ambient motion lifecycle",
+      "description": "UI viewport sampling and background/reduced-motion pause for shared ambient effects.",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-11-13",
+        "pro": false,
+        "family": "hooks",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/hooks/use-ambient-motion/use-ambient-motion.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/hooks/use-ambient-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-async-action",
+      "type": "registry:hook",
+      "title": "useAsyncAction",
+      "description": "Latest-run async state with minimum pending time, reset timing and unmount-safe callbacks.",
+      "meta": {
+        "version": "1.0.0",
+        "releasedAt": "2026-11-04",
+        "pro": false,
+        "family": "hooks",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/hooks/use-async-action/use-async-action.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/hooks/use-async-action.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-controllable-state",
+      "type": "registry:hook",
+      "title": "useControllableState",
+      "description": "State that works both controlled (value and onValueChange) and uncontrolled (defaultValue), for switches, segmented controls and chips.",
+      "meta": {
+        "version": "1.0.0",
+        "releasedAt": "2026-10-23",
+        "pro": false,
+        "family": "hooks",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/hooks/use-controllable-state/use-controllable-state.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/hooks/use-controllable-state.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-haptics",
+      "type": "registry:hook",
+      "title": "useHaptics",
+      "description": "Selection, impact and notification haptics from expo-haptics, with an off switch that components wire to their haptics prop.",
+      "dependencies": [
+        "expo-haptics"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-10-26",
+        "pro": false,
+        "family": "hooks",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/hooks/use-haptics/use-haptics.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/hooks/use-haptics.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-reduce-transparency",
+      "type": "registry:hook",
+      "title": "useReduceTransparency",
+      "description": "Tracks the iOS Reduce Transparency setting, so glass and blur surfaces can fall back to solid colours.",
+      "meta": {
+        "version": "1.0.0",
+        "releasedAt": "2026-10-23",
+        "pro": false,
+        "family": "hooks",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/hooks/use-reduce-transparency/use-reduce-transparency.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/hooks/use-reduce-transparency.ts"
+        }
+      ]
+    },
+    {
+      "name": "week-strip",
+      "type": "registry:ui",
+      "title": "Week strip",
+      "description": "A wrapping week of local-day choices with button and swipe navigation.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-gesture-handler",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "@swipeui/calendar",
+        "@swipeui/slot-text",
+        "@swipeui/field",
+        "@swipeui/selection-core",
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/date-utils",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state"
+      ],
+      "meta": {
+        "version": "2.0.1",
+        "releasedAt": "2026-11-11",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "weekly-planner"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/ui/week-strip/use-week-strip.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-week-strip.ts"
+        },
+        {
+          "path": "registry/free/ui/week-strip/use-week-gesture.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/ui/use-week-gesture.ts"
+        },
+        {
+          "path": "registry/free/ui/week-strip/week-strip.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/week-strip.tsx"
+        }
+      ]
+    }
+  ]
+}
