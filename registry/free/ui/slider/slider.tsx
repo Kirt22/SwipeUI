@@ -1,4 +1,4 @@
-// swipeui:slider@2.0.1
+// swipeui:slider@2.1.1
 import { useCallback, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AccessibilityInfo, I18nManager, Platform, View } from 'react-native';
@@ -16,6 +16,7 @@ import { useControllableState } from '@/components/swipeui/hooks/use-controllabl
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { cn } from '@/components/swipeui/lib/cn';
+import { useThemeSurface } from '@/components/swipeui/lib/theme';
 import { keyOf, useSelectionHaptics } from '@/components/swipeui/lib/selection-core';
 import type { SelectionHaptics, SelectionKeyEvent } from '@/components/swipeui/lib/selection-core';
 import { Pressable } from '@/components/swipeui/ui/pressable';
@@ -567,6 +568,8 @@ function Thumb({
       ],
     };
   });
+  // With the Glass material the thumb is a drop of glass over the track (a solid fallback elsewhere).
+  const glass = useThemeSurface('action', 'rounded-full');
   // The bubble fits its text; the measured width keeps it centred and inside the track.
   const [bubbleWidth, setBubbleWidth] = useState(56);
   // With `tilt` (Elastic slider's tag), the bubble trails the thumb on a softer spring and leans
@@ -648,9 +651,14 @@ function Thumb({
             style={THUMB_HIT}
           >
             <View
-              className="rounded-full border border-input bg-card shadow-card"
+              className={cn(
+                'relative rounded-full shadow-card',
+                glass ? 'bg-transparent' : 'border border-input bg-card',
+              )}
               style={{ width: size, height: size }}
-            />
+            >
+              {glass}
+            </View>
           </View>
         </Animated.View>
       </View>

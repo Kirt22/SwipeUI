@@ -1,4 +1,4 @@
-// swipeui:carousel@3.1.0
+// swipeui:carousel@3.3.0
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { AccessibilityInfo, AppState, Platform, useWindowDimensions } from 'react-native';
 import type { View } from 'react-native';

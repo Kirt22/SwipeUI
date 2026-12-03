@@ -3,7 +3,7 @@ name: swipeui-design
 description: Design method and SwipeUI house style for React Native and Expo interfaces. Use when building or restyling a mobile screen, choosing and configuring SwipeUI components, adding a tab bar, paywall, form, card or sheet, matching an app's existing design, auditing a screen, setting up or updating a design profile, or polishing a component library. Puts the user's direction and the project's own design system ahead of SwipeUI defaults.
 license: MIT
 metadata:
-  version: '0.1.1'
+  version: '0.1.36'
 ---
 
 # SwipeUI design
@@ -31,7 +31,7 @@ If it isn't clear which, it is the first.
 
 1. Read the project context: profile files if present, otherwise the theme file, a couple of existing screens and the installed components. No profile? Use what the code shows, say which defaults you assumed, and offer `init` once.
 2. State the screen's purpose and its one primary action in a sentence before choosing anything.
-3. Choose real catalogue items by the job they do. Read each candidate's actual API before using it. [references/components.md](references/components.md)
+3. Choose real catalogue items by the job they do. Read each candidate's actual API before using it. [references/components.md](references/components.md) For a whole app screen, check the kits first. [references/blocks.md](references/blocks.md)
 4. Compose. [references/composition.md](references/composition.md)
 5. Cover the states the screen can be in: loading, empty, error, disabled, long content.
 6. Audit, then look at the result and refine. [references/checklist.md](references/checklist.md)
@@ -61,6 +61,12 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 | [references/init.md](references/init.md)                   | Creating a profile                                                       |
 | [references/learn.md](references/learn.md)                 | Updating a profile from edits                                            |
 | [references/authoring.md](references/authoring.md)         | Building or polishing reusable components                                |
+| [references/blocks.md](references/blocks.md)               | A whole app screen: which kit, and how every kit is wired                |
+| [references/kit-music.md](references/kit-music.md)         | Listening sessions, lyric seeking and queue order                        |
+| [references/kit-social.md](references/kit-social.md)       | Photo feed, story receipts, profiles and SocialAdapter wiring            |
+| [references/kit-assistant.md](references/kit-assistant.md) | Assistant streaming, history and adapter wiring                          |
+| [references/kit-chat.md](references/kit-chat.md)           | Messaging screens, adapter and audio hooks                               |
+| [references/kit-settings.md](references/kit-settings.md)   | Settings screens: the schema, values, adapter and routes                 |
 
 ## Never
 
@@ -73,4 +79,4 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 
 ## What this version includes
 
-Version 0.1.1 is guidance only. It bundles no scripts: extraction, auditing and diffing are done by reading the project's files with the agent's own tools. Catalogue lookups go through the SwipeUI CLI and website, and through the SwipeUI MCP server's tools where the client has them.
+Version 0.1.36 adds light and dark to the Social recipe: the feed follows the app's scheme, stories and Reels stay dark (`darkChrome`), and `onDestinationChange` reports dock switches. Version 0.1.35 fixes an image example in the AI Assistant recipe that read as a link. Version 0.1.34 adds the Music home's song taps that open the player, the playing song's highlight and the promo menu to the Music recipe. Version 0.1.33 updates the overlay guide link. Version 0.1.32 adds the attachment picker (Add to chat) to the AI group. Version 0.1.31 adds the AI chat (the thread, thinking and sources over each answer, a new chat's greeting and the send flight) to the AI group. Version 0.1.30 adds the AI message (text, code, tables, charts, images, citations, stopped) to the AI group. Version 0.1.29 adds the AI actions (thinking, searching with sources, steps) to the AI group. Version 0.1.28 moves the AI parts into their own Pro group and makes the model picker Pro. Version 0.1.27 adds the Music kit's standalone parts, starting with the docked mini player. Version 0.1.26 adds the model picker and the sheet's grouped parts to the AI Assistant kit's standalone parts. Version 0.1.25 adds the AI composer to the AI Assistant kit's standalone parts. Version 0.1.24 adds the AI Assistant kit's standalone parts, starting with the drawer (push and overlay, with header, row, section and footer parts). Version 0.1.23 rewrites the Music recipe for Encore (a player layer over the tabs, a queue sheet, a track menu) and the AI Assistant recipe for Ember (a push drawer, model and depth sheets, answers that show their working). Version 0.1.22 adds the Social reels screen to the Social recipe: tap for sound, hold to pause, edge hold to play faster, double-tap hearts and the feed's in-place Reels tab. Version 0.1.21 names the Social look Prism and drops the old codename from the Social recipe. Version 0.1.11 marks Chat composer and Chat thread as Pro and shows how a custom recording view reads the composer's live meter without re-rendering the screen. Version 0.1.10 added the Music recipe for a shared player, timed lyrics and editable Up next. It has the Blocks chapter with Settings, Messaging, AI Assistant Social and Music recipes; the Messaging recipe now covers the Leaf variant, a familiar phone-messenger look with native tabs, swipe actions, a chat actions sheet, tailed bubbles and a contact page; the Settings recipe now covers its glass header, drawn icons, links and Premium locks, the full-screen and iOS modal variants, the upgrade dialog, colour themes, the Download Button export and the inline-edit account. The Assistant recipe covers adapter-supplied follow-up questions. It bundles no scripts: extraction, auditing and diffing are done by reading the project's files with the agent's own tools. Catalogue lookups go through the SwipeUI CLI and website, and through the SwipeUI MCP server's tools where the client has them.

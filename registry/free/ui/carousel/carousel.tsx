@@ -1,4 +1,4 @@
-// swipeui:carousel@3.1.0
+// swipeui:carousel@3.3.0
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComponentRef, ReactNode } from 'react';
 import { FlatList, I18nManager, Platform, ScrollView, View } from 'react-native';
@@ -20,6 +20,7 @@ export type CarouselPage = {
 };
 export type CarouselProps = {
   /** Constrain the page viewport to width / height; omit for intrinsic content. */ pageAspectRatio?: number;
+  /** Clip the page viewport to the card radius. @default true */ rounded?: boolean;
   /** Position navigation over the page or below it. @default 'inside' */ navigationPlacement?:
     'inside' | 'below';
   /** Opt-in automatic page changes. @default false */ autoPlay?: boolean;
@@ -47,6 +48,9 @@ export type CarouselProps = {
   /** Empty collection label. @default 'No pages' */ emptyLabel?: string;
   /** Controlled page index. */ index?: number;
   /** Initial page index. @default 0 */ defaultIndex?: number;
+  /** Reports the nearest page during a user swipe, independently of committed navigation. */ onVisibleIndexChange?: (
+    index: number,
+  ) => void;
   /** Reports navigation intent, including automatic progression. */ onIndexChange?: (
     index: number,
   ) => void;
@@ -60,6 +64,7 @@ const renderPagesScrollView = (props: ScrollViewProps) => <ScrollView {...props}
 export function Carousel({
   pages,
   pageAspectRatio,
+  rounded = true,
   emptyLabel = 'No pages',
   showIndicators = true,
   showNavigation = true,
@@ -69,6 +74,7 @@ export function Carousel({
   index,
   defaultIndex = 0,
   onIndexChange,
+  onVisibleIndexChange,
   motion: override,
   navigationPlacement = 'inside',
   autoPlay = false,
@@ -105,6 +111,7 @@ export function Carousel({
   const previousButton = useRef<ComponentRef<typeof View>>(null);
   const nextButton = useRef<ComponentRef<typeof View>>(null);
   const motion = useMotion('select', override);
+  const swipePreview = useRef<number | null>(null);
   const previousWidth = useRef(0);
   const previousPage = useRef(page);
   const advance = useCallback(() => {
@@ -160,6 +167,9 @@ export function Carousel({
         animated: !motion.reduced,
       });
   }, [page, showThumbnails, thumbnailSize, width, motion.reduced]);
+  function nearestPage(offset: number) {
+    return Math.max(0, Math.min(pages.length - 1, Math.round(offset / width)));
+  }
   function choose(next: number) {
     if (autoPlay) setFocusStopped(true);
     setPage(next);
@@ -224,7 +234,7 @@ export function Carousel({
         </Text>
       ) : null}
       <View
-        className="relative overflow-hidden rounded-card"
+        className={cn('relative overflow-hidden', rounded && 'rounded-card')}
         style={pageAspectRatio ? { height: width / pageAspectRatio } : undefined}
       >
         {autoPlay && showPlaybackControl && pages.length > 1 ? (
@@ -297,15 +307,31 @@ export function Carousel({
                 {item.content}
               </View>
             )}
+            scrollEventThrottle={onVisibleIndexChange ? 16 : undefined}
+            onScroll={
+              onVisibleIndexChange
+                ? (event) => {
+                    if (swipePreview.current === null) return;
+                    const nearest = nearestPage(event.nativeEvent.contentOffset.x);
+                    if (nearest !== swipePreview.current) {
+                      swipePreview.current = nearest;
+                      onVisibleIndexChange(nearest);
+                    }
+                  }
+                : undefined
+            }
             onScrollBeginDrag={() => {
+              swipePreview.current = page;
               if (autoPlay) setFocusStopped(true);
             }}
             onMomentumScrollEnd={(event) => {
-              const next = Math.max(
-                0,
-                Math.min(pages.length - 1, Math.round(event.nativeEvent.contentOffset.x / width)),
-              );
-              if (pages.length) setPage(next);
+              const next = nearestPage(event.nativeEvent.contentOffset.x);
+              if (pages.length) {
+                if (swipePreview.current !== null && swipePreview.current !== next)
+                  onVisibleIndexChange?.(next);
+                setPage(next);
+              }
+              swipePreview.current = null;
               setRevision((v) => v + 1);
             }}
             testID={testID ? `${testID}-pages` : undefined}

@@ -1,0 +1,84 @@
+name: Bug report
+description: A free component, the CLI, the MCP server or the design skill doesn't work as documented.
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Please search the existing issues first. Security problems go to [private reporting](https://github.com/Kirt22/SwipeUI/security/advisories/new), never here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - A component or block
+        - The CLI (@swipeui/cli)
+        - The MCP server (@swipeui/mcp)
+        - The design skill
+        - The docs or the website
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Component and version
+      description: The first line of the file, or the package version for the CLI and MCP server.
+      placeholder: '// swipeui:slider@2.1.1'
+  - type: input
+    id: sdk
+    attributes:
+      label: Expo SDK or React Native version
+      placeholder: Expo SDK 58
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - iOS
+        - Android
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS version
+      placeholder: iPhone 16 Pro, iOS 26.1
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: How the app runs
+      options:
+        - Development build
+        - Expo Go
+        - Release build
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The smallest code that shows it
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screen recording or screenshots
+      description: Drop files here. A recording helps a lot with motion and gestures.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the existing issues.
+          required: true
+        - label: This doesn't include Pro source. For Pro components, I'll email support@swipeui.app.
+          required: true

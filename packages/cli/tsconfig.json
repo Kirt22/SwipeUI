@@ -1,0 +1,17 @@
+{
+  "extends": "@repo/config/tsconfig/strict.json",
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["es2023"],
+    "types": ["node"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "noEmit": true,
+    // Matches @repo/registry-core, which the CLI bundles as source.
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src/**/*.ts", "*.config.ts", "package.json"]
+}

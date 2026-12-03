@@ -1,6 +1,7 @@
-// swipeui:avatar@1.1.2
+// swipeui:avatar@1.2.0
 import { cva } from 'class-variance-authority';
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { Image, View } from 'react-native';
 import type { ImageSourcePropType, StyleProp, ViewStyle } from 'react-native';
 import { cn } from '@/components/swipeui/lib/cn';
@@ -48,10 +49,17 @@ export type AvatarProps = {
   /** The photo. While it is missing, loading fails or it is undefined, the initials show. */
   source?: ImageSourcePropType;
   /**
-   * The diameter: `sm` 32pt, `md` 40pt, `lg` 56pt.
+   * The diameter: `sm` 32pt, `md` 40pt, `lg` 56pt. For a larger profile photo, add a size class
+   * such as `size-28` and pass large initials as `fallback`.
    * @default 'md'
    */
   size?: AvatarSize;
+  /**
+   * Drawn instead of the initials while there's no photo, such as a person glyph for a contact
+   * with no picture. The name is still read by screen readers.
+   * @default undefined (the initials)
+   */
+  fallback?: ReactNode;
   /** Classes merged over the size. */
   className?: string;
   /** Style escape hatch for the container. */
@@ -72,6 +80,7 @@ export function Avatar({
   status,
   statusLabel = status,
   size = 'md',
+  fallback,
   className,
   style,
   testID,
@@ -97,6 +106,8 @@ export function Avatar({
             className="size-full"
             testID={testID ? `${testID}-image` : undefined}
           />
+        ) : fallback != null ? (
+          fallback
         ) : (
           <Text
             className={cn('font-semibold text-muted-foreground', INITIALS_TEXT[size])}

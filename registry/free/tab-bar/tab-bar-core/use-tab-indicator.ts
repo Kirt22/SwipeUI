@@ -1,4 +1,4 @@
-// swipeui:tab-bar-core@1.3.0
+// swipeui:tab-bar-core@1.4.0
 // The drag uses Gesture Handler's builder API, which versions 2 and 3 both support.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Gesture } from 'react-native-gesture-handler';
@@ -8,7 +8,6 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { useHaptics } from '@/components/swipeui/hooks/use-haptics';
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
-import type { TabBarItem } from '@/components/swipeui/tab-bar/use-tab-bar';
 
 /** Where a tab sits in its row, from its `onLayout`, measured from the row's physical left edge. */
 export type TabLayout = { x: number; width: number };
@@ -36,12 +35,15 @@ export function followX(x: number, width: number, layouts: readonly TabLayout[])
   const first = layouts[0];
   const last = layouts[layouts.length - 1];
   if (!first || !last) return 0;
-  return Math.min(Math.max(x - width / 2, first.x), last.x + last.width - width);
+  return Math.min(
+    Math.max(x - width / 2, Math.min(first.x, last.x)),
+    Math.max(first.x + first.width, last.x + last.width) - width,
+  );
 }
 
 export type UseTabIndicatorOptions = {
   /** The tabs from `useTabBar`. A drag selects the tab it is released on with `onSelect`, once. */
-  items: readonly TabBarItem[];
+  items: readonly { onSelect: () => void }[];
   /** The selected tab, from `useTabBar`. */
   activeIndex: number;
   /**
@@ -59,6 +61,8 @@ export type UseTabIndicatorOptions = {
    * @default false
    */
   glideOnLayout?: boolean;
+  /** Track the finger continuously and spring into place. Disable to step between tabs. @default true */
+  smoothGlide?: boolean;
   /** Local motion feel or spring override. @default the app feel */
   motion?: MotionOverride;
   /** Called when the indicator lands on a new selection. Pass `useTabBar`'s `onSelectionSettled`. */
@@ -114,6 +118,7 @@ export function useTabIndicator({
   scrub = true,
   haptics = true,
   glideOnLayout = false,
+  smoothGlide = true,
   motion: override,
   onSettled,
   testID,
@@ -177,6 +182,7 @@ export function useTabIndicator({
     restX.set(targetX);
     // Glide for a new selection or a release; a first measure or a resize is not movement to show.
     const glide =
+      smoothGlide &&
       previous !== undefined &&
       (glideOnLayout || previous.index !== activeIndex || previous.settle !== settle) &&
       !reduced;
@@ -206,6 +212,7 @@ export function useTabIndicator({
     activeIndex,
     settle,
     glideOnLayout,
+    smoothGlide,
     reduced,
     spring,
     hover,
@@ -217,6 +224,11 @@ export function useTabIndicator({
   const onHover = useCallback((index: number) => {
     latest.current.feedback.selection();
     setHoverIndex(index);
+  }, []);
+  const onCancel = useCallback(() => {
+    velocity.current = 0;
+    setHoverIndex(null);
+    setSettle((value) => value + 1);
   }, []);
   const onRelease = useCallback((index: number, speed: number) => {
     velocity.current = speed;
@@ -253,15 +265,19 @@ export function useTabIndicator({
         const index = tabIndexAt(event.x, known);
         const tab = known[index];
         if (!tab) return;
-        x.set(followX(event.x, tab.width, known));
+        x.set(smoothGlide ? followX(event.x, tab.width, known) : tab.x);
         if (index !== hover.get()) {
           hover.set(index);
-          width.set(reduced ? tab.width : withSpring(tab.width, spring));
+          width.set(reduced || !smoothGlide ? tab.width : withSpring(tab.width, spring));
           scheduleOnRN(onHover, index);
         }
       })
-      .onEnd((event) => {
+      .onEnd((event, success) => {
         'worklet';
+        if (!success) {
+          scheduleOnRN(onCancel);
+          return;
+        }
         const index = tabIndexAt(event.x, known);
         if (index < 0) return;
         scheduleOnRN(onRelease, index, reduced ? 0 : event.velocityX);
@@ -273,6 +289,8 @@ export function useTabIndicator({
       });
   }, [
     scrub,
+    smoothGlide,
+    onCancel,
     ready,
     known,
     testID,

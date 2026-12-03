@@ -1,0 +1,86 @@
+# @swipeui/cli
+
+Add SwipeUI components and blocks to your Expo or React Native app. The CLI copies the source into your project, so you own and can edit every file.
+
+```sh
+npx @swipeui/cli init
+npx @swipeui/cli add button
+```
+
+Requirements: Node 20.12 or later, Expo SDK 57 or 58 (or React Native 0.82+ with Expo modules), and the New Architecture. Components are styled with [Uniwind](https://docs.uniwind.dev).
+
+## Commands
+
+| Command                     | What it does                                                                                                                                                                              |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `init`                      | Installs Uniwind and Tailwind, wraps `metro.config.js`, imports the owned `swipeui-theme.css` from `global.css`, writes `components.json`, adds the `cn` helper and ignores `.env*.local` |
+| `add <items…>`              | Adds items and the items they depend on, then installs their packages                                                                                                                     |
+| `list`                      | Lists every item. `--family <family>` and `--tier free\|pro` filter it                                                                                                                    |
+| `theme list/add/set/remove` | Lists and manages presets in the owned theme file                                                                                                                                         |
+| `doctor`                    | Checks your setup and prints a fix for each problem                                                                                                                                       |
+
+Options: `--cwd <path>`, `-y, --yes` (no prompt), `--dry-run` (show the plan, change nothing), `--overwrite` (replace files that differ from the registry), `--skip-install` (print the install command instead of running it), `--json`, `-h, --help`, `-v, --version`.
+
+## What it changes
+
+- Files go to `components/swipeui/…`, under `src/` when your alias or project uses it. Each file starts with a `// swipeui:<item>@<version>` line so future updates can be tracked; keep it.
+- Imports between SwipeUI files use your tsconfig alias (such as `@/`) in Expo projects. In apps started with the React Native CLI, whose Metro doesn't read tsconfig paths, they are relative.
+- Packages install with `npx expo install` when your project depends on `expo`, so versions match your SDK, and with your package manager otherwise.
+- `init` only adds theme tokens that are missing, so your values always win. It recognises shadcn-style tokens and derives the SwipeUI extras from them; when another component library already defines theme variables, it maps the SwipeUI tokens onto them.
+- If you've edited a file, `add` leaves it alone and tells you; `--overwrite` replaces it.
+
+The registry is shadcn-compatible, so `npx shadcn add @swipeui/button` also works with the `components.json` that `init` writes. shadcn removes the version line, though, so prefer this CLI.
+
+## For agents and scripts
+
+`--json` prints exactly one JSON object on stdout:
+
+```json
+{
+  "ok": true,
+  "command": "add",
+  "dryRun": false,
+  "project": { "kind": "expo" },
+  "files": [{ "path": "src/components/swipeui/ui/button.tsx", "action": "create" }],
+  "dependencies": { "installed": ["expo-haptics"], "command": "npx expo install expo-haptics" },
+  "notes": [],
+  "nextSteps": []
+}
+```
+
+File actions are `create`, `update`, `skip` and `unchanged`. Errors look like `{ "ok": false, "command": "add", "error": { "code": "not-found", "message": "…", "fix": "…" } }`. Exit codes: 0 success, 1 error, 2 when `doctor` finds problems.
+
+## Environment
+
+| Variable               | Purpose                                                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `SWIPEUI_REGISTRY_URL` | Use another registry, such as a local one. The default is `https://swipeui.app`                                 |
+| `SWIPEUI_LICENSE_KEY`  | Pro licence key. Keep it in `.env.local`; never use an `EXPO_PUBLIC_` name, which would ship it inside your app |
+
+Pro items need a SwipeUI Pro licence key; see [swipeui.app/pricing](https://swipeui.app/pricing). Free items install without one.
+
+The CLI sends no telemetry. It talks only to the registry and runs your package manager.
+
+Bundled third-party licences are in `dist/THIRD_PARTY_LICENSES.md`.
+
+## Developing (monorepo only)
+
+`pnpm --filter @swipeui/cli build | test | typecheck | lint`. Try it against a local registry: `pnpm registry:build && pnpm registry:serve`, then `SWIPEUI_REGISTRY_URL=http://localhost:4319 node packages/cli/dist/index.mjs init --cwd <app>`.
+
+## Theme presets
+
+`init --theme <ink|cinema|ride|tempo|cupertino>` (Ink is the default) creates `swipeui-theme.css` beside the detected global stylesheet and imports it once. Re-running init preserves edited values. It migrates the old inline SwipeUI block and canonical global token definitions while leaving unrelated selectors and utilities intact.
+
+```sh
+npx @swipeui/cli init --theme cinema
+npx @swipeui/cli theme list
+npx @swipeui/cli theme add ride tempo
+npx @swipeui/cli theme set cupertino
+npx @swipeui/cli theme remove ride
+```
+
+Theme commands support `--json`, `--dry-run`, `--cwd` and `--overwrite`. `theme set` changes unchanged preset values and keeps edits; `--overwrite` replaces those edits. The base preset cannot be removed. The CLI touches only the managed theme block and a recognized literal `extraThemes` list; dynamic Metro configurations get a manual step. Restart Metro with `--clear` after adding or removing themes.
+
+The file includes static metadata for the base name and system font aliases. Editing `--font-display`, `--font-sans` or `--font-mono` changes that role across platforms; the internal aliases select system font names on Android. No font is downloaded. For hand-authored files, `ThemeProvider basePreset` can supply the base name explicitly.
+
+`doctor` checks the file and its import, complete variable sets per scheme and registered extra themes. When another component library already defines `muted` and `accent`, they keep that library's meanings, so they can look different from SwipeUI-only projects. Theme presets are written with these CLI commands, not `shadcn add`.

@@ -1,4 +1,4 @@
-// swipeui:list-section@2.2.0
+// swipeui:list-section@2.3.0
 import { Children } from 'react';
 import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
 import { useMotion } from '@/components/swipeui/lib/motion';
@@ -21,6 +21,11 @@ export type ListSectionProps = {
     'raised' | 'filled' | 'plain';
   /** Draw quiet inset separators between children. @default true */ separators?: boolean;
   /** Separator inset from each logical edge, in points. @default 16 */ separatorInset?: number;
+  /**
+   * Separator inset from the logical start edge only, such as lining separators up with the text
+   * after an icon. The end keeps `separatorInset`. @default separatorInset
+   */
+  separatorInsetStart?: number;
   /** Optional independent action beside the section heading. */ headerAction?: ReactNode;
   /** Root classes. */ className?: string;
   /** Root layout escape hatch. */ style?: StyleProp<ViewStyle>;
@@ -38,6 +43,7 @@ export function ListSection({
   surface,
   separators = true,
   separatorInset = 16,
+  separatorInsetStart,
   headerAction,
   className,
   style,
@@ -98,7 +104,7 @@ export function ListSection({
                   testID={testID ? `${testID}-separator-${index}` : undefined}
                   className="h-px bg-foreground/5"
                   style={{
-                    marginStart: Math.max(0, separatorInset),
+                    marginStart: Math.max(0, separatorInsetStart ?? separatorInset),
                     marginEnd: Math.max(0, separatorInset),
                   }}
                 />

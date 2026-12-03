@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Generated: collapsed in diffs and left out of the language statistics
+registry.json linguist-generated=true
+pnpm-lock.yaml linguist-generated=true -diff
+CHANGELOG.md linguist-generated=true
+
+*.png binary
+*.webp binary
+*.jpg binary
+*.mp4 binary

@@ -1,4 +1,4 @@
-// swipeui:list-row@2.1.0
+// swipeui:list-row@2.4.0
 import { memo } from 'react';
 import { SwipeActions } from '@/components/swipeui/ui/swipe-actions';
 import type { SwipeAction } from '@/components/swipeui/ui/swipe-actions';
@@ -29,10 +29,41 @@ export type ListRowProps = {
   fullSwipe?: boolean;
   /** Receives asynchronous swipe failures. */
   onSwipeError?: (error: unknown) => void;
-  /** The main line. */
+  /** The main line. It names the row for screen readers even when `titleContent` draws it. */
   title: string;
+  /**
+   * Draws the main line instead of the plain `title`, such as a search match highlighted inside
+   * it. `title` still provides the spoken name. @default undefined
+   */
+  titleContent?: ReactNode;
   /** A second, quieter line. */
   subtitle?: string;
+  /**
+   * Caps the plain `subtitle` at this many lines, ending in an ellipsis, as a message preview does.
+   * @default undefined (no limit)
+   */
+  subtitleLines?: number;
+  /**
+   * Draws the second line instead of the plain `subtitle`, such as read ticks before a message
+   * preview. `subtitle` still provides the spoken text. @default undefined
+   */
+  subtitleContent?: ReactNode;
+  /**
+   * Width of each revealed swipe action, in points.
+   * @default 80
+   */
+  swipeActionWidth?: number;
+  /**
+   * What each revealed swipe action shows: its label, or its `icon` above the label.
+   * @default 'label'
+   */
+  swipeRevealLayout?: 'label' | 'icon-label';
+  /**
+   * The row's resting surface while it has swipe actions. It covers the revealed actions, so keep
+   * it opaque, such as `bg-background` for a row on the screen's background.
+   * @default 'bg-card'
+   */
+  swipeSurfaceClassName?: string;
   /** Shown before the text, such as an icon or `Avatar`. */
   leading?: ReactNode;
   /** Shown after the text, such as a value, `Badge` or `Switch`. */
@@ -44,6 +75,8 @@ export type ListRowProps = {
   chevron?: boolean;
   /** Makes the row pressable, announced as a button. */
   onPress?: (event: GestureResponderEvent) => void;
+  /** Optional secondary action when holding a pressable row. @default undefined */
+  onLongPress?: (event: GestureResponderEvent) => void;
   /** Prevent primary and swipe activation. @default false */
   disabled?: boolean;
   /**
@@ -81,11 +114,15 @@ function ListRowContent({
   onSwipeError,
   density = 'regular',
   title,
+  titleContent,
   subtitle,
+  subtitleLines,
+  subtitleContent,
   leading,
   trailing,
   chevron,
   onPress,
+  onLongPress,
   disabled,
   haptics = true,
   motion: motionOverride,
@@ -102,9 +139,15 @@ function ListRowContent({
     <>
       {leading}
       <View className="min-w-0 flex-1 gap-0.5">
-        <Text className="font-semibold">{title}</Text>
-        {subtitle ? (
-          <Text variant="subheadline" className="text-muted-foreground">
+        {titleContent ?? <Text className="font-semibold">{title}</Text>}
+        {subtitleContent != null ? (
+          subtitleContent
+        ) : subtitle ? (
+          <Text
+            variant="subheadline"
+            numberOfLines={subtitleLines}
+            className="text-muted-foreground"
+          >
             {subtitle}
           </Text>
         ) : null}
@@ -128,7 +171,7 @@ function ListRowContent({
     </>
   );
 
-  if (!onPress) {
+  if (!onPress && !onLongPress) {
     // Not grouped for screen readers, so a trailing Switch or button stays reachable.
     return (
       <View
@@ -168,9 +211,10 @@ function ListRowContent({
       }}
       accessibilityState={{ disabled: Boolean(disabled) }}
       disabled={disabled}
+      onLongPress={onLongPress}
       onPress={(event) => {
         feedback.selection();
-        onPress(event);
+        onPress?.(event);
       }}
       className={cn(
         ROW,
@@ -195,6 +239,9 @@ export const ListRow = memo(function ListRow({
   endActions = [],
   fullSwipe = true,
   onSwipeError,
+  swipeActionWidth,
+  swipeRevealLayout,
+  swipeSurfaceClassName = 'bg-card',
   ...props
 }: ListRowProps) {
   if (!startActions.length && !endActions.length) return <ListRowContent {...props} />;
@@ -203,7 +250,9 @@ export const ListRow = memo(function ListRow({
       actionLayout={swipeActionLayout}
       showActionButtons={showSwipeActionButtons}
       className="rounded-none"
-      contentClassName="bg-card"
+      contentClassName={swipeSurfaceClassName}
+      actionWidth={swipeActionWidth}
+      revealLayout={swipeRevealLayout}
       startActions={startActions}
       endActions={endActions}
       fullSwipe={fullSwipe}

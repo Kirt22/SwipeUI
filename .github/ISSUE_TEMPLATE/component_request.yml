@@ -1,0 +1,29 @@
+name: Component request
+description: A component, variant or screen you'd like SwipeUI to have.
+labels: [component request]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What should it do?
+      description: The job it does for the people using your app.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where would you use it?
+      description: The screen or flow, and what you use there today.
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples you like
+      description: Links to apps, recordings or designs that do it well.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platforms
+      multiple: true
+      options:
+        - iOS
+        - Android

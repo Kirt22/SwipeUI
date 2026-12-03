@@ -1,0 +1,50 @@
+import { createRegistryClient } from '@repo/registry-core';
+import { filterCatalogue, groupItems } from '../core/catalogue.ts';
+import { registryUrl } from '../core/env.ts';
+import { readFiles } from '../io/fs.ts';
+import type { Context } from './context.ts';
+
+/** `swipeui list`: every item in the catalogue, optionally by family or tier. */
+export async function list(context: Context) {
+  const { output, flags, env } = context;
+  const config = await readFiles(context.cwd, ['components.json']);
+  const client = createRegistryClient({
+    baseUrl: registryUrl(env, config.get('components.json')),
+    ...(context.fetch ? { fetch: context.fetch } : {}),
+  });
+  output.intro('swipeui list');
+  const catalogue = await output.task(
+    'Fetching the catalogue',
+    () => client.getCatalogue(),
+    () => 'Fetched the catalogue',
+  );
+  const items = filterCatalogue(catalogue, { family: flags.family, tier: flags.tier });
+  output.lines(
+    groupItems(items).map(
+      (group) =>
+        `${group.name.padEnd(14)}${group.items.map((item) => `${item.name} ${item.version}${item.tier === 'pro' ? ' (Pro)' : ''}`).join(' · ')}`,
+    ),
+  );
+  const free = items.filter((item) => item.tier === 'free').length;
+  output.done(
+    {
+      command: 'list',
+      dryRun: false,
+      project: null,
+      files: [],
+      dependencies: { installed: [], command: null },
+      notes: [],
+      nextSteps: [],
+      items: items.map(({ name, title, family, tier, version, docs }) => ({
+        name,
+        title,
+        family,
+        tier,
+        version,
+        docs,
+      })),
+    },
+    items.length === 0 ? 'No items match.' : `${free} free, ${items.length - free} Pro`,
+  );
+  return 0;
+}

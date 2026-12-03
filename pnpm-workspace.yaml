@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+
+# Install scripts are opt-in (pnpm strictDepBuilds). These packages ship prebuilt binaries
+# as optional dependencies, so their scripts would only verify or download fallbacks.
+allowBuilds:
+  esbuild: false
+  unrs-resolver: false

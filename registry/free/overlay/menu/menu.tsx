@@ -1,4 +1,4 @@
-// swipeui:menu@1.7.1
+// swipeui:menu@1.8.0
 import { useThemeSurface } from '@/components/swipeui/lib/theme';
 import Animated, { FadeIn, FadeInDown, FadeOut } from 'react-native-reanimated';
 import { useMotion } from '@/components/swipeui/lib/motion';
@@ -46,6 +46,13 @@ export type MenuAction = {
   /** A nested action collection for this item. */ children?: readonly MenuAction[];
   /** Optional heading for a contiguous group of anchored actions. */ group?: string;
   /** Leading icon in the JavaScript engine: a node or a function given `{ color, size }`. Native menus ignore it. */ icon?: ButtonIcon;
+  /**
+   * The current choice among options: a check at the row's end, announced as checked. The
+   * JavaScript engine and the iOS system menu draw it; Android's system menu can't, so use the
+   * JavaScript engine there when the check matters.
+   * @default undefined
+   */
+  checked?: boolean;
 };
 /** Clipped physical window frame for a JavaScript action row. */
 export type MenuActionFrame = {
@@ -199,10 +206,11 @@ export function Menu({
     );
   }, [actions, disabled, onActionFramesChange, rows, viewport, visible]);
   const feedback = useHaptics(haptics);
-  const [destructive, foreground, muted] = useCSSVariable([
+  const [destructive, foreground, muted, primary] = useCSSVariable([
     '--color-destructive',
     '--color-foreground',
     '--color-muted-foreground',
+    '--color-primary',
   ]);
   useEffect(() => {
     if (!__DEV__) return;
@@ -271,6 +279,7 @@ export function Menu({
             accessibilityState={{
               selected: activeAction === action.id || undefined,
               expanded: action.children?.length ? level?.id === action.id : undefined,
+              ...(action.checked === undefined ? {} : { checked: action.checked }),
             }}
             disabled={disabled || action.disabled}
             motion={motion}
@@ -302,6 +311,16 @@ export function Menu({
                 </MenuText>
               ) : null}
             </View>
+            {action.checked ? (
+              <IconMorph
+                name="plus-check"
+                state
+                effects={false}
+                size={18}
+                color={String(primary ?? '')}
+                testID={testID ? `${testID}-${action.id}-check` : undefined}
+              />
+            ) : null}
             {action.children?.length ? (
               <IconMorph
                 name="chevron-down-up"
@@ -470,6 +489,7 @@ export function Menu({
       <SwiftButton
         key={action.id}
         label={action.label}
+        {...(action.checked ? { systemImage: 'checkmark' as const } : {})}
         role={action.destructive ? 'destructive' : 'default'}
         modifiers={[swiftDisabled(Boolean(disabled || action.disabled))]}
         onPress={() => select(action)}

@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://swipeui.app/docs
+    about: Installing, theming, motion and the props of every component, with live previews.
+  - name: Questions and ideas
+    url: https://github.com/Kirt22/SwipeUI/discussions
+    about: Ask how to do something, or share what you built.
+  - name: Report a security problem
+    url: https://github.com/Kirt22/SwipeUI/security/advisories/new
+    about: Report it privately, never in a public issue.
+  - name: SwipeUI Pro, licences and billing
+    url: https://swipeui.app/support
+    about: Email support, which replies within two business days.

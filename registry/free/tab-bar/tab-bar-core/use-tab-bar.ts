@@ -1,4 +1,4 @@
-// swipeui:tab-bar-core@1.3.0
+// swipeui:tab-bar-core@1.4.0
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, Platform, StyleSheet } from 'react-native';
 import type { ReactNode } from 'react';

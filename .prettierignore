@@ -1,0 +1,10 @@
+# Generated from the SwipeUI source; formatted there before the imports are rewritten
+registry/
+registry.json
+CHANGELOG.md
+pnpm-lock.yaml
+packages/cli/src/test/fixtures/
+r/
+
+# The Contributor Covenant's own text, kept as published
+CODE_OF_CONDUCT.md

@@ -1,0 +1,594 @@
+// swipeui:header-search@2.2.0
+import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
+import { Keyboard, View } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
+import { BlurView } from 'expo-blur';
+import Animated, {
+  cancelAnimation,
+  useAnimatedProps,
+  useAnimatedStyle,
+  useDerivedValue,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
+import type { SharedValue } from 'react-native-reanimated';
+import { useCSSVariable, useUniwind } from 'uniwind';
+import { GlassSurface, useGlassMaterial } from '@/components/swipeui/glass/glass-surface';
+import type { GlassSurfaceProps } from '@/components/swipeui/glass/glass-surface';
+import { useControllableState } from '@/components/swipeui/hooks/use-controllable-state';
+import { cn } from '@/components/swipeui/lib/cn';
+import { useMotion } from '@/components/swipeui/lib/motion';
+import type { MotionOverride } from '@/components/swipeui/lib/motion';
+import { MAX_FONT_SIZE_MULTIPLIER } from '@/components/swipeui/lib/tokens';
+import { Pressable } from '@/components/swipeui/ui/pressable';
+import { SearchIcon } from '@/components/swipeui/ui/search-field';
+import { Text } from '@/components/swipeui/ui/text';
+import { TextField } from '@/components/swipeui/ui/text-field';
+import type { TextFieldProps, TextFieldRef } from '@/components/swipeui/ui/text-field';
+
+const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
+
+/** Every circle and the search capsule share this height. */
+const BAR = 48;
+/** The space between the pieces of the row. */
+const GAP = 8;
+/** Space above and below the row. */
+const PAD = 8;
+/** The room the close button takes: its circle and the gap before it. */
+const CLOSE = BAR + GAP;
+/** Where the search glyph sits inside the capsule, so it is centred in the resting circle. */
+const ICON_INSET = (BAR - 20) / 2;
+
+/**
+ * The header's height for a given top inset: the row and its padding. Pad
+ * scroll content by it when the header floats over the content.
+ */
+export function headerSearchHeight(insetTop = 0): number {
+  return insetTop + PAD * 2 + BAR;
+}
+
+/** The built-in wording of the search header. */
+export type HeaderSearchMessages = {
+  /**
+   * The search field's spoken name, and the search button's, when `searchProps.label` isn't set.
+   * @default 'Search'
+   */
+  searchLabel?: string;
+  /**
+   * The spoken name of the button that closes search.
+   * @default 'Close search'
+   */
+  close?: string;
+};
+
+/** The search field's props. The query and the search itself stay yours. */
+export type HeaderSearchFieldProps = Omit<TextFieldProps, 'label'> & {
+  /** The field's spoken name. @default messages.searchLabel */
+  label?: string;
+  /** Called when the keyboard's Search key is pressed, with the query. */
+  onSearch?: (query: string) => void;
+};
+
+export type HeaderSearchProps = Pick<
+  GlassSurfaceProps,
+  'material' | 'glassStyle' | 'blurTarget' | 'blurIntensity'
+> & {
+  /** The title, centred in the bar. It fades away while searching and, unless `fadeTitleOnScroll` is off, once the content scrolls. */
+  title?: string;
+  /** Before everything else, such as a back or menu button. Use `HeaderSearchButton` for a glass circle that matches. */
+  leading?: ReactNode;
+  /**
+   * Shows the glass search button. Turn it off for a plain title bar, such as a detail page, and put
+   * your own button in `trailing`.
+   * @default true
+   */
+  search?: boolean;
+  /** The trailing button when `search` is off, such as a theme or share button. Use `HeaderSearchButton`. */
+  trailing?: ReactNode;
+  /**
+   * Fades the title as the content scrolls under the bar. Turn it off to keep the title, as in a settings screen.
+   * @default true
+   */
+  fadeTitleOnScroll?: boolean;
+  /** The field: its placeholder, value and callbacks. */
+  searchProps?: HeaderSearchFieldProps;
+  /** Controlled searching state: `true` while the search button is open as a field. */
+  active?: boolean;
+  /**
+   * Opens as a field.
+   * @default false
+   */
+  defaultActive?: boolean;
+  /** Called when search opens or closes. Show suggestions or results while it's `true`. */
+  onActiveChange?: (active: boolean) => void;
+  /**
+   * Moves the leading button out of the way while searching, so the field takes the row.
+   * @default true
+   */
+  hideLeadingWhileActive?: boolean;
+  /**
+   * Clears the query when the close button is pressed.
+   * @default true
+   */
+  clearOnClose?: boolean;
+  /**
+   * Closes search when the field loses focus with nothing typed.
+   * @default true
+   */
+  closeOnEmptyBlur?: boolean;
+  /** The content's vertical scroll offset, from `useHeaderScroll()`. Scrolling collapses the header. */
+  scrollY?: SharedValue<number>;
+  /**
+   * How far the content scrolls before the header is fully collapsed.
+   * @default 44
+   */
+  collapseDistance?: number;
+  /**
+   * What the header shows behind its buttons: `blur` is solid at rest and blurs the content once it
+   * scrolls under; `glass` is a translucent blur from the start; `solid` is the background. Reduce
+   * Transparency, and Android without a `blurTarget`, use the solid background.
+   * @default 'blur'
+   */
+  backdrop?: 'blur' | 'glass' | 'solid';
+  /**
+   * Extra space above the row, usually the top safe-area inset.
+   * @default 0
+   */
+  insetTop?: number;
+  /**
+   * Plays a light tap when search opens and closes.
+   * @default true
+   */
+  haptics?: boolean;
+  /** Replaces the built-in wording. */
+  messages?: HeaderSearchMessages;
+  /** Local motion feel or spring override. @default the app feel */
+  motion?: MotionOverride;
+  /** Classes merged over the header. */
+  className?: string;
+  /** Style escape hatch for the header. Position it absolutely over the content so the blur has something to show. */
+  style?: StyleProp<ViewStyle>;
+  /** The header gets `testID`, the search button `${testID}-open`, the field `${testID}-field` and the close button `${testID}-close`. */
+  testID?: string;
+};
+
+export type HeaderSearchButtonProps = Pick<
+  GlassSurfaceProps,
+  'material' | 'glassStyle' | 'blurTarget' | 'blurIntensity'
+> & {
+  /** The icon, drawn in the middle of the circle. */
+  icon: ReactNode;
+  /** The spoken name. */
+  accessibilityLabel: string;
+  onPress?: () => void;
+  /**
+   * Plays a light tap on press.
+   * @default true
+   */
+  haptics?: boolean;
+  disabled?: boolean;
+  /** Local motion feel or spring override. @default the app feel */
+  motion?: MotionOverride;
+  testID?: string;
+};
+
+/** A glass circle as tall as the search button, for the header's leading button. */
+export function HeaderSearchButton({
+  icon,
+  accessibilityLabel,
+  onPress,
+  haptics = true,
+  disabled,
+  motion,
+  testID,
+  ...glass
+}: HeaderSearchButtonProps) {
+  return (
+    <Pressable
+      accessibilityLabel={accessibilityLabel}
+      onPress={onPress}
+      haptics={haptics}
+      disabled={disabled}
+      motion={motion}
+      testID={testID}
+      className="rounded-full"
+      style={{ width: BAR, height: BAR }}
+    >
+      <GlassSurface
+        {...glass}
+        pointerEvents="none"
+        className="flex-1 items-center justify-center rounded-full"
+      >
+        {icon}
+      </GlassSurface>
+    </Pressable>
+  );
+}
+
+/** A plain cross: two rounded bars in the foreground colour. */
+function CrossGlyph() {
+  const color = useCSSVariable('--color-foreground');
+  const bar = {
+    position: 'absolute' as const,
+    width: 16,
+    height: 2,
+    borderRadius: 1,
+    backgroundColor: typeof color === 'string' ? color : undefined,
+  };
+  return (
+    <View accessible={false} className="size-5 items-center justify-center">
+      <View style={[bar, { transform: [{ rotate: '45deg' }] }]} />
+      <View style={[bar, { transform: [{ rotate: '-45deg' }] }]} />
+    </View>
+  );
+}
+
+/** Clamps a progress that may overshoot with a springy feel to 0…1. */
+function clamp(value: number): number {
+  'worklet';
+  return Math.min(1, Math.max(0, value));
+}
+
+/**
+ * The leading slot. It narrows to nothing while its button shrinks into its own
+ * centre, so the field flows into the room it leaves. Glass never fades: the
+ * button leaves by scale alone.
+ */
+function Leading({
+  children,
+  progress,
+  enabled,
+  active,
+  onMeasure,
+}: {
+  children: ReactNode;
+  progress: SharedValue<number>;
+  enabled: boolean;
+  active: boolean;
+  onMeasure: (width: number) => void;
+}) {
+  const [natural, setNatural] = useState(0);
+  const slot = useAnimatedStyle(() => {
+    const p = enabled ? clamp(progress.get()) : 0;
+    return natural > 0 ? { width: natural * (1 - p) } : {};
+  });
+  const pop = useAnimatedStyle(() => {
+    const p = enabled ? clamp(progress.get()) : 0;
+    return { transform: [{ scale: Math.max(0.001, 1 - p) }] };
+  });
+  const gone = enabled && active;
+  return (
+    <Animated.View
+      className="items-center justify-center"
+      style={slot}
+      pointerEvents={gone ? 'none' : 'box-none'}
+      accessibilityElementsHidden={gone}
+      importantForAccessibility={gone ? 'no-hide-descendants' : 'auto'}
+    >
+      <Animated.View
+        className="flex-row items-center pe-2"
+        style={pop}
+        onLayout={(event) => {
+          setNatural(event.nativeEvent.layout.width);
+          onMeasure(event.nativeEvent.layout.width);
+        }}
+      >
+        {children}
+      </Animated.View>
+    </Animated.View>
+  );
+}
+
+/**
+ * What sits behind the row: solid at rest and a blur of the content once it scrolls under, or with
+ * `glass` a translucent blur all along (a still blur costs nothing per frame).
+ */
+function Backdrop({
+  collapse,
+  blur,
+  glass,
+  intensity,
+}: {
+  collapse: SharedValue<number>;
+  blur: boolean;
+  glass: boolean;
+  intensity: number;
+}) {
+  const { theme } = useUniwind();
+  const scheme = theme === 'dark' || String(theme).endsWith('-dark') ? 'dark' : 'light';
+  // Blur fades by its intensity, never by opacity, which would break the effect on iOS.
+  const blurProps = useAnimatedProps(() => ({ intensity: intensity * collapse.get() }));
+  const solid = useAnimatedStyle(() => ({ opacity: blur ? 1 - collapse.get() : 1 }));
+  const hairline = useAnimatedStyle(() => ({ opacity: collapse.get() }));
+  if (blur && glass)
+    return (
+      <View pointerEvents="none" className="absolute inset-0">
+        <BlurView
+          tint={scheme}
+          intensity={intensity}
+          style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }}
+        />
+        <View className="absolute inset-0 bg-background/45" />
+        <Animated.View className="absolute inset-x-0 bottom-0 h-px bg-border" style={hairline} />
+      </View>
+    );
+  return (
+    <View pointerEvents="none" className="absolute inset-0">
+      {blur ? (
+        <AnimatedBlurView
+          tint={scheme}
+          animatedProps={blurProps}
+          style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }}
+        />
+      ) : null}
+      <Animated.View className="absolute inset-0 bg-background" style={solid} />
+      <Animated.View className="absolute inset-x-0 bottom-0 h-px bg-border" style={hairline} />
+    </View>
+  );
+}
+
+/**
+ * A top bar with a centred title and a glass search button on the trailing
+ * side. Tap the button and it stretches across the bar into a live field:
+ * the title fades, the leading button shrinks away, the keyboard comes up and
+ * a round close button takes the trailing corner. Close puts everything back.
+ * As the content scrolls, the title fades and the bar turns into a blur of
+ * what is under it, keeping its buttons; scrolling back to the top brings the
+ * title back. The morph runs on the UI thread with the morph spring, and
+ * Reduce Motion makes it instant.
+ *
+ * @example
+ * const header = useHeaderScroll();
+ * <View className="flex-1">
+ *   <Animated.ScrollView showsVerticalScrollIndicator={false} onScroll={header.onScroll} contentContainerStyle={{ paddingTop: headerSearchHeight(insets.top) }}>{content}</Animated.ScrollView>
+ *   <HeaderSearch
+ *     title="Library"
+ *     insetTop={insets.top}
+ *     scrollY={header.scrollY}
+ *     leading={<HeaderSearchButton icon={<BackIcon />} accessibilityLabel="Back" onPress={goBack} />}
+ *     searchProps={{ placeholder: 'Search library', value: query, onValueChange: setQuery }}
+ *     style={{ position: 'absolute', top: 0, left: 0, right: 0 }}
+ *   />
+ * </View>
+ */
+export function HeaderSearch({
+  title,
+  leading,
+  search = true,
+  trailing,
+  fadeTitleOnScroll = true,
+  searchProps,
+  active: activeProp,
+  defaultActive = false,
+  onActiveChange,
+  hideLeadingWhileActive = true,
+  clearOnClose = true,
+  closeOnEmptyBlur = true,
+  scrollY,
+  collapseDistance = 44,
+  backdrop = 'blur',
+  insetTop = 0,
+  haptics = true,
+  messages,
+  material,
+  glassStyle,
+  blurTarget,
+  blurIntensity = 60,
+  motion: motionOverride,
+  className,
+  style,
+  testID,
+}: HeaderSearchProps) {
+  const glass = { material, glassStyle, blurTarget, blurIntensity };
+  const motion = useMotion('morph', motionOverride);
+  const input = useRef<TextFieldRef>(null);
+  const backdropMaterial = useGlassMaterial('blur', blurTarget !== undefined);
+  const [active, setActive] = useControllableState({
+    value: activeProp,
+    defaultValue: defaultActive,
+    onChange: onActiveChange,
+  });
+  const [query, setQuery] = useControllableState({
+    value: searchProps?.value,
+    defaultValue: searchProps?.defaultValue ?? '',
+    onChange: searchProps?.onValueChange,
+  });
+  const [rowWidth, setRowWidth] = useState(0);
+  const [leadingWidth, setLeadingWidth] = useState(0);
+  const disabled = Boolean(searchProps?.disabled || searchProps?.editable === false);
+
+  const progress = useSharedValue(active ? 1 : 0);
+  useEffect(() => {
+    const target = active ? 1 : 0;
+    progress.set(motion.reduced ? target : withSpring(target, motion.spring));
+    return () => cancelAnimation(progress);
+  }, [active, motion.reduced, motion.spring, progress]);
+
+  useEffect(() => {
+    if (!active) {
+      input.current?.blur();
+      return;
+    }
+    // Wait a frame so the field is laid out before the keyboard asks for it.
+    const frame = requestAnimationFrame(() => input.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [active]);
+
+  const close = () => {
+    if (clearOnClose) setQuery('');
+    Keyboard.dismiss();
+    setActive(false);
+  };
+
+  const fallback = useSharedValue(0);
+  const scroll = scrollY ?? fallback;
+  const collapse = useDerivedValue(() => clamp(scroll.get() / Math.max(1, collapseDistance)));
+
+  // The open field spans the row, less the close button and any leading button that stays.
+  const open = Math.max(
+    BAR,
+    rowWidth - CLOSE - (hideLeadingWhileActive || leading === undefined ? 0 : leadingWidth),
+  );
+  const capsule = useAnimatedStyle(() => ({
+    width: rowWidth > 0 ? BAR + (open - BAR) * clamp(progress.get()) : BAR,
+  }));
+  const field = useAnimatedStyle(() => ({ opacity: clamp((progress.get() - 0.35) / 0.65) }));
+  const closeSlot = useAnimatedStyle(() => ({ width: clamp(progress.get()) * CLOSE }));
+  const closePop = useAnimatedStyle(() => ({
+    transform: [{ scale: Math.max(0.001, clamp(progress.get())) }],
+  }));
+  const titleStyle = useAnimatedStyle(() => {
+    const hidden = Math.max(fadeTitleOnScroll ? collapse.get() : 0, clamp(progress.get()));
+    return { opacity: 1 - hidden, transform: [{ scale: 1 - 0.06 * hidden }] };
+  });
+
+  const { label, onSearch, onFocus, onBlur, onSubmitEditing, placeholder, ...fieldProps } =
+    searchProps ?? {};
+  const name = label ?? messages?.searchLabel ?? 'Search';
+  const part = (suffix: string) => (testID ? `${testID}-${suffix}` : undefined);
+
+  return (
+    <View
+      className={cn('overflow-hidden', className)}
+      style={[{ paddingTop: insetTop }, style]}
+      testID={testID}
+    >
+      <Backdrop
+        collapse={collapse}
+        blur={backdrop !== 'solid' && backdropMaterial === 'blur'}
+        glass={backdrop === 'glass'}
+        intensity={blurIntensity}
+      />
+      <View
+        className="flex-row items-center px-4"
+        style={{ paddingVertical: PAD }}
+        onLayout={(event) => setRowWidth(event.nativeEvent.layout.width - 32)}
+      >
+        {title !== undefined ? (
+          <Animated.View
+            pointerEvents="none"
+            accessibilityElementsHidden={active}
+            importantForAccessibility={active ? 'no-hide-descendants' : 'auto'}
+            className="absolute inset-y-0 items-center justify-center"
+            // Clear of the circles on both sides, so a long title never runs under them.
+            style={[{ left: 16 + CLOSE, right: 16 + CLOSE }, titleStyle]}
+          >
+            <Text
+              variant="headline"
+              accessibilityRole="header"
+              numberOfLines={1}
+              maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.tabLabel}
+              className="font-semibold"
+            >
+              {title}
+            </Text>
+          </Animated.View>
+        ) : null}
+        {leading !== undefined ? (
+          <Leading
+            progress={progress}
+            enabled={hideLeadingWhileActive}
+            active={active}
+            onMeasure={setLeadingWidth}
+          >
+            {leading}
+          </Leading>
+        ) : null}
+        {search ? (
+          <>
+            <View className="min-w-0 flex-1 items-end">
+              <Animated.View style={[{ height: BAR }, capsule]}>
+                <GlassSurface {...glass} className="flex-1 justify-center rounded-full">
+                  <View
+                    pointerEvents="none"
+                    className="absolute"
+                    style={{ left: ICON_INSET, top: ICON_INSET }}
+                  >
+                    <SearchIcon />
+                  </View>
+                  <Animated.View
+                    className="flex-1 justify-center"
+                    style={[{ paddingLeft: ICON_INSET + 22, paddingRight: 8 }, field]}
+                    pointerEvents={active ? 'auto' : 'none'}
+                    accessibilityElementsHidden={!active}
+                    importantForAccessibility={active ? 'auto' : 'no-hide-descendants'}
+                  >
+                    <TextField
+                      {...fieldProps}
+                      ref={input}
+                      label={name}
+                      labelPlacement="hidden"
+                      // The glass capsule is the field: no fill, border or ring of its own, focused or not.
+                      // Underline with no border is the one appearance that never draws a surface.
+                      appearance="underline"
+                      shape="pill"
+                      focusRing="none"
+                      controlClassName="border-0 bg-transparent px-0"
+                      placeholder={placeholder ?? name}
+                      clearButton="never"
+                      value={query}
+                      onValueChange={setQuery}
+                      returnKeyType="search"
+                      testID={part('field')}
+                      onFocus={(event) => {
+                        if (!active) setActive(true);
+                        onFocus?.(event);
+                      }}
+                      onBlur={(event) => {
+                        if (closeOnEmptyBlur && query.trim() === '') setActive(false);
+                        onBlur?.(event);
+                      }}
+                      onSubmitEditing={(event) => {
+                        onSubmitEditing?.(event);
+                        if (!event.isDefaultPrevented?.()) onSearch?.(query);
+                      }}
+                    />
+                  </Animated.View>
+                </GlassSurface>
+                {active ? null : (
+                  // At rest the circle is one button that opens search.
+                  <Pressable
+                    accessibilityLabel={query ? `${name}, ${query}` : name}
+                    accessibilityState={{ expanded: false }}
+                    disabled={disabled}
+                    haptics={haptics}
+                    motion={motionOverride}
+                    testID={part('open')}
+                    className="absolute inset-0 rounded-full"
+                    onPress={() => setActive(true)}
+                  />
+                )}
+              </Animated.View>
+            </View>
+            <Animated.View
+              className="items-center justify-center"
+              style={closeSlot}
+              pointerEvents={active ? 'box-none' : 'none'}
+              accessibilityElementsHidden={!active}
+              importantForAccessibility={active ? 'auto' : 'no-hide-descendants'}
+            >
+              <Animated.View className="ps-2" style={closePop}>
+                <HeaderSearchButton
+                  {...glass}
+                  icon={<CrossGlyph />}
+                  accessibilityLabel={messages?.close ?? 'Close search'}
+                  haptics={haptics}
+                  motion={motionOverride}
+                  testID={part('close')}
+                  onPress={close}
+                />
+              </Animated.View>
+            </Animated.View>
+          </>
+        ) : (
+          <View className="min-w-0 flex-1 flex-row items-center justify-end">
+            {trailing !== undefined ? (
+              <View className="flex-row items-center ps-2">{trailing}</View>
+            ) : null}
+          </View>
+        )}
+      </View>
+    </View>
+  );
+}

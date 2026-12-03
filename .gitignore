@@ -1,3 +1,12 @@
-# Output of `npx shadcn build`
-r/
 node_modules/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Output of `pnpm registry:build`
+r/
+
+.env*
+!.env.example
+.DS_Store

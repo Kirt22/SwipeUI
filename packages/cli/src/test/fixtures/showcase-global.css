@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+@import 'uniwind';
+@import './swipeui-theme.css';
+@import './leaf-theme.css';
+@import './encore-theme.css';
+@import './ember-theme.css';
+@import './prism-theme.css';
+
+/* Registry items render in the gallery and on-device Storybook; Tailwind scans them for classes. */
+@source '../../registry/free';
+@source '../../registry/pro';
+/* Shared gallery specimens (also scanned by the website preview); classes used only there need it. */
+@source '../../registry/specimens';
+
+/* Starter tokens: keep all three app copies aligned until registry init ships. */

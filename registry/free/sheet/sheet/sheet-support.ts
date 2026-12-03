@@ -1,4 +1,4 @@
-// swipeui:sheet@1.6.1
+// swipeui:sheet@1.8.0
 import type { Platform } from 'react-native';
 
 /** The engines behind `Sheet`. */

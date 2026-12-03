@@ -1,0 +1,16 @@
+{
+  "extends": "@repo/config/tsconfig/strict.json",
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["es2023"],
+    "types": ["node"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    // Explicit .ts extensions and erasable syntax, as in the CLI and registry-core.
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src/**/*.ts", "*.config.ts"]
+}

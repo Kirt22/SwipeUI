@@ -1,4 +1,4 @@
-// swipeui:swipe-actions@1.2.0
+// swipeui:swipe-actions@1.3.0
 import { useCallback, useState } from 'react';
 import { I18nManager } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';

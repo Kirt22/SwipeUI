@@ -1,0 +1,111 @@
+name: Release
+
+# Stages a new version of one npm package. npm trusted publishing (OIDC) authenticates the job,
+# so the repository holds no npm token, and the staged version waits on npmjs.com until a
+# maintainer approves it with two-factor authentication (`npm stage approve <id>`).
+# Each package's trusted publisher names this file, and its package.json `repository` names
+# this repository, which provenance checks.
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to stage
+        required: true
+        type: choice
+        options:
+          - cli
+          - mcp
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.package }}
+  cancel-in-progress: false
+
+# No telemetry, including tooling.
+env:
+  DO_NOT_TRACK: '1'
+  PACKAGE_DIR: packages/${{ inputs.package }}
+
+jobs:
+  check:
+    name: Test, build and pack
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - run: corepack enable pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --dir "$PACKAGE_DIR" run typecheck
+      - run: pnpm --dir "$PACKAGE_DIR" run test
+      - run: pnpm --dir "$PACKAGE_DIR" run --if-present build
+      - name: Refuse a version npm already has
+        run: |
+          name=$(node -p "require('./$PACKAGE_DIR/package.json').name")
+          version=$(node -p "require('./$PACKAGE_DIR/package.json').version")
+          if npm view "$name@$version" version > /dev/null 2>&1; then
+            echo "::error::$name@$version is already on npm. Bump the version first."
+            exit 1
+          fi
+      - name: The package holds only built files, the README and the licences
+        working-directory: ${{ env.PACKAGE_DIR }}
+        run: |
+          npm pack --dry-run --json > ../../pack.json
+          node -e "
+            const [pack] = require('../../pack.json');
+            const files = pack.files.map((file) => file.path);
+            const stray = files.filter((file) => /\.map$|^src\/|\.test\./.test(file));
+            if (stray.length) { console.error('Unexpected files:', stray); process.exit(1); }
+            console.log(files.join('\n'));
+          "
+
+  stage:
+    name: Stage for approval
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          registry-url: https://registry.npmjs.org
+      - name: npm can stage (11.15.0 or later)
+        run: |
+          node -e "
+            const [major, minor] = process.argv[1].split('.').map(Number);
+            if (major < 11 || (major === 11 && minor < 15)) { console.error('npm ' + process.argv[1] + ' cannot stage'); process.exit(1); }
+          " "$(npm --version)"
+      - run: corepack enable pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --dir "$PACKAGE_DIR" run --if-present build
+      - name: Stage the release
+        working-directory: ${{ env.PACKAGE_DIR }}
+        run: |
+          # Workspace-only dev dependencies would otherwise ship in the published manifest.
+          npm pkg delete devDependencies
+          npm stage publish --access public --provenance | tee ../../stage.txt
+      - name: Summary
+        run: |
+          {
+            echo "### Staged \`$(node -p "require('./$PACKAGE_DIR/package.json').name")\`"
+            echo
+            echo '```'
+            cat stage.txt
+            echo '```'
+            echo
+            echo 'Approve it with `npm stage approve <id>` or on npmjs.com (two-factor authentication), or reject it with `npm stage reject <id>`.'
+          } >> "$GITHUB_STEP_SUMMARY"

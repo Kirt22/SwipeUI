@@ -1,0 +1,17 @@
+{
+  "extends": "@repo/config/tsconfig/strict.json",
+  "compilerOptions": {
+    // fetch-only code that also runs on the website's edge runtime: no Node types.
+    "target": "es2024",
+    "lib": ["es2024", "dom"],
+    "types": [],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    // Explicit .ts extensions and erasable syntax let Node's type stripping run the source.
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src/**/*.ts", "*.config.ts"]
+}

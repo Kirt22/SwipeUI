@@ -1,4 +1,4 @@
-// swipeui:sheet@1.6.1
+// swipeui:sheet@1.8.0
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
@@ -80,6 +80,11 @@ export type SheetProps = {
   motion?: MotionOverride;
   /** Where the sheet can rest, smallest first. Leave it out to fit the content. */
   snapPoints?: readonly SheetSnapPoint[];
+  /**
+   * Size a detached sheet to its content instead of half the screen, so it holds only the content
+   * and its padding. Detached without `snapPoints` only. @default false
+   */
+  fitContent?: boolean;
   /** Gives SheetScrollView a bounded body between explicit snap points. @default false */
   scrollable?: boolean;
   /** The snap point the sheet opens at. `gorhom` only. */
@@ -155,7 +160,9 @@ export function SheetScrollView({
 }: ComponentProps<typeof ScrollView> & { children: ReactNode }) {
   const engine = useContext(SheetEngineContext);
   return engine === 'gorhom' ? (
-    <BottomSheetScrollView showsVerticalScrollIndicator={false} {...props}>{children}</BottomSheetScrollView>
+    <BottomSheetScrollView showsVerticalScrollIndicator={false} {...props}>
+      {children}
+    </BottomSheetScrollView>
   ) : (
     <ScrollView showsVerticalScrollIndicator={false} nestedScrollEnabled {...props}>
       {children}
@@ -212,11 +219,14 @@ function NativeSheet({
   blurTarget,
   background,
   presentation,
+  fitContent = false,
   content,
   surface,
   testID,
 }: EngineProps) {
   const reduce = useReduceTransparency();
+  // A fitted detached sheet hands the system no detents, so it sizes itself to the content.
+  const fitted = presentation === 'detached' && fitContent && !snapPoints?.length;
   const behind =
     presentation === 'detached' &&
     backdrop &&
@@ -241,7 +251,8 @@ function NativeSheet({
         isPresented={open}
         onDismiss={onClose}
         snapPoints={
-          snapPoints?.map(nativeSnapPoint) ?? (presentation === 'detached' ? ['half'] : undefined)
+          snapPoints?.map(nativeSnapPoint) ??
+          (presentation === 'detached' && !fitted ? ['half'] : undefined)
         }
         showDragIndicator={showHandle}
         contentPadding={0}
@@ -265,7 +276,9 @@ function NativeSheet({
       >
         <RNHostView
           matchContents={
-            !snapPoints?.length && presentation !== 'detached' ? { vertical: true } : false
+            !snapPoints?.length && (presentation !== 'detached' || fitted)
+              ? { vertical: true }
+              : false
           }
         >
           {content}

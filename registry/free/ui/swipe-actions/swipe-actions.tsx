@@ -1,4 +1,4 @@
-// swipeui:swipe-actions@1.2.0
+// swipeui:swipe-actions@1.3.0
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
@@ -13,8 +13,9 @@ import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { useSwipeActions } from '@/components/swipeui/ui/use-swipe-actions';
 
 export type SwipeAction = {
-  /** Semantic reveal colour. @default 'default' */ tone?: 'default' | 'warning';
-  /** Optional original icon for compact inline alternatives. */ icon?: ReactNode;
+  /** Semantic reveal colour: neutral, warning, or the accent (`primary`). @default 'default' */ tone?:
+    'default' | 'warning' | 'primary';
+  /** Optional original icon, shown by compact inline alternatives and by `revealLayout="icon-label"`. */ icon?: ReactNode;
   /** Unique action identifier, also used as the accessibility action name. */
   id: string;
   /** Spoken and visible action name. */
@@ -41,6 +42,12 @@ export type SwipeActionsProps = {
   fullSwipe?: boolean;
   /** Width per action in points. @default 80 */
   actionWidth?: number;
+  /**
+   * What each revealed action shows: its label, or its `icon` above the label, as a messenger's
+   * More and Archive do. Actions without an icon show the label alone.
+   * @default 'label'
+   */
+  revealLayout?: 'label' | 'icon-label';
   /** Disables gestures and actions. @default false */
   disabled?: boolean;
   /** Spoken summary for a row with no nested controls. */
@@ -69,6 +76,7 @@ export function SwipeActions({
   endActions = [],
   fullSwipe = true,
   actionWidth = 80,
+  revealLayout = 'label',
   disabled,
   accessibilityLabel,
   haptics = true,
@@ -144,20 +152,36 @@ export function SwipeActions({
             style={{ width: Math.max(44, actionWidth) }}
             className={cn(
               'items-center justify-center rounded-none px-2',
+              revealLayout === 'icon-label' && action.icon != null && 'gap-1',
               action.destructive
                 ? 'bg-destructive'
                 : action.tone === 'warning'
                   ? 'bg-warning'
-                  : 'bg-secondary',
+                  : action.tone === 'primary'
+                    ? 'bg-primary'
+                    : 'bg-secondary',
             )}
           >
+            {revealLayout === 'icon-label' && action.icon != null ? (
+              <View
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+                pointerEvents="none"
+              >
+                {action.icon}
+              </View>
+            ) : null}
             <Text
+              variant={revealLayout === 'icon-label' ? 'subheadline' : undefined}
+              numberOfLines={1}
               className={
                 action.destructive
                   ? 'text-destructive-foreground'
                   : action.tone === 'warning'
                     ? 'text-warning-foreground'
-                    : 'text-secondary-foreground'
+                    : action.tone === 'primary'
+                      ? 'text-primary-foreground'
+                      : 'text-secondary-foreground'
               }
             >
               {action.label}

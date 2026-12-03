@@ -1,0 +1,32 @@
+{
+  "name": "swipeui",
+  "private": true,
+  "description": "SwipeUI: React Native and Expo components with motion built in. Free and open source.",
+  "license": "MIT",
+  "homepage": "https://swipeui.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kirt22/SwipeUI.git"
+  },
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || ^26.0.0 || >=27.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "pnpm -r run lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "registry:check": "node scripts/check-registry.mjs",
+    "registry:build": "shadcn build registry.json --output r"
+  },
+  "prettier": "@repo/config/prettier",
+  "devDependencies": {
+    "@repo/config": "workspace:*",
+    "prettier": "3.9.10",
+    "shadcn": "4.22.1",
+    "typescript": "~6.0.3"
+  }
+}

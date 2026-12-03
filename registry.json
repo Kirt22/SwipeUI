@@ -153,8 +153,8 @@
         "@swipeui/text"
       ],
       "meta": {
-        "version": "1.1.2",
-        "releasedAt": "2026-11-14",
+        "version": "1.2.0",
+        "releasedAt": "2026-11-28",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -519,8 +519,8 @@
         "@swipeui/cn"
       ],
       "meta": {
-        "version": "3.1.0",
-        "releasedAt": "2026-11-21",
+        "version": "3.3.0",
+        "releasedAt": "2026-11-30",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -1940,6 +1940,45 @@
       ]
     },
     {
+      "name": "glass-surface",
+      "type": "registry:component",
+      "title": "Glass surface",
+      "description": "Shared Liquid Glass material with accessible blur and opaque fallbacks and merging groups.",
+      "dependencies": [
+        "expo-glass-effect",
+        "expo-blur",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/use-reduce-transparency"
+      ],
+      "meta": {
+        "version": "1.1.1",
+        "releasedAt": "2026-11-17",
+        "pro": false,
+        "family": "glass",
+        "variants": [
+          "glass",
+          "blur",
+          "opaque"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/glass/glass-surface/glass-surface.tsx",
+          "type": "registry:component",
+          "target": "components/swipeui/glass/glass-surface.tsx"
+        }
+      ]
+    },
+    {
       "name": "header-collapsing",
       "type": "registry:component",
       "title": "Header collapsing",
@@ -2005,6 +2044,50 @@
           "path": "registry/free/header/header-large-title-preset/header-large-title-preset.tsx",
           "type": "registry:lib",
           "target": "components/swipeui/header/header-large-title-preset.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-search",
+      "type": "registry:component",
+      "title": "Header search",
+      "description": "A top bar with a centred title and a glass search button that stretches into a live field; on scroll it turns into a blur.",
+      "dependencies": [
+        "expo-blur",
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/glass-surface",
+        "@swipeui/motion",
+        "@swipeui/cn",
+        "@swipeui/pressable",
+        "@swipeui/use-controllable-state",
+        "@swipeui/search-field",
+        "@swipeui/text-field",
+        "@swipeui/tokens",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "2.2.0",
+        "releasedAt": "2026-11-27",
+        "pro": false,
+        "family": "header",
+        "variants": [
+          "default"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/header/header-search/header-search.tsx",
+          "type": "registry:component",
+          "target": "components/swipeui/header/header-search.tsx"
         }
       ]
     },
@@ -2262,8 +2345,8 @@
         "@swipeui/use-haptics"
       ],
       "meta": {
-        "version": "2.1.0",
-        "releasedAt": "2026-11-18",
+        "version": "2.4.0",
+        "releasedAt": "2026-11-28",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -2300,8 +2383,8 @@
         "@swipeui/motion"
       ],
       "meta": {
-        "version": "2.2.0",
-        "releasedAt": "2026-11-21",
+        "version": "2.3.0",
+        "releasedAt": "2026-11-28",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -2398,8 +2481,8 @@
         "@swipeui/icon-morph"
       ],
       "meta": {
-        "version": "1.7.1",
-        "releasedAt": "2026-11-21",
+        "version": "1.8.0",
+        "releasedAt": "2026-12-02",
         "pro": false,
         "family": "overlay",
         "variants": [
@@ -3600,6 +3683,59 @@
       ]
     },
     {
+      "name": "screen-core",
+      "type": "registry:lib",
+      "title": "Screen core",
+      "description": "Formatters, seeded mock helpers and original artwork shared by every SwipeUI kit.",
+      "dependencies": [
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-12-02",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/screen-core/screen-core.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/screen-core.ts"
+        },
+        {
+          "path": "registry/free/lib/screen-core/screen-artwork.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/screen-artwork.tsx"
+        },
+        {
+          "path": "registry/free/lib/screen-core/scroll-edge-fade.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/scroll-edge-fade.tsx"
+        },
+        {
+          "path": "registry/free/lib/screen-core/screen-tokens.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/screen-tokens.ts"
+        },
+        {
+          "path": "registry/free/lib/screen-core/glyph-paths.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/glyph-paths.ts"
+        }
+      ]
+    },
+    {
       "name": "search-field",
       "type": "registry:ui",
       "title": "Search field",
@@ -3813,6 +3949,229 @@
       ]
     },
     {
+      "name": "settings-account",
+      "type": "registry:block",
+      "title": "Account settings",
+      "description": "Manage account: the photo, name and email that edit in place, the subscription, and deleting the account from a detached sheet sized to its content, with a hold.",
+      "dependencies": [
+        "react-native-safe-area-context"
+      ],
+      "registryDependencies": [
+        "@swipeui/settings-core",
+        "@swipeui/header-search",
+        "@swipeui/screen-core",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/avatar",
+        "@swipeui/badge",
+        "@swipeui/form",
+        "@swipeui/hold-to-confirm",
+        "@swipeui/list-row",
+        "@swipeui/list-section",
+        "@swipeui/text",
+        "@swipeui/usage-meter",
+        "@swipeui/inline-edit",
+        "@swipeui/sheet"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-27",
+        "pro": false,
+        "family": "settings",
+        "variants": [
+          "default"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/settings/settings-account/settings-account.tsx",
+          "type": "registry:block",
+          "target": "components/swipeui/settings/settings-account.tsx"
+        },
+        {
+          "path": "registry/free/settings/settings-account/use-settings-account.ts",
+          "type": "registry:block",
+          "target": "components/swipeui/settings/use-settings-account.ts"
+        }
+      ]
+    },
+    {
+      "name": "settings-core",
+      "type": "registry:lib",
+      "title": "Settings core",
+      "description": "The schema, adapter, values, search, glass header, drawn icons and row parts every Settings screen shares.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-safe-area-context",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/screen-core",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/dialog",
+        "@swipeui/badge",
+        "@swipeui/button",
+        "@swipeui/download-button",
+        "@swipeui/list-row",
+        "@swipeui/list-section",
+        "@swipeui/pressable",
+        "@swipeui/segmented-control",
+        "@swipeui/slider",
+        "@swipeui/switch",
+        "@swipeui/text",
+        "@swipeui/time-picker",
+        "@swipeui/header-search",
+        "@swipeui/glass-surface",
+        "@swipeui/icon-morph",
+        "@swipeui/theme"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-27",
+        "pro": false,
+        "family": "settings",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/settings/settings-core/settings-core.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/settings/settings-core.tsx"
+        },
+        {
+          "path": "registry/free/settings/settings-core/settings-parts.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/settings/settings-parts.tsx"
+        },
+        {
+          "path": "registry/free/settings/settings-core/settings-icons.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/settings/settings-icons.tsx"
+        },
+        {
+          "path": "registry/free/settings/settings-core/settings-sample.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/settings/settings-sample.tsx"
+        },
+        {
+          "path": "registry/free/settings/settings-core/settings-header.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/settings/settings-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-detail",
+      "type": "registry:block",
+      "title": "Settings detail",
+      "description": "Any settings sub-page from the schema, with a glass Back and theme button, master switches, the theme list and choice lists.",
+      "dependencies": [
+        "react-native-safe-area-context",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/settings-core",
+        "@swipeui/header-search",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/list-row",
+        "@swipeui/list-section"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-27",
+        "pro": false,
+        "family": "settings",
+        "variants": [
+          "notifications",
+          "appearance"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/settings/settings-detail/settings-detail.tsx",
+          "type": "registry:block",
+          "target": "components/swipeui/settings/settings-detail.tsx"
+        },
+        {
+          "path": "registry/free/settings/settings-detail/use-settings-detail.ts",
+          "type": "registry:block",
+          "target": "components/swipeui/settings/use-settings-detail.ts"
+        }
+      ]
+    },
+    {
+      "name": "settings-grouped",
+      "type": "registry:block",
+      "title": "Settings",
+      "description": "The main settings screen: a glass header with search, an upgrade card, grouped rows with drawn icons, links and Premium locks, and Sign out behind a dialog.",
+      "dependencies": [
+        "react-native-safe-area-context"
+      ],
+      "registryDependencies": [
+        "@swipeui/settings-core",
+        "@swipeui/header-search",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/avatar",
+        "@swipeui/list-row",
+        "@swipeui/list-section",
+        "@swipeui/search-field",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-27",
+        "pro": false,
+        "family": "settings",
+        "variants": [
+          "default",
+          "modal"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/settings/settings-grouped/settings-grouped.tsx",
+          "type": "registry:block",
+          "target": "components/swipeui/settings/settings-grouped.tsx"
+        },
+        {
+          "path": "registry/free/settings/settings-grouped/use-settings-grouped.ts",
+          "type": "registry:block",
+          "target": "components/swipeui/settings/use-settings-grouped.ts"
+        }
+      ]
+    },
+    {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Bottom Sheet",
@@ -3825,7 +4184,8 @@
         "react-native-worklets",
         "react-native-safe-area-context",
         "uniwind",
-        "expo-blur"
+        "expo-blur",
+        "react-native-svg"
       ],
       "registryDependencies": [
         "@swipeui/theme",
@@ -3834,18 +4194,21 @@
         "@swipeui/text",
         "@swipeui/use-controllable-state",
         "@swipeui/use-reduce-transparency",
-        "@swipeui/overlay-host"
+        "@swipeui/overlay-host",
+        "@swipeui/glass-surface",
+        "@swipeui/pressable"
       ],
       "meta": {
-        "version": "1.6.1",
-        "releasedAt": "2026-11-22",
+        "version": "1.8.0",
+        "releasedAt": "2026-12-02",
         "pro": false,
         "family": "sheet",
         "variants": [
           "basic",
           "detached",
           "scrollable-snap-points",
-          "keyboard-aware"
+          "keyboard-aware",
+          "grouped"
         ],
         "platforms": [
           "ios",
@@ -3864,6 +4227,31 @@
           "path": "registry/free/sheet/sheet/sheet-support.ts",
           "type": "registry:lib",
           "target": "components/swipeui/sheet/sheet-support.ts"
+        },
+        {
+          "path": "registry/free/sheet/sheet/grouped-sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/sheet/grouped-sheet.tsx"
+        },
+        {
+          "path": "registry/free/sheet/sheet/sheet-header.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/sheet/sheet-header.tsx"
+        },
+        {
+          "path": "registry/free/sheet/sheet/sheet-group.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/sheet/sheet-group.tsx"
+        },
+        {
+          "path": "registry/free/sheet/sheet/sheet-icons.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/sheet/sheet-icons.tsx"
+        },
+        {
+          "path": "registry/free/sheet/sheet/use-sheet-close-then.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/sheet/use-sheet-close-then.ts"
         }
       ]
     },
@@ -3979,11 +4367,12 @@
         "@swipeui/selection-core",
         "@swipeui/slot-text",
         "@swipeui/text",
+        "@swipeui/theme",
         "@swipeui/use-controllable-state"
       ],
       "meta": {
-        "version": "2.0.1",
-        "releasedAt": "2026-11-11",
+        "version": "2.1.1",
+        "releasedAt": "2026-12-01",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -4299,8 +4688,8 @@
         "@swipeui/use-haptics"
       ],
       "meta": {
-        "version": "1.2.0",
-        "releasedAt": "2026-11-18",
+        "version": "1.3.0",
+        "releasedAt": "2026-11-28",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -4440,8 +4829,8 @@
         "@swipeui/use-haptics"
       ],
       "meta": {
-        "version": "1.3.0",
-        "releasedAt": "2026-11-17",
+        "version": "1.4.0",
+        "releasedAt": "2026-11-30",
         "pro": false,
         "family": "tab-bar",
         "variants": [],

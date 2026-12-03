@@ -1,4 +1,4 @@
-// swipeui:slider@2.0.1
+// swipeui:slider@2.1.1
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { I18nManager } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';
@@ -109,7 +109,9 @@ export type SliderGestureOptions = {
 /**
  * Tracks on the UI thread and sends only changed detents and the final value to React. Drags move
  * by the finger's travel (so grabbing anywhere doesn't jump unless `trackPress` says so), at the
- * fine-scrub rate for the band the finger is in. Releases fling with momentum to a snapped value.
+ * fine-scrub rate for the band the finger is in. The thumb follows the finger continuously while
+ * the value it reports snaps to `step`; on release it springs onto that value, and a fling glides
+ * on with momentum to a snapped value.
  */
 export function useSliderGesture({
   values,
@@ -157,18 +159,30 @@ export function useSliderGesture({
   const band = useSharedValue(0);
   const edge = useSharedValue(0);
   const detentAt = useSharedValue<number | null>(null);
+  /** The snapped value the dragged thumb last reported; the thumb itself follows the finger. */
+  const held = useSharedValue(0);
   const count = values.length;
   const first = values[0] ?? min;
   const second = values[1] ?? max;
+  /** The committed values, which a cancelled drag springs back to. */
+  const restLow = useSharedValue(first);
+  const restHigh = useSharedValue(second);
   useEffect(() => {
+    restLow.set(first);
+    restHigh.set(second);
     if (!dragging.get()) {
       low.set(reduced ? first : withSpring(first, feel.spring));
       high.set(reduced ? second : withSpring(second, feel.spring));
     }
-  }, [first, second, low, high, dragging, feel.spring, reduced, revision]);
+  }, [first, second, low, high, restLow, restHigh, dragging, feel.spring, reduced, revision]);
   const rtl = I18nManager.isRTL;
   const span = max - min;
-  const detentList = useMemo(() => [...detents], [detents]);
+  // Keyed by content: an inline `detents` array (or none) must not rebuild the gesture each render.
+  const detentKey = detents.join(',');
+  const detentList = useMemo(
+    () => (detentKey ? detentKey.split(',').map(Number) : []),
+    [detentKey],
+  );
 
   const callbacks = useMemo(
     () => ({
@@ -199,9 +213,15 @@ export function useSliderGesture({
       if (active.get() === 0) low.set(next);
       else high.set(next);
     };
-    const report = () => {
+    /** The values with the dragged thumb at `value` (the other one rests where it is). */
+    const valuesWith = (value: number) => {
       'worklet';
-      scheduleOnRN(callbacks.change, count === 2 ? [low.get(), high.get()] : [low.get()]);
+      if (count !== 2) return [value];
+      return active.get() === 0 ? [value, high.get()] : [low.get(), value];
+    };
+    const report = (value: number) => {
+      'worklet';
+      scheduleOnRN(callbacks.change, valuesWith(value));
     };
     const pan = Gesture.Pan()
       .enabled(!disabled && width > 0)
@@ -213,7 +233,10 @@ export function useSliderGesture({
       })
       .onStart((event) => {
         dragging.set(true);
-        const raw = valueAt(event.x);
+        // Measure from where the finger came down, not where the pan activated (a few points on),
+        // so the thumb stays under the finger instead of trailing it by the activation distance.
+        const beganX = event.x - event.translationX;
+        const raw = valueAt(beganX);
         const toHigh =
           count === 2 &&
           (Math.abs(high.get() - raw) < Math.abs(low.get() - raw) ||
@@ -224,7 +247,8 @@ export function useSliderGesture({
         const thumb = current();
         const near = (Math.abs(thumb - raw) / span) * width < 22;
         anchorValue.set(trackPress === 'jump' && !near ? raw : thumb);
-        anchorX.set(event.x);
+        held.set(thumb);
+        anchorX.set(beganX);
         band.set(0);
         edge.set(0);
         detentAt.set(null);
@@ -259,10 +283,13 @@ export function useSliderGesture({
         if (side !== 0 && edge.get() !== side) scheduleOnRN(callbacks.limit, side as -1 | 1);
         edge.set(side);
         let snapped = snapSlider(raw, min, max, step);
+        // The thumb follows the finger exactly; only the value it reports snaps to the step.
+        let follow = Math.max(min, Math.min(max, raw));
         // Detents hold the thumb for a few points of travel, with a tick as it lands.
         for (const detent of detentList) {
           if ((Math.abs(raw - detent) / span) * width <= detentHold) {
             snapped = detent;
+            follow = detent;
             if (detentAt.get() !== detent) {
               detentAt.set(detent);
               scheduleOnRN(callbacks.detent, detent);
@@ -271,21 +298,27 @@ export function useSliderGesture({
           }
         }
         if (snapped !== detentAt.get()) detentAt.set(null);
-        const next =
-          count === 2
-            ? holdGap(active.get(), snapped, low.get(), high.get(), minGap, min, max)
-            : snapped;
-        if (current() !== next) {
-          write(next);
-          report();
+        const gap = (value: number) => {
+          'worklet';
+          return count === 2
+            ? holdGap(active.get(), value, low.get(), high.get(), minGap, min, max)
+            : value;
+        };
+        const next = gap(snapped);
+        write(gap(follow));
+        if (held.get() !== next) {
+          held.set(next);
+          report(next);
         }
       })
       .onEnd((event, success) => {
         if (!success) return;
-        // Momentum: the release velocity carries the value on, then it snaps.
+        // Momentum: the release velocity carries the value on, then it snaps. The thumb glides
+        // there (and from under the finger onto a plain release's value) once React has the value.
+        let settled = held.get();
         if (momentum && !reduced && Math.abs(event.velocityX) > 120 && edge.get() === 0) {
           const projected = projectMomentum(
-            current(),
+            settled,
             (rtl ? -1 : 1) * event.velocityX,
             width,
             min,
@@ -297,12 +330,13 @@ export function useSliderGesture({
             count === 2
               ? holdGap(active.get(), projected, low.get(), high.get(), minGap, min, max)
               : projected;
-          if (target !== current()) {
-            write(target);
-            report();
+          if (target !== settled) {
+            settled = target;
+            held.set(target);
+            report(target);
           }
         }
-        scheduleOnRN(callbacks.end, count === 2 ? [low.get(), high.get()] : [low.get()]);
+        scheduleOnRN(callbacks.end, valuesWith(settled));
       })
       .onFinalize((event, success) => {
         dragging.set(false);
@@ -314,8 +348,8 @@ export function useSliderGesture({
           scheduleOnRN(callbacks.band, 0);
         }
         if (!success) {
-          low.set(withSpring(first, feel.spring));
-          high.set(withSpring(second, feel.spring));
+          low.set(withSpring(restLow.get(), feel.spring));
+          high.set(withSpring(restHigh.get(), feel.spring));
         }
       });
     const tap = Gesture.Tap()
@@ -362,7 +396,7 @@ export function useSliderGesture({
     edge,
     feel.spring,
     fineScrub,
-    first,
+    held,
     high,
     limitStrain,
     low,
@@ -373,8 +407,9 @@ export function useSliderGesture({
     overscroll,
     pressed,
     reduced,
+    restHigh,
+    restLow,
     rtl,
-    second,
     span,
     step,
     stretch,

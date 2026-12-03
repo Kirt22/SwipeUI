@@ -51,4 +51,4 @@ Components read tokens from the project's theme file (`swipeui-theme.css`, impor
 
 ## Overlays
 
-Choose Bottom Sheet for a short task on the current screen, Menu for a set of actions, iOS Native Modal for a separate screen, Dialog for a decision, and Popover for details or a short hint. See [Overlay recipes](https://swipeui.app/docs/guides/overlay-recipes) for installable examples and Spotlight Tour setup.
+Choose Bottom Sheet for a short task on the current screen, Menu for a set of actions, iOS Native Modal for a separate screen, Dialog for a decision, and Popover for details or a short hint. See [Sheets and modals](https://swipeui.app/docs/guides/sheets-and-modals) for installable recipes and Spotlight Tour setup.
