@@ -1,0 +1,148 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-field",
+  "title": "Text field",
+  "description": "Labelled text entry on a soft filled surface: a primary ring and halo on focus, inset or floating labels, icons, clear with undo, a rolling counter and messages that rise in.",
+  "dependencies": [
+    "react-native-reanimated",
+    "uniwind"
+  ],
+  "registryDependencies": [
+    "@swipeui/button",
+    "@swipeui/cn",
+    "@swipeui/field",
+    "@swipeui/motion",
+    "@swipeui/text",
+    "@swipeui/use-controllable-state",
+    "@swipeui/use-haptics"
+  ],
+  "files": [
+    {
+      "path": "registry/free/ui/text-field/text-field.tsx",
+      "content": "// swipeui:text-field@2.0.2\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/ui/text-field.tsx"
+    }
+  ],
+  "meta": {
+    "version": "2.0.2",
+    "releasedAt": "2026-11-06",
+    "pro": false,
+    "family": "ui",
+    "variants": [
+      "profile",
+      "appearances",
+      "labels",
+      "states"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "minExpoSdk": 57,
+    "needsDevBuild": false,
+    "category": "Inputs",
+    "keywords": [
+      "text-field",
+      "input",
+      "text input",
+      "floating label",
+      "form field",
+      "inputs",
+      "react native"
+    ],
+    "whenToUse": [
+      "Names, emails, usernames, addresses and any single line of text in a form.",
+      "Fields that need a helper line, an error and a success message in the same place, such as checking a username is free.",
+      "Inputs with a leading icon, a prefix or suffix, or a clear button that can undo itself.",
+      "Multi-field forms where Return should move to the next field, and compact forms with inset or floating labels."
+    ],
+    "whenNotToUse": [
+      "Several lines of text. Textarea grows with its content.",
+      "Passwords. Password field adds a reveal action and password manager hints.",
+      "Search. Search field adds a search glyph, Cancel and a Search key.",
+      "Numbers with bounds. Number field adds steppers; Money input handles currency exactly.",
+      "Picking from fixed options. Use Select, Combobox or Radio group."
+    ],
+    "interactions": [
+      "Tapping the field focuses it: a primary ring fades in with a soft halo, and the leading icon turns primary (iconTint).",
+      "appearance switches the surface: filled (default), outline, underline (a bar grows from the centre) or ghost (no fill until focused).",
+      "labelPlacement inset draws a small label inside the field; floating rests the label on the text line and raises it as you focus or once there's a value, including autofill.",
+      "clearButton shows Clear text never, while editing, unless editing or always (clearable is the 1.x switch for always). After clearing, Undo clear restores the text for undoClearWindow milliseconds (undoClear).",
+      "counter rolls a count under the field using maxLength: always, or from 80% with near-limit. It turns amber at 90% and red at the limit, with a warning haptic.",
+      "status validating shows a spinner; valid draws a check on. success shows a green message; error shows a red one, rings the field in red, shakes it once (shakeOnError) and plays an error haptic.",
+      "Return moves focus to nextRef if you pass one; otherwise a single-line field closes the keyboard.",
+      "haptics switches feedback for clear, error, valid, limit and focus separately; false turns all of it off."
+    ],
+    "accessibility": [
+      "The visible label is the field's name, linked to the input; inset and floating labels are drawn inside but spoken only through the input.",
+      "Helper, error and success text are read as the field's hint; new errors are announced without moving focus. \"Required\" is spoken; the asterisk isn't.",
+      "Clear text and Undo clear are separate 44pt buttons, and clearing announces that undo is available.",
+      "Validating reports busy; reaching valid is announced once unless a success message already says so.",
+      "The counter is hidden from screen readers; the field announces when 10% remains and when the limit is reached.",
+      "Text grows with Dynamic Type; fields use minimum heights only, and RTL mirrors icons, accessories and the floating label's origin."
+    ],
+    "motion": {
+      "roles": [
+        "toggle",
+        "morph",
+        "layout",
+        "number",
+        "press",
+        "ambient"
+      ],
+      "notes": [
+        "The ring and halo fade in on the toggle role; the halo settles from 98% to full size.",
+        "The floating label travels and shrinks on the morph role; messages rise in on morph and the row height springs on layout.",
+        "Counter digits roll on the number role; the validating spinner turns on the ambient role.",
+        "Accessories press in on the press role, and a new error shakes the field once on its timing.",
+        "Reduce Motion: the ring cross-fades, the label moves at once and fades in place, the shake and halo scale go, and the spinner holds still."
+      ]
+    },
+    "layout": [
+      "Filled by default on bg-foreground/8, which reads on both backgrounds and cards in every preset; corners follow your preset's control radius.",
+      "Sizes are 36, 44 and 52pt minimum heights; inset and floating labels use the 52pt height. Leave 4pt around the field for the halo.",
+      "Verify the containing layout at accessibility sizes and in right-to-left mode."
+    ],
+    "performance": [
+      "A native TextInput underneath; the ring, halo, label and message row animate in their own leaves on the UI thread.",
+      "Works controlled with value and onValueChange, or uncontrolled with defaultValue."
+    ],
+    "aiNotes": [
+      "Always pass label (or accessibilityLabel when the label is hidden); use helper for instructions, error for validation and success for confirmation.",
+      "Chain fields with nextRef for faster form entry.",
+      "Pick one appearance per form; set it once on each field or on an enclosing Field.",
+      "Use clearButton=\"while-editing\" for search-like fields and keep undoClear on.",
+      "Translate built-in strings with messages."
+    ],
+    "related": [
+      "field",
+      "form",
+      "textarea",
+      "password-field",
+      "search-field"
+    ],
+    "examples": [
+      {
+        "title": "Usage",
+        "code": "<TextField label=\"Email\" autoComplete=\"email\" keyboardType=\"email-address\" clearButton=\"while-editing\" />"
+      },
+      {
+        "title": "Floating label with an icon and a counter",
+        "code": "<TextField\n  label=\"Display name\"\n  labelPlacement=\"floating\"\n  leadingIcon={({ color, size }) => <UserIcon color={color} size={size} />}\n  counter=\"near-limit\"\n  maxLength={30}\n/>"
+      },
+      {
+        "title": "Checking a username",
+        "code": "<TextField\n  label=\"Username\"\n  value={name}\n  onValueChange={setName}\n  status={checking ? 'validating' : available ? 'valid' : 'idle'}\n  success={available ? 'Username available' : undefined}\n  error={taken ? 'That username is taken' : undefined}\n/>"
+      }
+    ],
+    "exports": [
+      "TextFieldRef",
+      "TextFieldProps",
+      "TextFieldClearButton",
+      "TextFieldCounter",
+      "TextField"
+    ]
+  },
+  "type": "registry:ui"
+}

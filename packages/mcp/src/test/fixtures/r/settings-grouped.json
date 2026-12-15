@@ -1,0 +1,121 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-grouped",
+  "title": "Settings",
+  "description": "The main settings screen: a glass header with search, an upgrade card, grouped rows with drawn icons, links and Premium locks, and Sign out behind a dialog.",
+  "dependencies": [
+    "react-native-safe-area-context"
+  ],
+  "registryDependencies": [
+    "@swipeui/settings-core",
+    "@swipeui/header-search",
+    "@swipeui/cn",
+    "@swipeui/motion",
+    "@swipeui/avatar",
+    "@swipeui/list-row",
+    "@swipeui/list-section",
+    "@swipeui/search-field",
+    "@swipeui/text"
+  ],
+  "files": [
+    {
+      "path": "registry/free/settings/settings-grouped/settings-grouped.tsx",
+      "content": "// swipeui:settings-grouped@2.0.0\n",
+      "type": "registry:block",
+      "target": "components/swipeui/settings/settings-grouped.tsx"
+    },
+    {
+      "path": "registry/free/settings/settings-grouped/use-settings-grouped.ts",
+      "content": "// swipeui:settings-grouped@2.0.0\n",
+      "type": "registry:block",
+      "target": "components/swipeui/settings/use-settings-grouped.ts"
+    }
+  ],
+  "meta": {
+    "version": "2.0.0",
+    "releasedAt": "2026-11-27",
+    "pro": false,
+    "family": "settings",
+    "variants": [
+      "default",
+      "modal"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "minExpoSdk": 57,
+    "needsDevBuild": false,
+    "category": "Screen blocks",
+    "keywords": [
+      "settings",
+      "preferences",
+      "settings screen",
+      "grouped list",
+      "search settings",
+      "react native"
+    ],
+    "whenToUse": [
+      "The main settings screen of a consumer app: account, personalisation, privacy and data, legal, community, support and sign-out.",
+      "Settings with sub-pages that people need to search.",
+      "Settings in a page sheet: pass onClose for a Close button in place of Back."
+    ],
+    "whenNotToUse": [
+      "A couple of options inside another screen. Use List Section with Switch rows.",
+      "Onboarding choices. Use a form or radio cards."
+    ],
+    "interactions": [
+      "Tap the glass search button and it stretches into a field: rows from every page filter and the match is highlighted; results stay live, so a switch found by search toggles in place.",
+      "Navigate rows open their page through onOpenPage; list choices open through onOpenSelect; links go through onOpenLink (or open their href).",
+      "Locked rows show a Premium pill and call onUnlock; the promo card calls onOpenPromo.",
+      "Sign out asks in a dialog, then runs adapter.action."
+    ],
+    "accessibility": [
+      "Rows read their title, subtitle and value together, such as \"Notifications, Reminders and quiet hours, On\".",
+      "The number of search results is announced as it changes.",
+      "The title is a header; section titles are headers; the header's buttons are named Back, Close and Search."
+    ],
+    "motion": {
+      "roles": [
+        "toggle",
+        "select",
+        "overlay",
+        "morph"
+      ],
+      "notes": [
+        "The search button stretches into the field with the morph spring and the header blurs what scrolls under it; Reduce Motion opens it at once.",
+        "Switches, choices and the dialog use their shared motion roles."
+      ]
+    },
+    "layout": [
+      "Draws Header search over the content with safe-area insets, or header=\"none\" (with the search field above the list) under a native header.",
+      "Rows wrap at large text sizes and mirror in right-to-left layouts."
+    ],
+    "performance": [
+      "One ScrollView; the schema is drawn directly, so keep it to a settings-sized list."
+    ],
+    "aiNotes": [
+      "Pass data (SettingsData), values and onChange, or wrap the flow in SettingsProvider.",
+      "Push Settings Detail for onOpenPage and onOpenSelect; route the account page to Settings Account.",
+      "Pass onBack for a pushed screen or onClose in a page sheet; material=\"opaque\" draws solid buttons.",
+      "Needs OverlayProvider for the sign-out dialog (and OverlayScope inside a native page sheet)."
+    ],
+    "related": [
+      "settings-detail",
+      "settings-account",
+      "settings-core"
+    ],
+    "examples": [
+      {
+        "title": "Expo Router",
+        "code": "<SettingsGrouped\n  onBack={router.back}\n  onOpenPage={(page) => router.push(page === 'account' ? '/settings/account' : `/settings/${page}`)}\n  onOpenSelect={(id) => router.push(`/settings/${id}`)}\n  onOpenLink={(id, href) => href && Linking.openURL(href)}\n  onUnlock={() => router.push('/paywall')}\n/>"
+      }
+    ],
+    "exports": [
+      "SettingsGrouped",
+      "SettingsGroupedProps",
+      "useSettingsGrouped"
+    ]
+  },
+  "type": "registry:block"
+}

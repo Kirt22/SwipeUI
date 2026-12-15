@@ -1,0 +1,108 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pressable",
+  "title": "Pressable",
+  "description": "Shared press feedback with role-based scaling, interruption, haptics and reduced-motion support.",
+  "dependencies": [
+    "react-native-reanimated"
+  ],
+  "registryDependencies": [
+    "@swipeui/use-haptics",
+    "@swipeui/cn",
+    "@swipeui/motion"
+  ],
+  "files": [
+    {
+      "path": "registry/free/ui/pressable/pressable.tsx",
+      "content": "// swipeui:pressable@1.1.0\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/ui/pressable.tsx"
+    }
+  ],
+  "meta": {
+    "version": "1.1.0",
+    "releasedAt": "2026-10-27",
+    "pro": false,
+    "family": "ui",
+    "variants": [
+      "default",
+      "disabled"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "minExpoSdk": 57,
+    "needsDevBuild": false,
+    "tags": [
+      "action"
+    ],
+    "category": "Foundations",
+    "keywords": [
+      "pressable",
+      "accessibility",
+      "motion"
+    ],
+    "whenToUse": [
+      "Making any custom shape tappable, such as an image tile, a list cell or a custom chip, with SwipeUI's press feel.",
+      "Building your own buttons or controls that should match every other SwipeUI component.",
+      "Replacing React Native's Pressable when you want press scaling, haptics and Reduce Motion handled for you.",
+      "Prototyping interactions that respond to the app-wide motion feel."
+    ],
+    "whenNotToUse": [
+      "Standard buttons with text. Button already has variants, sizes and loading.",
+      "Icon-only actions. Icon button adds the required label and sizing.",
+      "Toggles and selections. Use Switch, Checkbox or Segmented control so the role is right.",
+      "Swipes or drags. Use Gesture Handler gestures; Pressable is only for taps."
+    ],
+    "interactions": [
+      "When a finger lands, the target shrinks slightly; when it lifts, it springs back, even if the animation hadn't finished.",
+      "Sliding your finger off cancels the press and springs back without firing.",
+      "A completed tap plays one light haptic tap; pass haptics={false} when a parent already gives feedback.",
+      "Disabled targets dim to half opacity and ignore touches.",
+      "Your onPressIn, onPressOut and onPress handlers still run."
+    ],
+    "accessibility": [
+      "Defaults to the button role and reports its disabled state; set accessibilityRole for links or other roles.",
+      "Every target is at least 44 by 44 points.",
+      "Give it an accessibilityLabel whenever the content isn't text.",
+      "Reduce Motion removes the scale but keeps haptics and taps."
+    ],
+    "motion": {
+      "roles": [
+        "press"
+      ],
+      "notes": [
+        "Scale depends on the feel: 0.98 smooth, 0.97 snappy, 0.96 springy and 0.94 bouncy, on the press spring.",
+        "The none feel and system Reduce Motion keep it at full size.",
+        "Pass motion to override the feel or the exact scale for one instance."
+      ]
+    },
+    "layout": [
+      "44pt base targets; small visual variants must keep equivalent hit slop."
+    ],
+    "performance": [
+      "The scale is a Reanimated shared value on the UI thread; pressing never re-renders children.",
+      "Haptics are fire-and-forget and never throw on devices without a haptic engine."
+    ],
+    "aiNotes": [
+      "Use it as the base for every custom tappable surface.",
+      "Turn off haptics on inner pressables when the parent plays its own."
+    ],
+    "related": [
+      "button",
+      "theme"
+    ],
+    "examples": [
+      {
+        "title": "Usage",
+        "code": "<Pressable accessibilityLabel=\"Open\" onPress={open}><Text>Open</Text></Pressable>"
+      }
+    ],
+    "exports": [
+      "Pressable",
+      "PressableProps"
+    ]
+  },
+  "type": "registry:ui"
+}

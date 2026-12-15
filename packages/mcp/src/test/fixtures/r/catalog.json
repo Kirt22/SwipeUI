@@ -1,0 +1,1262 @@
+{
+  "generatedAt": "2026-12-06T10:47:30.025Z",
+  "items": [
+    {
+      "name": "switch",
+      "title": "Switch",
+      "description": "An accessible switch with a draggable, stretching thumb and optimistic setting updates.",
+      "family": "ui",
+      "tier": "free",
+      "version": "2.1.0",
+      "releasedAt": "2026-11-21",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "docs": "https://swipeui.app/components/switch",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-worklets",
+        "react-native-gesture-handler",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/selection-core",
+        "@swipeui/icon-morph",
+        "@swipeui/button",
+        "@swipeui/text",
+        "@swipeui/use-async-action",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.1.0",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "settings",
+          "async",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "tags": [
+          "input",
+          "toggle"
+        ],
+        "category": "Selection and pickers",
+        "keywords": [
+          "switch",
+          "selection and pickers",
+          "react native"
+        ],
+        "whenToUse": [
+          "Settings that apply immediately, such as Notifications, Dark mode or Location access.",
+          "On/off rows in a settings list, labelled by the row.",
+          "Feature toggles that don't need a Save button."
+        ],
+        "whenNotToUse": [
+          "Choices that are submitted later with a form. Use Checkbox.",
+          "Choosing between named options, like Daily or Weekly. Use Segmented control or Radio group.",
+          "Actions that run once, like Sync now. Use Button."
+        ],
+        "interactions": [
+          "Tap to flip; the thumb slides across and you feel a light selection tick when it lands.",
+          "The tick plays only once the change is accepted, not if the animation is interrupted.",
+          "Disabled switches dim and ignore taps.",
+          "In right-to-left layouts the thumb moves the other way."
+        ],
+        "accessibility": [
+          "Announced as a switch with on or off state.",
+          "Give it accessibilityLabel unless a surrounding row already labels it.",
+          "The 32-point track has extra touch area, so the target is 44 points.",
+          "Reduce Motion makes the thumb jump instead of sliding."
+        ],
+        "motion": {
+          "roles": [
+            "press",
+            "toggle"
+          ],
+          "notes": [
+            "The thumb slides with the toggle spring, clamped so it doesn't bounce past the end.",
+            "Reduce Motion and the none feel make it jump."
+          ]
+        },
+        "layout": [
+          "Uses caller layout and token classes; test the containing screen at large text sizes and in right-to-left layouts."
+        ],
+        "performance": [
+          "The thumb runs on the UI thread with Reanimated 4."
+        ],
+        "aiNotes": [
+          "Pass label or accessibilityLabel. Wrap the app in GestureHandlerRootView for drag support.",
+          "Bare apps need the Reanimated and Worklets Babel plugin; the CLI installs both packages."
+        ],
+        "related": [
+          "segmented-control",
+          "list-row"
+        ],
+        "examples": [
+          {
+            "title": "Usage",
+            "code": "<Switch accessibilityLabel=\"Notifications\" value={enabled} onValueChange={setEnabled} />"
+          }
+        ],
+        "exports": [
+          "SwitchProps",
+          "Switch",
+          "SwitchRowProps",
+          "SwitchRow"
+        ]
+      },
+      "markdown": "https://swipeui.app/components/switch.md",
+      "install": "npx @swipeui/cli add switch"
+    },
+    {
+      "name": "text-field",
+      "title": "Text field",
+      "description": "Labelled text entry on a soft filled surface: a primary ring and halo on focus, inset or floating labels, icons, clear with undo, a rolling counter and messages that rise in.",
+      "family": "ui",
+      "tier": "free",
+      "version": "2.0.2",
+      "releasedAt": "2026-11-06",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "docs": "https://swipeui.app/components/text-field",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/cn",
+        "@swipeui/field",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.0.2",
+        "releasedAt": "2026-11-06",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "profile",
+          "appearances",
+          "labels",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "category": "Inputs",
+        "keywords": [
+          "text-field",
+          "input",
+          "text input",
+          "floating label",
+          "form field",
+          "inputs",
+          "react native"
+        ],
+        "whenToUse": [
+          "Names, emails, usernames, addresses and any single line of text in a form.",
+          "Fields that need a helper line, an error and a success message in the same place, such as checking a username is free.",
+          "Inputs with a leading icon, a prefix or suffix, or a clear button that can undo itself.",
+          "Multi-field forms where Return should move to the next field, and compact forms with inset or floating labels."
+        ],
+        "whenNotToUse": [
+          "Several lines of text. Textarea grows with its content.",
+          "Passwords. Password field adds a reveal action and password manager hints.",
+          "Search. Search field adds a search glyph, Cancel and a Search key.",
+          "Numbers with bounds. Number field adds steppers; Money input handles currency exactly.",
+          "Picking from fixed options. Use Select, Combobox or Radio group."
+        ],
+        "interactions": [
+          "Tapping the field focuses it: a primary ring fades in with a soft halo, and the leading icon turns primary (iconTint).",
+          "appearance switches the surface: filled (default), outline, underline (a bar grows from the centre) or ghost (no fill until focused).",
+          "labelPlacement inset draws a small label inside the field; floating rests the label on the text line and raises it as you focus or once there's a value, including autofill.",
+          "clearButton shows Clear text never, while editing, unless editing or always (clearable is the 1.x switch for always). After clearing, Undo clear restores the text for undoClearWindow milliseconds (undoClear).",
+          "counter rolls a count under the field using maxLength: always, or from 80% with near-limit. It turns amber at 90% and red at the limit, with a warning haptic.",
+          "status validating shows a spinner; valid draws a check on. success shows a green message; error shows a red one, rings the field in red, shakes it once (shakeOnError) and plays an error haptic.",
+          "Return moves focus to nextRef if you pass one; otherwise a single-line field closes the keyboard.",
+          "haptics switches feedback for clear, error, valid, limit and focus separately; false turns all of it off."
+        ],
+        "accessibility": [
+          "The visible label is the field's name, linked to the input; inset and floating labels are drawn inside but spoken only through the input.",
+          "Helper, error and success text are read as the field's hint; new errors are announced without moving focus. \"Required\" is spoken; the asterisk isn't.",
+          "Clear text and Undo clear are separate 44pt buttons, and clearing announces that undo is available.",
+          "Validating reports busy; reaching valid is announced once unless a success message already says so.",
+          "The counter is hidden from screen readers; the field announces when 10% remains and when the limit is reached.",
+          "Text grows with Dynamic Type; fields use minimum heights only, and RTL mirrors icons, accessories and the floating label's origin."
+        ],
+        "motion": {
+          "roles": [
+            "toggle",
+            "morph",
+            "layout",
+            "number",
+            "press",
+            "ambient"
+          ],
+          "notes": [
+            "The ring and halo fade in on the toggle role; the halo settles from 98% to full size.",
+            "The floating label travels and shrinks on the morph role; messages rise in on morph and the row height springs on layout.",
+            "Counter digits roll on the number role; the validating spinner turns on the ambient role.",
+            "Accessories press in on the press role, and a new error shakes the field once on its timing.",
+            "Reduce Motion: the ring cross-fades, the label moves at once and fades in place, the shake and halo scale go, and the spinner holds still."
+          ]
+        },
+        "layout": [
+          "Filled by default on bg-foreground/8, which reads on both backgrounds and cards in every preset; corners follow your preset's control radius.",
+          "Sizes are 36, 44 and 52pt minimum heights; inset and floating labels use the 52pt height. Leave 4pt around the field for the halo.",
+          "Verify the containing layout at accessibility sizes and in right-to-left mode."
+        ],
+        "performance": [
+          "A native TextInput underneath; the ring, halo, label and message row animate in their own leaves on the UI thread.",
+          "Works controlled with value and onValueChange, or uncontrolled with defaultValue."
+        ],
+        "aiNotes": [
+          "Always pass label (or accessibilityLabel when the label is hidden); use helper for instructions, error for validation and success for confirmation.",
+          "Chain fields with nextRef for faster form entry.",
+          "Pick one appearance per form; set it once on each field or on an enclosing Field.",
+          "Use clearButton=\"while-editing\" for search-like fields and keep undoClear on.",
+          "Translate built-in strings with messages."
+        ],
+        "related": [
+          "field",
+          "form",
+          "textarea",
+          "password-field",
+          "search-field"
+        ],
+        "examples": [
+          {
+            "title": "Usage",
+            "code": "<TextField label=\"Email\" autoComplete=\"email\" keyboardType=\"email-address\" clearButton=\"while-editing\" />"
+          },
+          {
+            "title": "Floating label with an icon and a counter",
+            "code": "<TextField\n  label=\"Display name\"\n  labelPlacement=\"floating\"\n  leadingIcon={({ color, size }) => <UserIcon color={color} size={size} />}\n  counter=\"near-limit\"\n  maxLength={30}\n/>"
+          },
+          {
+            "title": "Checking a username",
+            "code": "<TextField\n  label=\"Username\"\n  value={name}\n  onValueChange={setName}\n  status={checking ? 'validating' : available ? 'valid' : 'idle'}\n  success={available ? 'Username available' : undefined}\n  error={taken ? 'That username is taken' : undefined}\n/>"
+          }
+        ],
+        "exports": [
+          "TextFieldRef",
+          "TextFieldProps",
+          "TextFieldClearButton",
+          "TextFieldCounter",
+          "TextField"
+        ]
+      },
+      "markdown": "https://swipeui.app/components/text-field.md",
+      "install": "npx @swipeui/cli add text-field"
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "A pressable button in five styles and four tones, with a light rim on solid fills, an optional glow, a press wash, labels that morph while the width springs, and loading in place.",
+      "family": "ui",
+      "tier": "free",
+      "version": "2.4.1",
+      "releasedAt": "2026-11-21",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "docs": "https://swipeui.app/components/button",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-native-reanimated",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/text",
+        "@swipeui/text-morph",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.4.1",
+        "releasedAt": "2026-11-21",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "overview",
+          "tones",
+          "states"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "tags": [
+          "action"
+        ],
+        "category": "Actions",
+        "keywords": [
+          "button",
+          "cta",
+          "call to action",
+          "primary button",
+          "loading button",
+          "pill button",
+          "actions",
+          "react native"
+        ],
+        "whenToUse": [
+          "The main action on a screen or form, such as Continue, Save or Sign in, as a solid button.",
+          "Quieter choices next to it, such as Cancel, Skip or Edit, as tinted, outline, ghost or plain buttons.",
+          "Destructive or confirming actions, such as Delete or Approve, in the destructive or success tone.",
+          "Actions that call a server: loading blocks double taps, and the label can change to the result.",
+          "A hero call to action at the bottom of a screen, as a large pill with a glow, or full width with block."
+        ],
+        "whenNotToUse": [
+          "Icon-only actions. Icon button requires a spoken label and sizes the icon for you.",
+          "One save or submit that ends in a success tick or an error. Action button runs that whole lifecycle.",
+          "On/off settings. Use Switch; for Follow and Following style states, use Toggle button.",
+          "Delete actions that need a second step. Confirm morph adds confirmation and undo."
+        ],
+        "interactions": [
+          "Pressing scales the button on the press spring and fades a soft wash over its surface; pressEffect chooses both, scale, wash or none. Text-only (plain) buttons dim their label instead.",
+          "A light haptic tap plays on press; haptics={false} turns it off.",
+          "With trailingIconNudge, the trailing icon slides a few points forward while pressed, mirrored in right-to-left layouts.",
+          "When the label changes, the new one rises in as the old one fades (labelMorph=\"fade\"), or only the changed letters roll in (\"characters\"); the width springs to fit. \"none\" swaps it at once.",
+          "While loading, a thin ring spinner (the same on iOS, Android and the web) replaces the leading icon (loadingPlacement=\"start\") or sits in the centre with the label hidden and the width held (\"center\"); loadingLabel can swap the text, and taps are ignored.",
+          "Disabled buttons mute their fill and label (disabledStyle=\"muted\") or halve their opacity (\"dim\"), and ignore taps.",
+          "highlight draws a faint rim of light along the top of solid buttons, glow adds a soft shadow in the tone's colour, and palette changes the rim's colour.",
+          "Small buttons look 36 points tall but respond to a 44-point touch area."
+        ],
+        "accessibility": [
+          "Announced as a button with its text as the name; pass accessibilityLabel when the content isn't plain text.",
+          "Disabled and loading states are reported, and loading is announced as busy.",
+          "Icons, the wash, the light rim and the spinner are decorative and skipped by screen readers; a label that morphs letter by letter is still read as one word.",
+          "Every size keeps at least a 44-point touch target, and labels grow with Dynamic Type and wrap instead of clipping.",
+          "Label colours come from your preset for each style and tone, so contrast holds in light and dark."
+        ],
+        "motion": {
+          "roles": [
+            "ambient",
+            "morph",
+            "press"
+          ],
+          "notes": [
+            "Press: the scale and the trailing-icon nudge use the press spring and your feel's press scale; the wash fades on the press role's fade and exit timings.",
+            "Morph: label changes and the width use the morph spring; characters mode staggers only the letters that changed.",
+            "Labels already on screen when the button mounts don't animate in, so screens open quietly.",
+            "Reduce Motion removes the scale, the nudge, the rise and the width spring; labels cross-fade, the wash still shows, and the loading ring holds still while busy is announced.",
+            "Ambient: the loading ring turns twice per ambient period at a steady speed.",
+            "A button that unmounts (say, when a screen changes) leaves at once; only a label that changes inside a mounted button animates out."
+          ]
+        },
+        "layout": [
+          "Sizes to its label by default; block stretches it to the full width of its container.",
+          "Corners follow your preset's control radius (pills in tempo and cupertino); shape=\"pill\" makes a capsule anywhere.",
+          "Labels shrink within the available width and wrap without losing icon space."
+        ],
+        "performance": [
+          "Press feedback runs on the UI thread with shared values and never re-renders the label.",
+          "Styles are class strings; changing variant or tone costs nothing at runtime.",
+          "characters mode renders one view per letter, so keep it for a few buttons rather than long lists."
+        ],
+        "aiNotes": [
+          "Use one solid primary button per area; make the rest tinted, outline, ghost or plain.",
+          "Use tone for meaning: destructive for Delete, success for Approve. Prefer tinted destructive over solid unless the action is the screen's main one.",
+          "Pass icons as render functions so they get the right colour and size: leadingIcon={({ color, size }) => <Plus color={color} size={size} />}.",
+          "Set loading during async work instead of disabling and re-enabling manually; use Action button for a full success/error lifecycle.",
+          "Give icon-only content an accessibilityLabel, or use Icon button."
+        ],
+        "related": [
+          "icon-button",
+          "button-group",
+          "confirm-morph",
+          "chip"
+        ],
+        "examples": [
+          {
+            "title": "Usage",
+            "code": "<Button onPress={save}>Save</Button>"
+          },
+          {
+            "title": "Styles and tones",
+            "code": "<Button variant=\"tinted\" tone=\"destructive\" onPress={remove}>Delete</Button>"
+          },
+          {
+            "title": "Hero call to action",
+            "code": "<Button size=\"lg\" shape=\"pill\" glow trailingIcon={({ color, size }) => <ArrowRight color={color} size={size} />} trailingIconNudge onPress={start}>\n  Get started\n</Button>"
+          },
+          {
+            "title": "Loading in place",
+            "code": "<Button loading={saving} loadingLabel=\"Saving\" onPress={save}>Save</Button>"
+          }
+        ],
+        "exports": [
+          "ButtonIconProps",
+          "ButtonIcon",
+          "ButtonPressEffect",
+          "ButtonLabelMorph",
+          "ButtonLoadingPlacement",
+          "ButtonProps",
+          "Button",
+          "ButtonDisabledStyle",
+          "ButtonShape",
+          "ButtonSize",
+          "ButtonStyle",
+          "ButtonStyleOptions",
+          "ButtonTone",
+          "ButtonVariant",
+          "BUTTON_ICON_SIZE",
+          "BUTTON_STYLES",
+          "BUTTON_TONES",
+          "buttonColorVariables",
+          "buttonTextVariants",
+          "buttonVariants",
+          "buttonWash",
+          "resolveButtonStyle",
+          "withAlpha",
+          "BUTTON_PALETTE",
+          "ButtonPalette",
+          "BUTTON_GAP",
+          "useButtonPress",
+          "ButtonPressOptions",
+          "ButtonSpinner",
+          "ButtonSpinnerProps"
+        ]
+      },
+      "markdown": "https://swipeui.app/components/button.md",
+      "install": "npx @swipeui/cli add button"
+    },
+    {
+      "name": "list-row",
+      "title": "List row",
+      "description": "A row for lists and settings screens with a title, subtitle, leading and trailing content, and an optional chevron.",
+      "family": "ui",
+      "tier": "free",
+      "version": "2.4.0",
+      "releasedAt": "2026-11-28",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "docs": "https://swipeui.app/components/list-row",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/pressable",
+        "@swipeui/swipe-actions",
+        "@swipeui/text",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "2.4.0",
+        "releasedAt": "2026-11-28",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "inbox",
+          "navigation"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "tags": [
+          "list",
+          "settings"
+        ],
+        "category": "Lists and data display",
+        "keywords": [
+          "list row",
+          "lists and data display",
+          "react native"
+        ],
+        "whenToUse": [
+          "Settings screens with rows like Notifications, Privacy and Account.",
+          "Lists of contacts, files or messages with a title and subtitle.",
+          "Rows with a value or a Switch on the end.",
+          "Rows that reveal swipe actions such as Archive or Delete."
+        ],
+        "whenNotToUse": [
+          "Rich content with images and actions. Use Card.",
+          "Expanding content. Use Accordion.",
+          "Grids of items. Use Feature tile or a grid."
+        ],
+        "interactions": [
+          "With onPress, tap the row to open it; it gives a gentle press and a selection tick, and shows a chevron by default.",
+          "Without onPress, the row is plain content and controls in trailing work on their own.",
+          "With startActions or endActions, swipe the row to reveal actions.",
+          "Disabled rows dim and ignore taps."
+        ],
+        "accessibility": [
+          "A tappable row is one button named by its title and subtitle, such as \"Notifications, On\".",
+          "The chevron is hidden from screen readers and points the other way in right-to-left layouts.",
+          "Without onPress, the row isn't grouped, so a Switch in trailing stays reachable on its own.",
+          "Swipe actions are also available as named buttons and accessibility actions."
+        ],
+        "motion": {
+          "roles": [
+            "press"
+          ],
+          "notes": [
+            "Uses the shared press scale; swipes use the drag spring.",
+            "Reduce Motion removes the scale."
+          ]
+        },
+        "layout": [
+          "Intrinsic logical-edge layout with wrapping text; constrained/expanded/large-text stories. Host owns safe areas."
+        ],
+        "performance": [
+          "Light enough for long FlatLists."
+        ],
+        "aiNotes": [
+          "Don't put a pressable control in trailing of a pressable row; two nested buttons confuse screen readers."
+        ],
+        "related": [
+          "avatar",
+          "switch"
+        ],
+        "examples": [
+          {
+            "title": "Usage",
+            "code": "<ListRow title=\"Account\" onPress={openAccount} />"
+          }
+        ],
+        "exports": [
+          "ListRowProps",
+          "ListRow"
+        ]
+      },
+      "markdown": "https://swipeui.app/components/list-row.md",
+      "install": "npx @swipeui/cli add list-row"
+    },
+    {
+      "name": "text",
+      "title": "Text",
+      "description": "Text on the SwipeUI type scale, with headings announced to screen readers and a context that lets parents set label colours.",
+      "family": "ui",
+      "tier": "free",
+      "version": "1.1.0",
+      "releasedAt": "2026-10-26",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "docs": "https://swipeui.app/components/text",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-10-26",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "scale",
+          "article"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "tags": [
+          "typography"
+        ],
+        "category": "Text and motion",
+        "keywords": [
+          "text",
+          "text and motion",
+          "react native"
+        ],
+        "whenToUse": [
+          "Every piece of text in your app, so sizes come from one type scale and follow your preset.",
+          "Screen titles and section headings that screen readers should treat as headings.",
+          "Labels inside custom buttons, where the parent sets the colour through TextClassContext.",
+          "Body copy, captions and footnotes that grow with the user's text size."
+        ],
+        "whenNotToUse": [
+          "Numbers that animate. Use Animated counter or Slot text.",
+          "Text that should morph or reveal. Use Text morph or Text reveal.",
+          "Editable text. Use Text field."
+        ],
+        "interactions": [
+          "Static text; it doesn't respond to touch unless you wrap it in Pressable.",
+          "Sizes follow the user's text size setting automatically."
+        ],
+        "accessibility": [
+          "large-title and title-1 to title-3 are announced as headings, so people can jump between sections; pass accessibilityRole to change that.",
+          "Font scaling stays on, so text grows with Dynamic Type and Android font size.",
+          "Set maxFontSizeMultiplier only where a layout would genuinely break.",
+          "Colours come from your theme tokens, so contrast follows your preset."
+        ],
+        "motion": {
+          "roles": [],
+          "notes": [
+            "Static."
+          ]
+        },
+        "layout": [
+          "Uses caller layout and token classes; test the containing screen at large text sizes and in right-to-left layouts."
+        ],
+        "performance": [
+          "A thin wrapper over React Native Text with class merging."
+        ],
+        "aiNotes": [
+          "Use variant for size and role; don't hand-set font sizes.",
+          "Use TextClassContext in parents that colour their labels."
+        ],
+        "related": [
+          "tokens",
+          "button"
+        ],
+        "examples": [
+          {
+            "title": "Usage",
+            "code": "<Text variant=\"title-2\">Settings</Text>"
+          }
+        ],
+        "exports": [
+          "TextClassContext",
+          "textVariants",
+          "TextVariant",
+          "TextProps",
+          "Text"
+        ]
+      },
+      "markdown": "https://swipeui.app/components/text.md",
+      "install": "npx @swipeui/cli add text"
+    },
+    {
+      "name": "pressable",
+      "title": "Pressable",
+      "description": "Shared press feedback with role-based scaling, interruption, haptics and reduced-motion support.",
+      "family": "ui",
+      "tier": "free",
+      "version": "1.1.0",
+      "releasedAt": "2026-10-27",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "docs": "https://swipeui.app/components/pressable",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "registryDependencies": [
+        "@swipeui/use-haptics",
+        "@swipeui/cn",
+        "@swipeui/motion"
+      ],
+      "meta": {
+        "version": "1.1.0",
+        "releasedAt": "2026-10-27",
+        "pro": false,
+        "family": "ui",
+        "variants": [
+          "default",
+          "disabled"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "tags": [
+          "action"
+        ],
+        "category": "Foundations",
+        "keywords": [
+          "pressable",
+          "accessibility",
+          "motion"
+        ],
+        "whenToUse": [
+          "Making any custom shape tappable, such as an image tile, a list cell or a custom chip, with SwipeUI's press feel.",
+          "Building your own buttons or controls that should match every other SwipeUI component.",
+          "Replacing React Native's Pressable when you want press scaling, haptics and Reduce Motion handled for you.",
+          "Prototyping interactions that respond to the app-wide motion feel."
+        ],
+        "whenNotToUse": [
+          "Standard buttons with text. Button already has variants, sizes and loading.",
+          "Icon-only actions. Icon button adds the required label and sizing.",
+          "Toggles and selections. Use Switch, Checkbox or Segmented control so the role is right.",
+          "Swipes or drags. Use Gesture Handler gestures; Pressable is only for taps."
+        ],
+        "interactions": [
+          "When a finger lands, the target shrinks slightly; when it lifts, it springs back, even if the animation hadn't finished.",
+          "Sliding your finger off cancels the press and springs back without firing.",
+          "A completed tap plays one light haptic tap; pass haptics={false} when a parent already gives feedback.",
+          "Disabled targets dim to half opacity and ignore touches.",
+          "Your onPressIn, onPressOut and onPress handlers still run."
+        ],
+        "accessibility": [
+          "Defaults to the button role and reports its disabled state; set accessibilityRole for links or other roles.",
+          "Every target is at least 44 by 44 points.",
+          "Give it an accessibilityLabel whenever the content isn't text.",
+          "Reduce Motion removes the scale but keeps haptics and taps."
+        ],
+        "motion": {
+          "roles": [
+            "press"
+          ],
+          "notes": [
+            "Scale depends on the feel: 0.98 smooth, 0.97 snappy, 0.96 springy and 0.94 bouncy, on the press spring.",
+            "The none feel and system Reduce Motion keep it at full size.",
+            "Pass motion to override the feel or the exact scale for one instance."
+          ]
+        },
+        "layout": [
+          "44pt base targets; small visual variants must keep equivalent hit slop."
+        ],
+        "performance": [
+          "The scale is a Reanimated shared value on the UI thread; pressing never re-renders children.",
+          "Haptics are fire-and-forget and never throw on devices without a haptic engine."
+        ],
+        "aiNotes": [
+          "Use it as the base for every custom tappable surface.",
+          "Turn off haptics on inner pressables when the parent plays its own."
+        ],
+        "related": [
+          "button",
+          "theme"
+        ],
+        "examples": [
+          {
+            "title": "Usage",
+            "code": "<Pressable accessibilityLabel=\"Open\" onPress={open}><Text>Open</Text></Pressable>"
+          }
+        ],
+        "exports": [
+          "Pressable",
+          "PressableProps"
+        ]
+      },
+      "markdown": "https://swipeui.app/components/pressable.md",
+      "install": "npx @swipeui/cli add pressable"
+    },
+    {
+      "name": "sheet",
+      "title": "Bottom Sheet",
+      "description": "Present compact tasks, an inset iOS sheet, a blurred backdrop, or a scrollable panel with snap points.",
+      "family": "sheet",
+      "tier": "free",
+      "version": "1.8.0",
+      "releasedAt": "2026-12-02",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "docs": "https://swipeui.app/components/sheet",
+      "type": "registry:ui",
+      "dependencies": [
+        "@expo/ui",
+        "@gorhom/bottom-sheet",
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "react-native-safe-area-context",
+        "uniwind",
+        "expo-blur",
+        "react-native-svg"
+      ],
+      "registryDependencies": [
+        "@swipeui/theme",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-reduce-transparency",
+        "@swipeui/overlay-host",
+        "@swipeui/glass-surface",
+        "@swipeui/pressable"
+      ],
+      "meta": {
+        "version": "1.8.0",
+        "releasedAt": "2026-12-02",
+        "pro": false,
+        "family": "sheet",
+        "variants": [
+          "basic",
+          "detached",
+          "scrollable-snap-points",
+          "keyboard-aware",
+          "grouped"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "tags": [
+          "overlay",
+          "sheet"
+        ],
+        "category": "Overlays and iOS modals",
+        "keywords": [
+          "sheet",
+          "overlays and ios modals",
+          "react native"
+        ],
+        "whenToUse": [
+          "Give a short task or list room at the bottom of the current screen.",
+          "Use an inset system presentation for a compact task on iOS.",
+          "Use snap points and a scrollable body for longer content.",
+          "Use GroupedSheet for an iOS 26 settings or picker sheet: grouped rows, a glass ✕ and pages pushed inside the sheet."
+        ],
+        "whenNotToUse": [
+          "Use Dialog for a short confirmation.",
+          "Use iOS Native Modal for a task with its own screen.",
+          "Use the Popover hint for short help."
+        ],
+        "interactions": [
+          "Drag a resizable sheet between snap points.",
+          "Swipe down or use the available dismissal action to close.",
+          "In a grouped sheet, a row with › pushes its page; ‹ comes back and ✕ closes."
+        ],
+        "accessibility": [
+          "The content is marked modal for screen readers and the title is read as a header.",
+          "The escape gesture (two-finger Z on iOS) closes a dismissible sheet.",
+          "Android's back button closes a dismissible sheet with either engine.",
+          "It uses the popover colour tokens in light and dark.",
+          "A grouped sheet reads its title as a heading, names its ✕ and ‹ through messages, and announces a checked row as selected."
+        ],
+        "motion": {
+          "roles": [
+            "overlay",
+            "drag",
+            "layout"
+          ],
+          "notes": [
+            "Attached sheets follow app motion settings. Detached sheets use platform motion.",
+            "Grouped sheet pages slide in with the layout role; Reduce Motion swaps them in place."
+          ]
+        },
+        "layout": [
+          "Allow room for safe areas and the keyboard. Use SheetScrollView for a long body."
+        ],
+        "performance": [
+          "Content mounts only while open; native sheets are drawn by the OS."
+        ],
+        "aiNotes": [
+          "Set presentation to attached for themed sheets or detached for the inset system presentation.",
+          "Use backdropStyle to choose dim or blur. Supply a blur target on Android.",
+          "Build grouped sheets from GroupedSheet, SheetGroup and SheetRow; give each pushed page its own page key and an onBack."
+        ],
+        "related": [
+          "button",
+          "use-reduce-transparency"
+        ],
+        "examples": [
+          {
+            "title": "Scrollable bottom sheet",
+            "code": "<Sheet presentation=\"attached\" snapPoints={['half', 'full']} scrollable open={open} onOpenChange={setOpen}><SheetScrollView>{children}</SheetScrollView></Sheet>"
+          },
+          {
+            "title": "Grouped sheet with a pushed page",
+            "code": "<GroupedSheet open={open} onOpenChange={setOpen} title={page === 'size' ? 'Text size' : 'Reading'} page={page} onBack={page === 'main' ? undefined : () => setPage('main')}><SheetGroup><SheetRow title=\"Text size\" value=\"Large\" chevron onPress={() => setPage('size')} /></SheetGroup></GroupedSheet>"
+          }
+        ],
+        "exports": [
+          "SheetSnapPoint",
+          "SheetProps",
+          "SheetProvider",
+          "SheetScrollView",
+          "Sheet",
+          "SheetEngine",
+          "SheetSupport",
+          "SHEET_SUPPORT",
+          "SheetSupportedProp",
+          "unsupportedSheetProps",
+          "SheetTextInput",
+          "GroupedSheet",
+          "GroupedSheetProps",
+          "SheetHeader",
+          "SheetHeaderProps",
+          "SheetHeaderMessages",
+          "SheetTextButton",
+          "SheetGroup",
+          "SheetRow",
+          "SheetRowProps",
+          "SheetBadge",
+          "SheetFootnote",
+          "SHEET_GROUP_GAP",
+          "SHEET_GLYPH_INSET",
+          "SheetGlyph",
+          "SheetGlyphProps",
+          "SheetGlyphShape",
+          "SheetIconName",
+          "SHEET_ICONS",
+          "useSheetCloseThen"
+        ]
+      },
+      "markdown": "https://swipeui.app/components/sheet.md",
+      "install": "npx @swipeui/cli add sheet"
+    },
+    {
+      "name": "settings-grouped",
+      "title": "Settings",
+      "description": "The main settings screen: a glass header with search, an upgrade card, grouped rows with drawn icons, links and Premium locks, and Sign out behind a dialog.",
+      "family": "settings",
+      "tier": "free",
+      "version": "2.0.0",
+      "releasedAt": "2026-11-27",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "docs": "https://swipeui.app/blocks/settings-grouped",
+      "type": "registry:block",
+      "dependencies": [
+        "react-native-safe-area-context"
+      ],
+      "registryDependencies": [
+        "@swipeui/settings-core",
+        "@swipeui/header-search",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/avatar",
+        "@swipeui/list-row",
+        "@swipeui/list-section",
+        "@swipeui/search-field",
+        "@swipeui/text"
+      ],
+      "meta": {
+        "version": "2.0.0",
+        "releasedAt": "2026-11-27",
+        "pro": false,
+        "family": "settings",
+        "variants": [
+          "default",
+          "modal"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "category": "Screen blocks",
+        "keywords": [
+          "settings",
+          "preferences",
+          "settings screen",
+          "grouped list",
+          "search settings",
+          "react native"
+        ],
+        "whenToUse": [
+          "The main settings screen of a consumer app: account, personalisation, privacy and data, legal, community, support and sign-out.",
+          "Settings with sub-pages that people need to search.",
+          "Settings in a page sheet: pass onClose for a Close button in place of Back."
+        ],
+        "whenNotToUse": [
+          "A couple of options inside another screen. Use List Section with Switch rows.",
+          "Onboarding choices. Use a form or radio cards."
+        ],
+        "interactions": [
+          "Tap the glass search button and it stretches into a field: rows from every page filter and the match is highlighted; results stay live, so a switch found by search toggles in place.",
+          "Navigate rows open their page through onOpenPage; list choices open through onOpenSelect; links go through onOpenLink (or open their href).",
+          "Locked rows show a Premium pill and call onUnlock; the promo card calls onOpenPromo.",
+          "Sign out asks in a dialog, then runs adapter.action."
+        ],
+        "accessibility": [
+          "Rows read their title, subtitle and value together, such as \"Notifications, Reminders and quiet hours, On\".",
+          "The number of search results is announced as it changes.",
+          "The title is a header; section titles are headers; the header's buttons are named Back, Close and Search."
+        ],
+        "motion": {
+          "roles": [
+            "toggle",
+            "select",
+            "overlay",
+            "morph"
+          ],
+          "notes": [
+            "The search button stretches into the field with the morph spring and the header blurs what scrolls under it; Reduce Motion opens it at once.",
+            "Switches, choices and the dialog use their shared motion roles."
+          ]
+        },
+        "layout": [
+          "Draws Header search over the content with safe-area insets, or header=\"none\" (with the search field above the list) under a native header.",
+          "Rows wrap at large text sizes and mirror in right-to-left layouts."
+        ],
+        "performance": [
+          "One ScrollView; the schema is drawn directly, so keep it to a settings-sized list."
+        ],
+        "aiNotes": [
+          "Pass data (SettingsData), values and onChange, or wrap the flow in SettingsProvider.",
+          "Push Settings Detail for onOpenPage and onOpenSelect; route the account page to Settings Account.",
+          "Pass onBack for a pushed screen or onClose in a page sheet; material=\"opaque\" draws solid buttons.",
+          "Needs OverlayProvider for the sign-out dialog (and OverlayScope inside a native page sheet)."
+        ],
+        "related": [
+          "settings-detail",
+          "settings-account",
+          "settings-core"
+        ],
+        "examples": [
+          {
+            "title": "Expo Router",
+            "code": "<SettingsGrouped\n  onBack={router.back}\n  onOpenPage={(page) => router.push(page === 'account' ? '/settings/account' : `/settings/${page}`)}\n  onOpenSelect={(id) => router.push(`/settings/${id}`)}\n  onOpenLink={(id, href) => href && Linking.openURL(href)}\n  onUnlock={() => router.push('/paywall')}\n/>"
+          }
+        ],
+        "exports": [
+          "SettingsGrouped",
+          "SettingsGroupedProps",
+          "useSettingsGrouped"
+        ]
+      },
+      "markdown": "https://swipeui.app/blocks/settings-grouped.md",
+      "install": "npx @swipeui/cli add settings-grouped"
+    },
+    {
+      "name": "theme-cinema",
+      "title": "Cinema",
+      "description": "True-black surfaces, rose-red actions and compact corners.",
+      "family": "theme",
+      "tier": "free",
+      "version": "3.1.0",
+      "releasedAt": "2026-11-20",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "docs": "https://swipeui.app/themes#cinema",
+      "type": "registry:theme",
+      "preset": {
+        "look": "True-black surfaces, rose-red actions and compact corners.",
+        "motion": "snappy",
+        "haptics": "rigid",
+        "glass": "blur",
+        "schemes": [
+          "light",
+          "dark"
+        ]
+      },
+      "dependencies": [],
+      "registryDependencies": [],
+      "meta": {
+        "version": "3.1.0",
+        "releasedAt": "2026-11-20",
+        "pro": false,
+        "family": "theme",
+        "variants": [
+          "light",
+          "dark"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "category": "Foundations",
+        "keywords": [
+          "cinema",
+          "theme",
+          "light and dark"
+        ],
+        "whenToUse": [
+          "Start an app from the cinema preset and customize its owned CSS file."
+        ],
+        "whenNotToUse": [
+          "Edit individual variables when the current preset already fits the app."
+        ],
+        "interactions": [],
+        "accessibility": [
+          "Text/surface pairs pass AA, except the shared #66FF00 success colour as standalone text or icons on light surfaces. Success-fill labels retain dark contrasting ink."
+        ],
+        "motion": {
+          "roles": [],
+          "notes": [
+            "Recommends snappy; system Reduce Motion remains effective."
+          ]
+        },
+        "layout": [
+          "Defines palette, radius, font, control-height and shadow roles without changing screen layout."
+        ],
+        "performance": [
+          "CSS variables and metadata only; no component source or font download."
+        ],
+        "aiNotes": [
+          "Install with @swipeui/cli theme commands, not shadcn add; Uniwind uses @variant blocks."
+        ],
+        "related": [
+          "theme",
+          "motion",
+          "tokens"
+        ],
+        "examples": [
+          {
+            "title": "Install",
+            "code": "npx @swipeui/cli init --theme cinema"
+          }
+        ],
+        "exports": [],
+        "preset": {
+          "look": "True-black surfaces, rose-red actions and compact corners.",
+          "motion": "snappy",
+          "haptics": "rigid",
+          "glass": "blur",
+          "schemes": [
+            "light",
+            "dark"
+          ]
+        }
+      },
+      "markdown": "https://swipeui.app/docs/theming.md",
+      "install": "npx @swipeui/cli theme add cinema"
+    },
+    {
+      "name": "like-button",
+      "title": "Like button",
+      "description": "A selectable heart with an independent fill sweep, pop, particle burst and rolling total.",
+      "family": "ui",
+      "tier": "pro",
+      "version": "2.0.1",
+      "releasedAt": "2026-11-30",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "docs": "https://swipeui.app/components/like-button",
+      "type": "registry:ui",
+      "dependencies": [
+        "react-native-reanimated",
+        "uniwind",
+        "react-native-svg"
+      ],
+      "registryDependencies": [
+        "@swipeui/button",
+        "@swipeui/text",
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/use-haptics",
+        "@swipeui/use-controllable-state",
+        "@swipeui/use-async-action",
+        "@swipeui/slot-text"
+      ],
+      "meta": {
+        "version": "2.0.1",
+        "releasedAt": "2026-11-30",
+        "pro": true,
+        "family": "ui",
+        "variants": [
+          "post",
+          "counts",
+          "quiet"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false,
+        "tags": [
+          "button",
+          "like-button"
+        ],
+        "category": "Actions",
+        "keywords": [
+          "like-button",
+          "react native"
+        ],
+        "whenToUse": [
+          "Toggle a single like and show its total.",
+          "Offer independent animation and count presentation settings."
+        ],
+        "whenNotToUse": [
+          "Replace a reaction picker with several meanings.",
+          "Assume a controlled count excludes the current user vote."
+        ],
+        "interactions": [
+          "liked and count are independently controlled. count is the displayed total, including the selected vote; onCountChange reports local proposed totals.",
+          "adjustCount can stop automatic total intent. showCount, countMotion, formatCount and minCountWidth configure presentation separately.",
+          "A fresh like triggers independent pop and burst; initial selected state does not burst. fillSweep reveals the authored selected heart. Reduce Motion removes decorative travel and particles while keeping feedback.",
+          "The heart and particles use destructive red independently of the count. Rapid paired activations like instead of toggling off; doubleTapToLike and its content-time window are independent settings. Double-tapping the photo shows an authored heart feedback cue."
+        ],
+        "accessibility": [
+          "Named controls expose unavailable, busy and selected/progress state where applicable. Decorative layers are excluded from interaction.",
+          "Meaningful outcome/availability announcements are distinct from clocks and decorative effects."
+        ],
+        "motion": {
+          "roles": [
+            "press",
+            "morph",
+            "number"
+          ],
+          "notes": [
+            "Every decorative duration/spring comes from the shared role helpers. Content clocks remain independent of motion feel.",
+            "Reduce Motion retains readable outcome/progress feedback."
+          ]
+        },
+        "layout": [
+          "Token surfaces, logical layout and a constrained-container specimen; targets use at least 44pt frames or hit expansion."
+        ],
+        "performance": [
+          "No new package, network service, telemetry or proprietary source.",
+          "Async results and content timers clean up or invalidate after unmount; UI animation values stay on the UI thread."
+        ],
+        "aiNotes": [
+          "Use onLikedChange/onCountChange for local intent and control liked/count plus loading during remote persistence. The callbacks do not provide an async persistence engine. Counts clamp to finite nonnegative safe integers; formatCount returns exact display text. Independent effects never mutate selection or counts."
+        ],
+        "related": [
+          "button",
+          "icon-morph",
+          "use-async-action"
+        ],
+        "examples": [
+          {
+            "title": "Like button",
+            "code": "<LikeButton liked={liked} onLikedChange={setLiked} count={count} onCountChange={setCount} burst pop fillSweep />"
+          }
+        ],
+        "exports": [
+          "LikeButton",
+          "LikeButtonProps"
+        ]
+      },
+      "markdown": "https://swipeui.app/components/like-button.md",
+      "install": "npx @swipeui/cli add like-button"
+    }
+  ]
+}

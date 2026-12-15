@@ -1,0 +1,126 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Switch",
+  "description": "An accessible switch with a draggable, stretching thumb and optimistic setting updates.",
+  "dependencies": [
+    "react-native-reanimated",
+    "react-native-worklets",
+    "react-native-gesture-handler",
+    "uniwind"
+  ],
+  "registryDependencies": [
+    "@swipeui/theme",
+    "@swipeui/selection-core",
+    "@swipeui/icon-morph",
+    "@swipeui/button",
+    "@swipeui/text",
+    "@swipeui/use-async-action",
+    "@swipeui/cn",
+    "@swipeui/motion",
+    "@swipeui/pressable",
+    "@swipeui/use-controllable-state",
+    "@swipeui/use-haptics"
+  ],
+  "files": [
+    {
+      "path": "registry/free/ui/switch/use-switch.ts",
+      "content": "// swipeui:switch@2.1.0\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/ui/use-switch.ts"
+    },
+    {
+      "path": "registry/free/ui/switch/switch.tsx",
+      "content": "// swipeui:switch@2.1.0\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/ui/switch.tsx"
+    }
+  ],
+  "meta": {
+    "version": "2.1.0",
+    "releasedAt": "2026-11-21",
+    "pro": false,
+    "family": "ui",
+    "variants": [
+      "default",
+      "settings",
+      "async",
+      "states"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "minExpoSdk": 57,
+    "needsDevBuild": false,
+    "tags": [
+      "input",
+      "toggle"
+    ],
+    "category": "Selection and pickers",
+    "keywords": [
+      "switch",
+      "selection and pickers",
+      "react native"
+    ],
+    "whenToUse": [
+      "Settings that apply immediately, such as Notifications, Dark mode or Location access.",
+      "On/off rows in a settings list, labelled by the row.",
+      "Feature toggles that don't need a Save button."
+    ],
+    "whenNotToUse": [
+      "Choices that are submitted later with a form. Use Checkbox.",
+      "Choosing between named options, like Daily or Weekly. Use Segmented control or Radio group.",
+      "Actions that run once, like Sync now. Use Button."
+    ],
+    "interactions": [
+      "Tap to flip; the thumb slides across and you feel a light selection tick when it lands.",
+      "The tick plays only once the change is accepted, not if the animation is interrupted.",
+      "Disabled switches dim and ignore taps.",
+      "In right-to-left layouts the thumb moves the other way."
+    ],
+    "accessibility": [
+      "Announced as a switch with on or off state.",
+      "Give it accessibilityLabel unless a surrounding row already labels it.",
+      "The 32-point track has extra touch area, so the target is 44 points.",
+      "Reduce Motion makes the thumb jump instead of sliding."
+    ],
+    "motion": {
+      "roles": [
+        "press",
+        "toggle"
+      ],
+      "notes": [
+        "The thumb slides with the toggle spring, clamped so it doesn't bounce past the end.",
+        "Reduce Motion and the none feel make it jump."
+      ]
+    },
+    "layout": [
+      "Uses caller layout and token classes; test the containing screen at large text sizes and in right-to-left layouts."
+    ],
+    "performance": [
+      "The thumb runs on the UI thread with Reanimated 4."
+    ],
+    "aiNotes": [
+      "Pass label or accessibilityLabel. Wrap the app in GestureHandlerRootView for drag support.",
+      "Bare apps need the Reanimated and Worklets Babel plugin; the CLI installs both packages."
+    ],
+    "related": [
+      "segmented-control",
+      "list-row"
+    ],
+    "examples": [
+      {
+        "title": "Usage",
+        "code": "<Switch accessibilityLabel=\"Notifications\" value={enabled} onValueChange={setEnabled} />"
+      }
+    ],
+    "exports": [
+      "SwitchProps",
+      "Switch",
+      "SwitchRowProps",
+      "SwitchRow"
+    ]
+  },
+  "type": "registry:ui"
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list-row",
+  "title": "List row",
+  "description": "A row for lists and settings screens with a title, subtitle, leading and trailing content, and an optional chevron.",
+  "registryDependencies": [
+    "@swipeui/cn",
+    "@swipeui/motion",
+    "@swipeui/pressable",
+    "@swipeui/swipe-actions",
+    "@swipeui/text",
+    "@swipeui/use-haptics"
+  ],
+  "files": [
+    {
+      "path": "registry/free/ui/list-row/list-row.tsx",
+      "content": "// swipeui:list-row@2.4.0\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/ui/list-row.tsx"
+    }
+  ],
+  "meta": {
+    "version": "2.4.0",
+    "releasedAt": "2026-11-28",
+    "pro": false,
+    "family": "ui",
+    "variants": [
+      "inbox",
+      "navigation"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "minExpoSdk": 57,
+    "needsDevBuild": false,
+    "tags": [
+      "list",
+      "settings"
+    ],
+    "category": "Lists and data display",
+    "keywords": [
+      "list row",
+      "lists and data display",
+      "react native"
+    ],
+    "whenToUse": [
+      "Settings screens with rows like Notifications, Privacy and Account.",
+      "Lists of contacts, files or messages with a title and subtitle.",
+      "Rows with a value or a Switch on the end.",
+      "Rows that reveal swipe actions such as Archive or Delete."
+    ],
+    "whenNotToUse": [
+      "Rich content with images and actions. Use Card.",
+      "Expanding content. Use Accordion.",
+      "Grids of items. Use Feature tile or a grid."
+    ],
+    "interactions": [
+      "With onPress, tap the row to open it; it gives a gentle press and a selection tick, and shows a chevron by default.",
+      "Without onPress, the row is plain content and controls in trailing work on their own.",
+      "With startActions or endActions, swipe the row to reveal actions.",
+      "Disabled rows dim and ignore taps."
+    ],
+    "accessibility": [
+      "A tappable row is one button named by its title and subtitle, such as \"Notifications, On\".",
+      "The chevron is hidden from screen readers and points the other way in right-to-left layouts.",
+      "Without onPress, the row isn't grouped, so a Switch in trailing stays reachable on its own.",
+      "Swipe actions are also available as named buttons and accessibility actions."
+    ],
+    "motion": {
+      "roles": [
+        "press"
+      ],
+      "notes": [
+        "Uses the shared press scale; swipes use the drag spring.",
+        "Reduce Motion removes the scale."
+      ]
+    },
+    "layout": [
+      "Intrinsic logical-edge layout with wrapping text; constrained/expanded/large-text stories. Host owns safe areas."
+    ],
+    "performance": [
+      "Light enough for long FlatLists."
+    ],
+    "aiNotes": [
+      "Don't put a pressable control in trailing of a pressable row; two nested buttons confuse screen readers."
+    ],
+    "related": [
+      "avatar",
+      "switch"
+    ],
+    "examples": [
+      {
+        "title": "Usage",
+        "code": "<ListRow title=\"Account\" onPress={openAccount} />"
+      }
+    ],
+    "exports": [
+      "ListRowProps",
+      "ListRow"
+    ]
+  },
+  "type": "registry:ui"
+}

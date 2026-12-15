@@ -1,0 +1,100 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text",
+  "title": "Text",
+  "description": "Text on the SwipeUI type scale, with headings announced to screen readers and a context that lets parents set label colours.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1"
+  ],
+  "registryDependencies": [
+    "@swipeui/cn"
+  ],
+  "files": [
+    {
+      "path": "registry/free/ui/text/text.tsx",
+      "content": "// swipeui:text@1.1.0\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/ui/text.tsx"
+    }
+  ],
+  "meta": {
+    "version": "1.1.0",
+    "releasedAt": "2026-10-26",
+    "pro": false,
+    "family": "ui",
+    "variants": [
+      "scale",
+      "article"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "minExpoSdk": 57,
+    "needsDevBuild": false,
+    "tags": [
+      "typography"
+    ],
+    "category": "Text and motion",
+    "keywords": [
+      "text",
+      "text and motion",
+      "react native"
+    ],
+    "whenToUse": [
+      "Every piece of text in your app, so sizes come from one type scale and follow your preset.",
+      "Screen titles and section headings that screen readers should treat as headings.",
+      "Labels inside custom buttons, where the parent sets the colour through TextClassContext.",
+      "Body copy, captions and footnotes that grow with the user's text size."
+    ],
+    "whenNotToUse": [
+      "Numbers that animate. Use Animated counter or Slot text.",
+      "Text that should morph or reveal. Use Text morph or Text reveal.",
+      "Editable text. Use Text field."
+    ],
+    "interactions": [
+      "Static text; it doesn't respond to touch unless you wrap it in Pressable.",
+      "Sizes follow the user's text size setting automatically."
+    ],
+    "accessibility": [
+      "large-title and title-1 to title-3 are announced as headings, so people can jump between sections; pass accessibilityRole to change that.",
+      "Font scaling stays on, so text grows with Dynamic Type and Android font size.",
+      "Set maxFontSizeMultiplier only where a layout would genuinely break.",
+      "Colours come from your theme tokens, so contrast follows your preset."
+    ],
+    "motion": {
+      "roles": [],
+      "notes": [
+        "Static."
+      ]
+    },
+    "layout": [
+      "Uses caller layout and token classes; test the containing screen at large text sizes and in right-to-left layouts."
+    ],
+    "performance": [
+      "A thin wrapper over React Native Text with class merging."
+    ],
+    "aiNotes": [
+      "Use variant for size and role; don't hand-set font sizes.",
+      "Use TextClassContext in parents that colour their labels."
+    ],
+    "related": [
+      "tokens",
+      "button"
+    ],
+    "examples": [
+      {
+        "title": "Usage",
+        "code": "<Text variant=\"title-2\">Settings</Text>"
+      }
+    ],
+    "exports": [
+      "TextClassContext",
+      "textVariants",
+      "TextVariant",
+      "TextProps",
+      "Text"
+    ]
+  },
+  "type": "registry:ui"
+}

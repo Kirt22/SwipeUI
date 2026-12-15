@@ -1,0 +1,202 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "A pressable button in five styles and four tones, with a light rim on solid fills, an optional glow, a press wash, labels that morph while the width springs, and loading in place.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1",
+    "react-native-reanimated",
+    "uniwind"
+  ],
+  "registryDependencies": [
+    "@swipeui/theme",
+    "@swipeui/cn",
+    "@swipeui/motion",
+    "@swipeui/pressable",
+    "@swipeui/text",
+    "@swipeui/text-morph",
+    "@swipeui/use-haptics"
+  ],
+  "files": [
+    {
+      "path": "registry/free/ui/button/button.tsx",
+      "content": "// swipeui:button@2.4.1\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/ui/button.tsx"
+    },
+    {
+      "path": "registry/free/ui/button/button-styles.ts",
+      "content": "// swipeui:button@2.4.1\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/ui/button-styles.ts"
+    },
+    {
+      "path": "registry/free/ui/button/button-palette.ts",
+      "content": "// swipeui:button@2.4.1\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/ui/button-palette.ts"
+    },
+    {
+      "path": "registry/free/ui/button/button-spinner.tsx",
+      "content": "// swipeui:button@2.4.1\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/ui/button-spinner.tsx"
+    },
+    {
+      "path": "registry/free/ui/button/use-button-press.ts",
+      "content": "// swipeui:button@2.4.1\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/ui/use-button-press.ts"
+    }
+  ],
+  "meta": {
+    "version": "2.4.1",
+    "releasedAt": "2026-11-21",
+    "pro": false,
+    "family": "ui",
+    "variants": [
+      "overview",
+      "tones",
+      "states"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "minExpoSdk": 57,
+    "needsDevBuild": false,
+    "tags": [
+      "action"
+    ],
+    "category": "Actions",
+    "keywords": [
+      "button",
+      "cta",
+      "call to action",
+      "primary button",
+      "loading button",
+      "pill button",
+      "actions",
+      "react native"
+    ],
+    "whenToUse": [
+      "The main action on a screen or form, such as Continue, Save or Sign in, as a solid button.",
+      "Quieter choices next to it, such as Cancel, Skip or Edit, as tinted, outline, ghost or plain buttons.",
+      "Destructive or confirming actions, such as Delete or Approve, in the destructive or success tone.",
+      "Actions that call a server: loading blocks double taps, and the label can change to the result.",
+      "A hero call to action at the bottom of a screen, as a large pill with a glow, or full width with block."
+    ],
+    "whenNotToUse": [
+      "Icon-only actions. Icon button requires a spoken label and sizes the icon for you.",
+      "One save or submit that ends in a success tick or an error. Action button runs that whole lifecycle.",
+      "On/off settings. Use Switch; for Follow and Following style states, use Toggle button.",
+      "Delete actions that need a second step. Confirm morph adds confirmation and undo."
+    ],
+    "interactions": [
+      "Pressing scales the button on the press spring and fades a soft wash over its surface; pressEffect chooses both, scale, wash or none. Text-only (plain) buttons dim their label instead.",
+      "A light haptic tap plays on press; haptics={false} turns it off.",
+      "With trailingIconNudge, the trailing icon slides a few points forward while pressed, mirrored in right-to-left layouts.",
+      "When the label changes, the new one rises in as the old one fades (labelMorph=\"fade\"), or only the changed letters roll in (\"characters\"); the width springs to fit. \"none\" swaps it at once.",
+      "While loading, a thin ring spinner (the same on iOS, Android and the web) replaces the leading icon (loadingPlacement=\"start\") or sits in the centre with the label hidden and the width held (\"center\"); loadingLabel can swap the text, and taps are ignored.",
+      "Disabled buttons mute their fill and label (disabledStyle=\"muted\") or halve their opacity (\"dim\"), and ignore taps.",
+      "highlight draws a faint rim of light along the top of solid buttons, glow adds a soft shadow in the tone's colour, and palette changes the rim's colour.",
+      "Small buttons look 36 points tall but respond to a 44-point touch area."
+    ],
+    "accessibility": [
+      "Announced as a button with its text as the name; pass accessibilityLabel when the content isn't plain text.",
+      "Disabled and loading states are reported, and loading is announced as busy.",
+      "Icons, the wash, the light rim and the spinner are decorative and skipped by screen readers; a label that morphs letter by letter is still read as one word.",
+      "Every size keeps at least a 44-point touch target, and labels grow with Dynamic Type and wrap instead of clipping.",
+      "Label colours come from your preset for each style and tone, so contrast holds in light and dark."
+    ],
+    "motion": {
+      "roles": [
+        "ambient",
+        "morph",
+        "press"
+      ],
+      "notes": [
+        "Press: the scale and the trailing-icon nudge use the press spring and your feel's press scale; the wash fades on the press role's fade and exit timings.",
+        "Morph: label changes and the width use the morph spring; characters mode staggers only the letters that changed.",
+        "Labels already on screen when the button mounts don't animate in, so screens open quietly.",
+        "Reduce Motion removes the scale, the nudge, the rise and the width spring; labels cross-fade, the wash still shows, and the loading ring holds still while busy is announced.",
+        "Ambient: the loading ring turns twice per ambient period at a steady speed.",
+        "A button that unmounts (say, when a screen changes) leaves at once; only a label that changes inside a mounted button animates out."
+      ]
+    },
+    "layout": [
+      "Sizes to its label by default; block stretches it to the full width of its container.",
+      "Corners follow your preset's control radius (pills in tempo and cupertino); shape=\"pill\" makes a capsule anywhere.",
+      "Labels shrink within the available width and wrap without losing icon space."
+    ],
+    "performance": [
+      "Press feedback runs on the UI thread with shared values and never re-renders the label.",
+      "Styles are class strings; changing variant or tone costs nothing at runtime.",
+      "characters mode renders one view per letter, so keep it for a few buttons rather than long lists."
+    ],
+    "aiNotes": [
+      "Use one solid primary button per area; make the rest tinted, outline, ghost or plain.",
+      "Use tone for meaning: destructive for Delete, success for Approve. Prefer tinted destructive over solid unless the action is the screen's main one.",
+      "Pass icons as render functions so they get the right colour and size: leadingIcon={({ color, size }) => <Plus color={color} size={size} />}.",
+      "Set loading during async work instead of disabling and re-enabling manually; use Action button for a full success/error lifecycle.",
+      "Give icon-only content an accessibilityLabel, or use Icon button."
+    ],
+    "related": [
+      "icon-button",
+      "button-group",
+      "confirm-morph",
+      "chip"
+    ],
+    "examples": [
+      {
+        "title": "Usage",
+        "code": "<Button onPress={save}>Save</Button>"
+      },
+      {
+        "title": "Styles and tones",
+        "code": "<Button variant=\"tinted\" tone=\"destructive\" onPress={remove}>Delete</Button>"
+      },
+      {
+        "title": "Hero call to action",
+        "code": "<Button size=\"lg\" shape=\"pill\" glow trailingIcon={({ color, size }) => <ArrowRight color={color} size={size} />} trailingIconNudge onPress={start}>\n  Get started\n</Button>"
+      },
+      {
+        "title": "Loading in place",
+        "code": "<Button loading={saving} loadingLabel=\"Saving\" onPress={save}>Save</Button>"
+      }
+    ],
+    "exports": [
+      "ButtonIconProps",
+      "ButtonIcon",
+      "ButtonPressEffect",
+      "ButtonLabelMorph",
+      "ButtonLoadingPlacement",
+      "ButtonProps",
+      "Button",
+      "ButtonDisabledStyle",
+      "ButtonShape",
+      "ButtonSize",
+      "ButtonStyle",
+      "ButtonStyleOptions",
+      "ButtonTone",
+      "ButtonVariant",
+      "BUTTON_ICON_SIZE",
+      "BUTTON_STYLES",
+      "BUTTON_TONES",
+      "buttonColorVariables",
+      "buttonTextVariants",
+      "buttonVariants",
+      "buttonWash",
+      "resolveButtonStyle",
+      "withAlpha",
+      "BUTTON_PALETTE",
+      "ButtonPalette",
+      "BUTTON_GAP",
+      "useButtonPress",
+      "ButtonPressOptions",
+      "ButtonSpinner",
+      "ButtonSpinnerProps"
+    ]
+  },
+  "type": "registry:ui"
+}

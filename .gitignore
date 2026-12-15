@@ -5,7 +5,7 @@ coverage/
 *.tsbuildinfo
 
 # Output of `pnpm registry:build`
-r/
+/r/
 
 .env*
 !.env.example

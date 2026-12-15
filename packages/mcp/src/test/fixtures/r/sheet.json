@@ -1,0 +1,193 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "title": "Bottom Sheet",
+  "description": "Present compact tasks, an inset iOS sheet, a blurred backdrop, or a scrollable panel with snap points.",
+  "dependencies": [
+    "@expo/ui",
+    "@gorhom/bottom-sheet",
+    "react-native-gesture-handler",
+    "react-native-reanimated",
+    "react-native-worklets",
+    "react-native-safe-area-context",
+    "uniwind",
+    "expo-blur",
+    "react-native-svg"
+  ],
+  "registryDependencies": [
+    "@swipeui/theme",
+    "@swipeui/cn",
+    "@swipeui/motion",
+    "@swipeui/text",
+    "@swipeui/use-controllable-state",
+    "@swipeui/use-reduce-transparency",
+    "@swipeui/overlay-host",
+    "@swipeui/glass-surface",
+    "@swipeui/pressable"
+  ],
+  "files": [
+    {
+      "path": "registry/free/sheet/sheet/sheet.tsx",
+      "content": "// swipeui:sheet@1.8.0\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/sheet/sheet.tsx"
+    },
+    {
+      "path": "registry/free/sheet/sheet/sheet-support.ts",
+      "content": "// swipeui:sheet@1.8.0\n",
+      "type": "registry:lib",
+      "target": "components/swipeui/sheet/sheet-support.ts"
+    },
+    {
+      "path": "registry/free/sheet/sheet/grouped-sheet.tsx",
+      "content": "// swipeui:sheet@1.8.0\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/sheet/grouped-sheet.tsx"
+    },
+    {
+      "path": "registry/free/sheet/sheet/sheet-header.tsx",
+      "content": "// swipeui:sheet@1.8.0\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/sheet/sheet-header.tsx"
+    },
+    {
+      "path": "registry/free/sheet/sheet/sheet-group.tsx",
+      "content": "// swipeui:sheet@1.8.0\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/sheet/sheet-group.tsx"
+    },
+    {
+      "path": "registry/free/sheet/sheet/sheet-icons.tsx",
+      "content": "// swipeui:sheet@1.8.0\n",
+      "type": "registry:ui",
+      "target": "components/swipeui/sheet/sheet-icons.tsx"
+    },
+    {
+      "path": "registry/free/sheet/sheet/use-sheet-close-then.ts",
+      "content": "// swipeui:sheet@1.8.0\n",
+      "type": "registry:hook",
+      "target": "components/swipeui/sheet/use-sheet-close-then.ts"
+    }
+  ],
+  "meta": {
+    "version": "1.8.0",
+    "releasedAt": "2026-12-02",
+    "pro": false,
+    "family": "sheet",
+    "variants": [
+      "basic",
+      "detached",
+      "scrollable-snap-points",
+      "keyboard-aware",
+      "grouped"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "minExpoSdk": 57,
+    "needsDevBuild": false,
+    "tags": [
+      "overlay",
+      "sheet"
+    ],
+    "category": "Overlays and iOS modals",
+    "keywords": [
+      "sheet",
+      "overlays and ios modals",
+      "react native"
+    ],
+    "whenToUse": [
+      "Give a short task or list room at the bottom of the current screen.",
+      "Use an inset system presentation for a compact task on iOS.",
+      "Use snap points and a scrollable body for longer content.",
+      "Use GroupedSheet for an iOS 26 settings or picker sheet: grouped rows, a glass ✕ and pages pushed inside the sheet."
+    ],
+    "whenNotToUse": [
+      "Use Dialog for a short confirmation.",
+      "Use iOS Native Modal for a task with its own screen.",
+      "Use the Popover hint for short help."
+    ],
+    "interactions": [
+      "Drag a resizable sheet between snap points.",
+      "Swipe down or use the available dismissal action to close.",
+      "In a grouped sheet, a row with › pushes its page; ‹ comes back and ✕ closes."
+    ],
+    "accessibility": [
+      "The content is marked modal for screen readers and the title is read as a header.",
+      "The escape gesture (two-finger Z on iOS) closes a dismissible sheet.",
+      "Android's back button closes a dismissible sheet with either engine.",
+      "It uses the popover colour tokens in light and dark.",
+      "A grouped sheet reads its title as a heading, names its ✕ and ‹ through messages, and announces a checked row as selected."
+    ],
+    "motion": {
+      "roles": [
+        "overlay",
+        "drag",
+        "layout"
+      ],
+      "notes": [
+        "Attached sheets follow app motion settings. Detached sheets use platform motion.",
+        "Grouped sheet pages slide in with the layout role; Reduce Motion swaps them in place."
+      ]
+    },
+    "layout": [
+      "Allow room for safe areas and the keyboard. Use SheetScrollView for a long body."
+    ],
+    "performance": [
+      "Content mounts only while open; native sheets are drawn by the OS."
+    ],
+    "aiNotes": [
+      "Set presentation to attached for themed sheets or detached for the inset system presentation.",
+      "Use backdropStyle to choose dim or blur. Supply a blur target on Android.",
+      "Build grouped sheets from GroupedSheet, SheetGroup and SheetRow; give each pushed page its own page key and an onBack."
+    ],
+    "related": [
+      "button",
+      "use-reduce-transparency"
+    ],
+    "examples": [
+      {
+        "title": "Scrollable bottom sheet",
+        "code": "<Sheet presentation=\"attached\" snapPoints={['half', 'full']} scrollable open={open} onOpenChange={setOpen}><SheetScrollView>{children}</SheetScrollView></Sheet>"
+      },
+      {
+        "title": "Grouped sheet with a pushed page",
+        "code": "<GroupedSheet open={open} onOpenChange={setOpen} title={page === 'size' ? 'Text size' : 'Reading'} page={page} onBack={page === 'main' ? undefined : () => setPage('main')}><SheetGroup><SheetRow title=\"Text size\" value=\"Large\" chevron onPress={() => setPage('size')} /></SheetGroup></GroupedSheet>"
+      }
+    ],
+    "exports": [
+      "SheetSnapPoint",
+      "SheetProps",
+      "SheetProvider",
+      "SheetScrollView",
+      "Sheet",
+      "SheetEngine",
+      "SheetSupport",
+      "SHEET_SUPPORT",
+      "SheetSupportedProp",
+      "unsupportedSheetProps",
+      "SheetTextInput",
+      "GroupedSheet",
+      "GroupedSheetProps",
+      "SheetHeader",
+      "SheetHeaderProps",
+      "SheetHeaderMessages",
+      "SheetTextButton",
+      "SheetGroup",
+      "SheetRow",
+      "SheetRowProps",
+      "SheetBadge",
+      "SheetFootnote",
+      "SHEET_GROUP_GAP",
+      "SHEET_GLYPH_INSET",
+      "SheetGlyph",
+      "SheetGlyphProps",
+      "SheetGlyphShape",
+      "SheetIconName",
+      "SHEET_ICONS",
+      "useSheetCloseThen"
+    ]
+  },
+  "type": "registry:ui"
+}
