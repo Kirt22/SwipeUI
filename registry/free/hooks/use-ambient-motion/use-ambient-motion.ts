@@ -1,4 +1,4 @@
-// swipeui:use-ambient-motion@1.1.0
+// swipeui:use-ambient-motion@1.1.1
 import { useEffect, useState } from 'react';
 import { AppState, useWindowDimensions } from 'react-native';
 import type { View } from 'react-native';
@@ -25,6 +25,9 @@ export function useAmbientMotion(
   },
 ) {
   const motion = useMotion('ambient', override);
+  // The reaction below takes plain values only: the motion object's CSS easing can't be copied
+  // to the UI thread.
+  const { timing, fade } = motion;
   const ref = useAnimatedRef<View>();
   const phase = useSharedValue(0);
   const visible = useSharedValue(false);
@@ -60,7 +63,7 @@ export function useAmbientMotion(
     return () => frame.setActive(false);
   }, [frame, enabled]);
   useAnimatedReaction(
-    () => (enabled && visible.get() ? motion.timing.duration / speed : active ? -1 : 0),
+    () => (enabled && visible.get() ? timing.duration / speed : active ? -1 : 0),
     (running, previous) => {
       if (running === previous) return;
       cancelAnimation(phase);
@@ -68,9 +71,9 @@ export function useAmbientMotion(
         phase.set(
           withRepeat(
             withTiming(cycles === 1 || !linear ? 1 : phase.get() + 1, {
-              ...motion.timing,
+              ...timing,
               duration: running,
-              ...(linear ? { easing: motion.fade.easing } : {}),
+              ...(linear ? { easing: fade.easing } : {}),
             }),
             cycles,
             false,

@@ -1,6 +1,7 @@
-// swipeui:number-field@2.2.0
+// swipeui:number-field@2.2.1
 import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, I18nManager, TextInput, View } from 'react-native';
+import { MAX_FONT_SIZE_MULTIPLIER } from '@/components/swipeui/lib/tokens';
 import { useCSSVariable, withUniwind } from 'uniwind';
 import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
@@ -258,6 +259,7 @@ export const NumberField = forwardRef<TextFieldRef, NumberFieldProps>(function N
             >
               {scrubHint ? <ScrubArrow edge="start" disabled={disabled} /> : null}
               <AnimatedInput
+                maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.text}
                 className={cn('min-w-0 flex-1 font-sans text-body text-foreground', props.inputClassName)}
                 editable={false}
                 accessible={false}

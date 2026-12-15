@@ -1,12 +1,13 @@
-// swipeui:expandable-card@2.2.0
+// swipeui:expandable-card@2.3.0
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { I18nManager } from 'react-native';
+import { I18nManager, useWindowDimensions } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
+import { textScale } from '@/components/swipeui/lib/tokens';
 
 /** A card's slot in the grid, in points from the top start corner. `x` grows toward the end edge. */
 export type ExpandableGridFrame = { x: number; y: number; width: number; height: number };
@@ -22,6 +23,8 @@ export type ExpandableGridItem = {
 };
 
 export type ExpandableGridLayout = {
+  /** Tiles per row in use: `columns`, less any dropped to keep `minTile`. */
+  columns: number;
   /** Side of a collapsed square tile. */
   tile: number;
   /** Height the grid needs for every frame. */
@@ -31,25 +34,34 @@ export type ExpandableGridLayout = {
 };
 
 /**
- * Pure grid layout. Cards fill rows of `columns` square tiles. An open card moves to the start of
- * its row and takes the full width; its row-mates reflow, in order, into a row under it. Other rows
- * keep their columns and only shift down, so closing a card returns everything to its slot.
+ * Pure grid layout. Cards fill rows of up to `columns` square tiles; a column is dropped while a
+ * tile would be narrower than `minTile`. An open card moves to the start of its row and takes the
+ * full width; its row-mates reflow, in order, into a row under it. Other rows keep their columns
+ * and only shift down, so closing a card returns everything to its slot.
  */
 export function layoutExpandableGrid({
   width,
   columns,
   gap,
+  minTile = 0,
   items,
 }: {
   width: number;
   columns: number;
   gap: number;
+  /** Narrowest a tile may be before the grid drops a column. @default 0 */
+  minTile?: number;
   items: readonly ExpandableGridItem[];
 }): ExpandableGridLayout {
   const span = Number.isFinite(width) ? Math.max(0, width) : 0;
-  const count = Number.isFinite(columns) ? Math.max(1, Math.floor(columns)) : 1;
+  const most = Number.isFinite(columns) ? Math.max(1, Math.floor(columns)) : 1;
   const space = Number.isFinite(gap) ? Math.max(0, gap) : 0;
-  const tile = Math.max(0, (span - space * (count - 1)) / count);
+  const least = Number.isFinite(minTile) ? Math.max(0, minTile) : 0;
+  const side = (n: number) => Math.max(0, (span - space * (n - 1)) / n);
+  let count = most;
+  // Unmeasured (zero width) keeps the asked-for columns, so the first frame doesn't reshuffle.
+  while (span > 0 && count > 1 && side(count) < least) count -= 1;
+  const tile = side(count);
   const frames: Record<string, ExpandableGridFrame> = {};
   let y = 0;
   const placeRow = (row: readonly ExpandableGridItem[]) => {
@@ -69,7 +81,92 @@ export function layoutExpandableGrid({
     const closed = open.length ? row.filter((item) => !item.open) : row;
     if (closed.length) placeRow(closed);
   }
-  return { tile, height: items.length ? Math.max(0, y - space) : 0, frames };
+  return { columns: count, tile, height: items.length ? Math.max(0, y - space) : 0, frames };
+}
+
+/** The tile's metrics in points at the default text size. They mirror the tile's classes. */
+const TILE = {
+  /** `p-4`. */
+  padding: 16,
+  /** `min-h-8`: the leading row, and the chevron beside it. */
+  leading: 32,
+  /** `gap-3` between the leading row and the text. */
+  gap: 12,
+  /** `gap-1` between the title and the description. */
+  textGap: 4,
+  /** The least room kept under the text; the rest of the bottom padding may be used. */
+  foot: 7,
+  /** `text-headline` and `text-subheadline`. */
+  title: 17,
+  description: 15,
+  /** A line's height, and a semibold letter's average width, as a share of the font size. */
+  line: 1.2,
+  letter: 0.62,
+} as const;
+
+export type ExpandableTileText = {
+  /** Most lines the title may take. One line shrinks to fit rather than break a word. */
+  titleLines: 1 | 2;
+  /** Lines the description may take; 0 leaves it out. */
+  descriptionLines: 0 | 1 | 2;
+};
+
+/**
+ * Pure text budget for a collapsed tile, which is a fixed square and so can't grow with its text.
+ * The title takes two lines only where its longest word fits a line and the tile has the room;
+ * otherwise it is one line that shrinks to fit. The description gets the lines left under the
+ * title, up to two, or none.
+ */
+export function fitExpandableTileText({
+  tile,
+  title,
+  scale = 1,
+  leadingHeight = 0,
+  titleHeight = 0,
+}: {
+  /** Side of the tile. */
+  tile: number;
+  /** The title, to find its longest word. */
+  title: string;
+  /** The text scale, held to the text limit. @default 1 */
+  scale?: number;
+  /** Measured height of the leading row. @default the row's minimum */
+  leadingHeight?: number;
+  /** Measured height of the title, to count the lines it took. @default one line */
+  titleHeight?: number;
+}): ExpandableTileText {
+  const factor = Number.isFinite(scale) && scale > 0 ? scale : 1;
+  const side = Number.isFinite(tile) ? Math.max(0, tile) : 0;
+  const titleLine = TILE.title * TILE.line * factor;
+  const descriptionLine = TILE.description * TILE.line * factor;
+  const room =
+    side - TILE.padding - Math.max(TILE.leading, leadingHeight || 0) - TILE.gap - TILE.foot;
+  const longest = title.split(/\s+/).reduce((most, word) => Math.max(most, [...word].length), 0);
+  const wordFits = longest * TILE.letter * TILE.title * factor <= side - TILE.padding * 2;
+  const titleLines = wordFits && room >= titleLine * 2 ? 2 : 1;
+  const taken = titleLines === 2 && titleHeight > titleLine * 1.5 ? 2 : 1;
+  const left = room - taken * titleLine - TILE.textGap;
+  const lines = Math.max(0, Math.min(2, Math.floor(left / descriptionLine)));
+  return { titleLines, descriptionLines: lines as 0 | 1 | 2 };
+}
+
+/**
+ * One tile's text budget, kept current: it follows the tile's size, the text size setting and the
+ * measured heights of the leading row and the title. Attach the two layout handlers.
+ */
+export function useExpandableTileText({ tile, title }: { tile: number; title: string }) {
+  const scale = textScale(useWindowDimensions().fontScale);
+  const [leadingHeight, setLeadingHeight] = useState(0);
+  const [titleHeight, setTitleHeight] = useState(0);
+  const measure = (set: typeof setLeadingHeight) => (event: LayoutChangeEvent) => {
+    const height = event.nativeEvent.layout.height;
+    set((previous) => (Math.abs(previous - height) < 0.5 ? previous : height));
+  };
+  return {
+    ...fitExpandableTileText({ tile, title, scale, leadingHeight, titleHeight }),
+    onLeadingLayout: measure(setLeadingHeight),
+    onTitleLayout: measure(setTitleHeight),
+  };
 }
 
 /**
@@ -81,12 +178,16 @@ export function layoutExpandableGrid({
 export function useExpandableGrid({
   columns,
   gap,
+  minTile = 0,
   items,
 }: {
   columns: number;
   gap: number;
+  /** Narrowest a tile may be, in points at the default text size; it grows with the text size. */
+  minTile?: number;
   items: readonly { id: string; open: boolean }[];
 }) {
+  const scale = Math.max(1, textScale(useWindowDimensions().fontScale));
   const [size, setSize] = useState({ width: 0, epoch: 0 });
   const [heights, setHeights] = useState<Record<string, number>>({});
   const onLayout = useCallback((event: LayoutChangeEvent) => {
@@ -108,7 +209,13 @@ export function useExpandableGrid({
     expandedHeight: heights[item.id],
   }));
   // A few arithmetic steps per card, so it runs every render; cells only animate when a number moves.
-  const layout = layoutExpandableGrid({ width: size.width, columns, gap, items: placed });
+  const layout = layoutExpandableGrid({
+    width: size.width,
+    columns,
+    gap,
+    minTile: minTile * scale,
+    items: placed,
+  });
   const shown = new Set(placed.filter((item) => item.open).map((item) => item.id));
   return {
     ...layout,

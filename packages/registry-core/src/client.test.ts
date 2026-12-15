@@ -87,6 +87,21 @@ describe('createRegistryClient', () => {
     });
   });
 
+  it('fetches the rich catalogue from catalog.json and rejects an invalid one', async () => {
+    const { client, fetchMock } = clientWith(
+      json({ generatedAt: '2026-10-23T10:00:00Z', items: [] }),
+    );
+    await expect(client.getRichCatalogue()).resolves.toEqual({
+      generatedAt: '2026-10-23T10:00:00Z',
+      items: [],
+    });
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('http://localhost:4319/r/catalog.json');
+    const invalid = clientWith(
+      json({ generatedAt: '2026-10-23T10:00:00Z', items: [{ name: 'x' }] }),
+    );
+    expect((await failure(invalid.client.getRichCatalogue())).code).toBe('invalid-response');
+  });
+
   it('sends the Bearer key only to the Pro endpoint', async () => {
     const pro = { ...item, meta: { ...item.meta, pro: true } };
     const { client, fetchMock } = clientWith(json(pro), 'swipeui_live_secret');

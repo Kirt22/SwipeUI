@@ -1,6 +1,7 @@
-// swipeui:animated-counter@1.1.1
+// swipeui:animated-counter@1.1.2
 import { useEffect, useMemo, useRef } from 'react';
 import { TextInput, View } from 'react-native';
+import { MAX_FONT_SIZE_MULTIPLIER } from '@/components/swipeui/lib/tokens';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated, { useAnimatedProps, useSharedValue } from 'react-native-reanimated';
 import { withUniwind } from 'uniwind';
@@ -99,6 +100,7 @@ export function AnimatedCounter({
       testID={testID}
     >
       <AnimatedInput
+        maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.text}
         testID={testID ? `${testID}-value` : undefined}
         editable={false}
         caretHidden

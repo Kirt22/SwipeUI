@@ -9,30 +9,31 @@ import {
   planCssImport,
   planGitignore,
   planMetro,
-} from '../core/config-files.ts';
-import { registryUrl } from '../core/env.ts';
-import { CliError } from '../core/errors.ts';
-import { installCommands } from '../core/install.ts';
-import { planDependencies, planItemFiles, resolveItems } from '../core/items.ts';
-import type { FileChange } from '../core/items.ts';
+} from '@repo/project-core/config-files';
+import { registryUrl } from '@repo/project-core/env';
+import { CliError } from '@repo/project-core/errors';
+import { installCommands } from '@repo/project-core/install';
+import { planDependencies, planItemFiles, resolveItems } from '@repo/project-core/items';
+import type { FileChange } from '@repo/project-core/items';
 import {
   ENTRY_FILES,
   describeProject,
   destinationFor,
   detectProject,
   projectSummary,
-} from '../core/project.ts';
-import { describeTheme } from '../core/theme.ts';
+} from '@repo/project-core/project';
+import { describeTheme } from '@repo/project-core/theme';
 import {
   planThemeFile,
   readThemeFile,
   requirePreset,
   shortPreset,
   themePath,
-} from '../core/theme-file.ts';
+} from '@repo/project-core/theme-file';
 import { readFiles, readProject } from '../io/fs.ts';
 import { applyChanges, configChange, dependencyLines } from './context.ts';
 import type { Context } from './context.ts';
+import { planUniwindTypes, writeUniwindTypes } from './uniwind-types.ts';
 
 /** `swipeui init`: Uniwind, the theme, components.json and the `cn` helper. */
 export async function init(context: Context) {
@@ -184,9 +185,22 @@ export async function init(context: Context) {
     );
   }
 
-  const planned = changes.filter((change): change is FileChange => change !== undefined);
   const plan = planDependencies(items, project.dependencies, ['uniwind', 'tailwindcss']);
   const commands = installCommands(project, plan);
+  const types = await planUniwindTypes(
+    context.cwd,
+    'content' in metro ? metro.content : files.get(metroPath),
+    cssEntryPath(globalCss),
+    plan.dependencies.includes('uniwind') && !flags.skipInstall,
+  );
+  // Uniwind's generator writes it after the installs, so it has no content here.
+  if (types?.write)
+    changes.push({
+      path: types.file,
+      action: 'create',
+      detail: 'lets TypeScript know className before Metro first starts',
+    });
+  const planned = changes.filter((change): change is FileChange => change !== undefined);
   output.files(planned);
   output.lines(dependencyLines(commands));
 
@@ -195,6 +209,13 @@ export async function init(context: Context) {
     commands.length > 0;
   if (pending && !flags.dryRun) await output.confirm('Apply these changes?', flags.yes);
   const { command, nextSteps } = await applyChanges(context, planned, commands);
+  let written = planned.map(({ path, action }) => ({ path, action }));
+  if (types && !flags.dryRun && !(types.write && (await writeUniwindTypes(context, types)))) {
+    written = written.filter((file) => file.path !== types.file);
+    nextSteps.push(
+      `Write Uniwind's types, so TypeScript knows className before Metro first starts: ${types.command}`,
+    );
+  }
   if (metro.action === 'create' || plan.dependencies.includes('uniwind')) {
     nextSteps.push(
       `Restart Metro with a clear cache: ${project.kind === 'expo' ? 'npx expo start --clear' : 'npx react-native start --reset-cache'}`,
@@ -206,7 +227,7 @@ export async function init(context: Context) {
       command: 'init',
       dryRun: flags.dryRun,
       project: projectSummary(project),
-      files: planned.map(({ path, action }) => ({ path, action })),
+      files: written,
       dependencies: { installed: [...plan.dependencies, ...plan.devDependencies], command },
       notes,
       nextSteps,

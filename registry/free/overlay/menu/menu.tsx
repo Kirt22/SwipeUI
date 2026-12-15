@@ -1,4 +1,4 @@
-// swipeui:menu@1.8.0
+// swipeui:menu@1.8.1
 import { useThemeSurface } from '@/components/swipeui/lib/theme';
 import Animated, { FadeIn, FadeInDown, FadeOut } from 'react-native-reanimated';
 import { useMotion } from '@/components/swipeui/lib/motion';
@@ -407,7 +407,9 @@ export function Menu({
                     color={String(muted ?? '')}
                     motion={motion}
                   />
-                  <MenuText variant="headline">{level.label}</MenuText>
+                  <MenuText variant="headline" className="shrink">
+                    {level.label}
+                  </MenuText>
                 </View>
               </Button>
               {renderActions(level.children ?? [])}

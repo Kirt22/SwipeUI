@@ -1,4 +1,4 @@
-// swipeui:money-input@2.0.0
+// swipeui:money-input@2.0.1
 /** Locale/currency data used by exact integer minor-unit parsing and formatting. */
 export type MoneyFormat = {
   formatter: Intl.NumberFormat;

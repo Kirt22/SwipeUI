@@ -1,4 +1,4 @@
-// swipeui:toast@5.1.2
+// swipeui:toast@5.1.3
 import { useWindowDimensions } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';
 import { useSharedValue, withSpring, withTiming } from 'react-native-reanimated';

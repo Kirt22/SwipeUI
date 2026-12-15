@@ -1,4 +1,4 @@
-// swipeui:field@2.4.1
+// swipeui:field@2.5.0
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AccessibilityInfo, Platform, View } from 'react-native';
@@ -60,9 +60,11 @@ export {
   fieldTextVariants,
   fieldToneText,
   fieldVariants,
+  groupRadius,
   radiusPoints,
   resolveFieldHaptics,
   useControlRadius,
+  useGroupRadius,
 } from '@/components/swipeui/ui/field-styles';
 export type {
   FieldAlign,

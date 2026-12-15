@@ -1,6 +1,6 @@
 import { createRegistryClient } from '@repo/registry-core';
-import { filterCatalogue, groupItems } from '../core/catalogue.ts';
-import { registryUrl } from '../core/env.ts';
+import { filterCatalogue, groupItems } from '@repo/project-core/catalogue';
+import { registryUrl } from '@repo/project-core/env';
 import { readFiles } from '../io/fs.ts';
 import type { Context } from './context.ts';
 

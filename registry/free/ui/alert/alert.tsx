@@ -1,4 +1,4 @@
-// swipeui:alert@3.2.1
+// swipeui:alert@3.2.2
 import { useThemeSurface } from '@/components/swipeui/lib/theme';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -261,7 +261,10 @@ export function Alert({
               <View
                 className={cn('h-9 items-center justify-center rounded-full px-3', TONE_FILL[tone])}
               >
-                <Text className={cn('text-footnote font-semibold', ON_TONE[tone])}>
+                <Text
+                  numberOfLines={1}
+                  className={cn('text-footnote font-semibold', ON_TONE[tone])}
+                >
                   {dismissLabel}
                 </Text>
               </View>

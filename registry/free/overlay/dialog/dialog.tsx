@@ -1,8 +1,9 @@
-// swipeui:dialog@2.3.1
+// swipeui:dialog@2.3.2
 import type { ThemeSurfaceTone } from '@/components/swipeui/lib/theme';
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentRef, ReactNode } from 'react';
 import { ScrollView, View, useWindowDimensions } from 'react-native';
+import { textScale } from '@/components/swipeui/lib/tokens';
 import { OverlayPortal } from '@/components/swipeui/lib/overlay-host';
 import type { OverlayFocusRef } from '@/components/swipeui/lib/overlay-host';
 import { useControllableState } from '@/components/swipeui/hooks/use-controllable-state';
@@ -122,7 +123,7 @@ export function Dialog({
   }
   const busy = pendingId !== null;
   const primary = primaryActionId ?? actions.find((action) => !action.disabled)?.id;
-  const { fontScale } = useWindowDimensions();
+  const fontScale = textScale(useWindowDimensions().fontScale);
   const inline =
     fontScale < 1.5 &&
     actionLayout === 'inline' &&

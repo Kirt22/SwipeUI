@@ -1,4 +1,4 @@
-// swipeui:screen-core@1.1.0
+// swipeui:screen-core@1.2.0
 import { useId, useMemo } from 'react';
 import { View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';

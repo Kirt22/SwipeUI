@@ -1,4 +1,4 @@
-// swipeui:settings-core@2.0.0
+// swipeui:settings-core@2.0.1
 import type { ReactNode } from 'react';
 import { I18nManager, View } from 'react-native';
 import type { ScrollViewProps, StyleProp, ViewStyle } from 'react-native';

@@ -1,4 +1,4 @@
-// swipeui:download-button@2.1.0
+// swipeui:download-button@2.1.1
 import { useCallback, useEffect, useRef } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { useControllableState } from '@/components/swipeui/hooks/use-controllable-state';

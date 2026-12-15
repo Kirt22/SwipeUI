@@ -1,5 +1,9 @@
 # @swipeui/cli
 
+[![@swipeui/cli on npm](https://img.shields.io/npm/v/%40swipeui%2Fcli?style=flat-square&label=%40swipeui%2Fcli&color=111111)](https://www.npmjs.com/package/@swipeui/cli) [![MIT licence](https://img.shields.io/badge/license-MIT-111111?style=flat-square)](https://github.com/Kirt22/SwipeUI/blob/main/LICENSE)
+
+![SwipeUI: React Native and Expo components with motion built in](https://raw.githubusercontent.com/Kirt22/SwipeUI/main/.github/assets/banner-light.webp)
+
 Add SwipeUI components and blocks to your Expo or React Native app. The CLI copies the source into your project, so you own and can edit every file.
 
 ```sh
@@ -28,6 +32,7 @@ Options: `--cwd <path>`, `-y, --yes` (no prompt), `--dry-run` (show the plan, ch
 - Packages install with `npx expo install` when your project depends on `expo`, so versions match your SDK, and with your package manager otherwise.
 - `init` only adds theme tokens that are missing, so your values always win. It recognises shadcn-style tokens and derives the SwipeUI extras from them; when another component library already defines theme variables, it maps the SwipeUI tokens onto them.
 - If you've edited a file, `add` leaves it alone and tells you; `--overwrite` replaces it.
+- TypeScript learns `className` from `uniwind-types.d.ts`, which Uniwind writes when Metro starts. When that file is missing, `init` writes it with your project's Uniwind (`uniwind generate-artifacts`), so a typecheck works before Metro has run.
 
 The registry is shadcn-compatible, so `npx shadcn add @swipeui/button` also works with the `components.json` that `init` writes. shadcn removes the version line, though, so prefer this CLI.
 
@@ -63,10 +68,6 @@ The CLI sends no telemetry. It talks only to the registry and runs your package 
 
 Bundled third-party licences are in `dist/THIRD_PARTY_LICENSES.md`.
 
-## Developing (monorepo only)
-
-`pnpm --filter @swipeui/cli build | test | typecheck | lint`. Try it against a local registry: `pnpm registry:build && pnpm registry:serve`, then `SWIPEUI_REGISTRY_URL=http://localhost:4319 node packages/cli/dist/index.mjs init --cwd <app>`.
-
 ## Theme presets
 
 `init --theme <ink|cinema|ride|tempo|cupertino>` (Ink is the default) creates `swipeui-theme.css` beside the detected global stylesheet and imports it once. Re-running init preserves edited values. It migrates the old inline SwipeUI block and canonical global token definitions while leaving unrelated selectors and utilities intact.
@@ -84,3 +85,15 @@ Theme commands support `--json`, `--dry-run`, `--cwd` and `--overwrite`. `theme 
 The file includes static metadata for the base name and system font aliases. Editing `--font-display`, `--font-sans` or `--font-mono` changes that role across platforms; the internal aliases select system font names on Android. No font is downloaded. For hand-authored files, `ThemeProvider basePreset` can supply the base name explicitly.
 
 `doctor` checks the file and its import, complete variable sets per scheme and registered extra themes. When another component library already defines `muted` and `accent`, they keep that library's meanings, so they can look different from SwipeUI-only projects. Theme presets are written with these CLI commands, not `shadcn add`.
+
+## Developing
+
+In the [SwipeUI repository](https://github.com/Kirt22/SwipeUI), with Node 22.13 or later and pnpm (through corepack):
+
+```sh
+pnpm install
+pnpm --filter @swipeui/cli build   # also test, typecheck and lint
+node packages/cli/dist/index.mjs init --dry-run --cwd <your-app>
+```
+
+Set `SWIPEUI_REGISTRY_URL` to try it against another registry. Changes are listed in [CHANGELOG.md](./CHANGELOG.md).

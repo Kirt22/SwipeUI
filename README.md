@@ -343,7 +343,7 @@ import { ThemeProvider } from '@/components/swipeui/lib/theme';
 - **Reduce Motion and Reduce Transparency:** the system settings always win. Movement turns into short fades, and glass turns into solid surfaces.
 - **Your own theme:** `init` keeps the tokens you already have and adds only what's missing.
 
-More in the [theming](https://swipeui.app/docs/theming/tokens) and [motion](https://swipeui.app/docs/motion) docs, and on a live phone in the [theme studio](https://swipeui.app/themes).
+More in the [theming](https://swipeui.app/docs/theming) and [motion](https://swipeui.app/docs/motion) docs, and on a live phone in the [theme studio](https://swipeui.app/themes).
 
 ## Components
 
@@ -495,7 +495,7 @@ More in the [theming](https://swipeui.app/docs/theming/tokens) and [motion](http
 | [Header large title preset](https://swipeui.app/components/header-large-title-preset) | Token-based native-stack large-title options for both routers.                                                                                                                                                                                | `npx @swipeui/cli add header-large-title-preset` |
 | [Header search](https://swipeui.app/components/header-search)                         | A top bar with a centred title and a glass search button that stretches into a live field; on scroll it turns into a blur.                                                                                                                    | `npx @swipeui/cli add header-search`             |
 | [Native tabs preset](https://swipeui.app/components/native-tabs-preset)               | SwipeUI's tint, label and badge tokens and a matched SF Symbol and Material Symbol icon set for Expo Router's native tabs.                                                                                                                    | `npx @swipeui/cli add native-tabs-preset`        |
-| Quick actions                                                                         | Quick-action rows, the runner behind them and a bottom sheet of them: one action at a time, progress in its row, a retry in place after a failure, shared by menus and sheets.                                                                | `npx @swipeui/cli add quick-actions`             |
+| [Quick actions](https://swipeui.app/docs/hooks#quick-actions)                         | Quick-action rows, the runner behind them and a bottom sheet of them: one action at a time, progress in its row, a retry in place after a failure, shared by menus and sheets.                                                                | `npx @swipeui/cli add quick-actions`             |
 | [Tab bar core](https://swipeui.app/docs/components/tab-bars)                          | The headless model behind every SwipeUI tab bar: routes, the active tab, badges, accessibility, haptics, hiding for the keyboard, minimise-on-scroll state and a selection indicator a finger can drag, for Expo Router and React Navigation. | `npx @swipeui/cli add tab-bar-core`              |
 | [Tab bar icon](https://swipeui.app/docs/components/tab-bars)                          | A tab's icon with its badge, and the shared tab (icon, one-line label, press and spoken name) that SwipeUI tab bars render.                                                                                                                   | `npx @swipeui/cli add tab-bar-icon`              |
 | [Top tabs](https://swipeui.app/components/top-tabs)                                   | Tabs for sections inside a screen: a label strip with icons, badges and an underline or pill indicator, over swipeable pages.                                                                                                                 | `npx @swipeui/cli add top-tabs`                  |
@@ -520,30 +520,30 @@ More in the [theming](https://swipeui.app/docs/theming/tokens) and [motion](http
 
 The shared code under every component. `add` brings in what an item needs, so you rarely install these yourself.
 
-| Name                                                                                 | Description                                                                                                                                                                                    |
-| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Ambient motion lifecycle](https://swipeui.app/docs/components/use-ambient-motion)   | UI viewport sampling and background/reduced-motion pause for shared ambient effects.                                                                                                           |
-| Chart core                                                                           | Measured chart geometry, readonly data, formatting, SVG motion and accessible value selection.                                                                                                 |
-| [cn](https://swipeui.app/docs/components/cn)                                         | Joins conditional class names and resolves conflicting Tailwind utilities, including the SwipeUI type scale.                                                                                   |
-| [Date utilities](https://swipeui.app/docs/components/date-utils)                     | Local calendar-day arithmetic and inclusive bounds without UTC day conversion.                                                                                                                 |
-| Feedback core                                                                        | Typed notice presets, semantic colours and original status glyphs.                                                                                                                             |
-| [Motion](https://swipeui.app/docs/motion)                                            | Shared role springs, generated CSS curves, reduced-motion fallbacks and app-wide feels.                                                                                                        |
-| [Overlay host](https://swipeui.app/docs/components/overlay-host)                     | Shared modal compositor with scoped hosts, exit retention, topmost dismissal and focus restoration.                                                                                            |
-| [Responsive layout](https://swipeui.app/docs/components/responsive-layout)           | Container measurement and adaptive composition policy for phones and tablets.                                                                                                                  |
-| [Selection core](https://swipeui.app/docs/components/selection-core)                 | The selection language: one option shape, a gliding highlight, drawn checks, option rows, matching, keys, paint-select, press-drag-release, roll direction, presentation and per-part haptics. |
-| [Text segments](https://swipeui.app/docs/components/text-segments)                   | Conservative shaping-safe motion segmentation with whole-run fallbacks.                                                                                                                        |
-| [Theme](https://swipeui.app/docs/theming/presets)                                    | App and subtree presets, light/dark/system schemes, runtime brand overrides and preset haptics.                                                                                                |
-| [Tokens](https://swipeui.app/docs/components/tokens)                                 | SwipeUI's colour token names, radii, type scale and touch-target size as TypeScript values, for styles that can't use class names.                                                             |
-| [useAsyncAction](https://swipeui.app/docs/components/use-async-action)               | Latest-run async state with minimum pending time, reset timing and unmount-safe callbacks.                                                                                                     |
-| [useControllableState](https://swipeui.app/docs/components/use-controllable-state)   | State that works both controlled (value and onValueChange) and uncontrolled (defaultValue), for switches, segmented controls and chips.                                                        |
-| [useHaptics](https://swipeui.app/docs/components/use-haptics)                        | Selection, impact and notification haptics from expo-haptics, with an off switch that components wire to their haptics prop.                                                                   |
-| [useReduceTransparency](https://swipeui.app/docs/components/use-reduce-transparency) | Tracks the iOS Reduce Transparency setting, so glass and blur surfaces can fall back to solid colours.                                                                                         |
+| Name                                                                            | Description                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Ambient motion lifecycle](https://swipeui.app/docs/hooks#use-ambient-motion)   | UI viewport sampling and background/reduced-motion pause for shared ambient effects.                                                                                                           |
+| [Chart core](https://swipeui.app/docs/hooks#chart-core)                         | Measured chart geometry, readonly data, formatting, SVG motion and accessible value selection.                                                                                                 |
+| [cn](https://swipeui.app/docs/hooks#cn)                                         | Joins conditional class names and resolves conflicting Tailwind utilities, including the SwipeUI type scale.                                                                                   |
+| [Date utilities](https://swipeui.app/docs/hooks#date-utils)                     | Local calendar-day arithmetic and inclusive bounds without UTC day conversion.                                                                                                                 |
+| [Feedback core](https://swipeui.app/docs/hooks#feedback-core)                   | Typed notice presets, semantic colours and original status glyphs.                                                                                                                             |
+| [Motion](https://swipeui.app/docs/motion)                                       | Shared role springs, generated CSS curves, reduced-motion fallbacks and app-wide feels.                                                                                                        |
+| [Overlay host](https://swipeui.app/docs/hooks#overlay-host)                     | Shared modal compositor with scoped hosts, exit retention, topmost dismissal and focus restoration.                                                                                            |
+| [Responsive layout](https://swipeui.app/docs/hooks#responsive-layout)           | Container measurement and adaptive composition policy for phones and tablets.                                                                                                                  |
+| [Selection core](https://swipeui.app/docs/hooks#selection-core)                 | The selection language: one option shape, a gliding highlight, drawn checks, option rows, matching, keys, paint-select, press-drag-release, roll direction, presentation and per-part haptics. |
+| [Text segments](https://swipeui.app/docs/hooks#text-segments)                   | Conservative shaping-safe motion segmentation with whole-run fallbacks.                                                                                                                        |
+| [Theme](https://swipeui.app/docs/theming#presets)                               | App and subtree presets, light/dark/system schemes, runtime brand overrides and preset haptics.                                                                                                |
+| [Tokens](https://swipeui.app/docs/hooks#tokens)                                 | SwipeUI's colour token names, radii, type scale, text limit and touch-target size as TypeScript values, for styles that can't use class names.                                                 |
+| [useAsyncAction](https://swipeui.app/docs/hooks#use-async-action)               | Latest-run async state with minimum pending time, reset timing and unmount-safe callbacks.                                                                                                     |
+| [useControllableState](https://swipeui.app/docs/hooks#use-controllable-state)   | State that works both controlled (value and onValueChange) and uncontrolled (defaultValue), for switches, segmented controls and chips.                                                        |
+| [useHaptics](https://swipeui.app/docs/hooks#use-haptics)                        | Selection, impact and notification haptics from expo-haptics, with an off switch that components wire to their haptics prop.                                                                   |
+| [useReduceTransparency](https://swipeui.app/docs/hooks#use-reduce-transparency) | Tracks the iOS Reduce Transparency setting, so glass and blur surfaces can fall back to solid colours.                                                                                         |
 
 ## AI tools
 
 SwipeUI is built to be used from coding agents.
 
-- **Design skill:** [`skills/swipeui-design`](skills/swipeui-design) teaches an agent to compose screens from SwipeUI's components, put your project's own design first and check its work.
+- **Skills:** `npx skills add Kirt22/SwipeUI` adds [`swipeui-design`](skills/swipeui-design), which teaches an agent to compose screens from SwipeUI's components, put your project's own design first and check its work, and [`swipeui-architecture`](skills/swipeui-architecture), which teaches where an app's code goes: feature folders, view-model hooks, state and data.
 - **Docs for AI:** [`llms.txt`](https://swipeui.app/llms.txt) indexes everything, [`llms-full.txt`](https://swipeui.app/llms-full.txt) has all the docs in one file, and every page has a markdown version.
 - **The CLI for agents:** `npx @swipeui/cli add <item> --json` prints one JSON object and never waits for a prompt.
 
@@ -557,6 +557,13 @@ Start with `npx @swipeui/cli doctor`. It checks your SDK, Uniwind, the theme fil
 <summary><b>Components render without styles</b></summary>
 
 Your root layout (or `App.tsx`) must import `global.css`, and Metro must restart with a clear cache: `npx expo start --clear`. The same restart applies after adding or removing a theme preset.
+
+</details>
+
+<details>
+<summary><b>TypeScript says <code>className</code> doesn't exist</b></summary>
+
+TypeScript learns `className` from `uniwind-types.d.ts`, which Uniwind writes when Metro starts. Start Metro once, or write it now with `npx uniwind generate-artifacts --css ./global.css` (your CSS path).
 
 </details>
 
@@ -602,19 +609,21 @@ New components and fixes ship a few at a time. Each update refreshes the registr
 ## Repository layout
 
 ```text
-registry/free/             components, screens, hooks and libraries, as the CLI installs them
-registry.json              the registry manifest: every item's files, dependencies and version
-packages/cli/              @swipeui/cli
-packages/mcp/              @swipeui/mcp
-packages/registry-core/    the registry schemas and client the CLI and MCP server share
-packages/config/           shared TypeScript, ESLint and Prettier settings
-skills/swipeui-design/     the design skill for coding agents
-scripts/check-registry.mjs checks registry/ against registry.json
+registry/free/               components, screens, hooks and libraries, as the CLI installs them
+registry.json                the registry manifest: every item's files, dependencies and version
+packages/cli/                @swipeui/cli
+packages/mcp/                @swipeui/mcp
+packages/registry-core/      the registry schemas and client the CLI and MCP server share
+packages/project-core/       the project readers and audit rules the CLI and MCP server share
+packages/config/             shared TypeScript, ESLint and Prettier settings
+skills/swipeui-design/       the design skill for coding agents
+skills/swipeui-architecture/ the architecture skill for coding agents
+scripts/check-registry.mjs   checks registry/ against registry.json
 ```
 
 ## SwipeUI Pro
 
-[SwipeUI Pro](https://swipeui.app/pricing) adds 49 more components and 13 screens on top of this library: screen kits for Messaging, AI assistant, Social and Music, richer charts, and special pieces such as seat maps and receipt printers. They follow the same rules as everything here: plain source you own, both themes, accessibility and a reduced-motion path. They install with the same CLI and a licence key.
+[SwipeUI Pro](https://swipeui.app/pricing) adds 64 more components and 14 screens on top of this library: screen kits for Messaging, AI assistant, Social and Music, richer charts, and special pieces such as seat maps and receipt printers. They follow the same rules as everything here: plain source you own, both themes, accessibility and a reduced-motion path. They install with the same CLI and a licence key.
 
 Everything in this repository stays free and MIT licensed.
 

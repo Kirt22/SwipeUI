@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import { SKILL_FILE_NAMES, defaultSkillRoot, readSkillVersion } from './core/skill-files.ts';
-import { SERVER_INSTRUCTIONS, SERVER_VERSION } from './server.ts';
+import { SERVER_INSTRUCTIONS, SERVER_VERSION, TOOLS } from './server.ts';
+import { PROMPTS } from './prompts.ts';
+import { fixtureApp, startFixtureRegistry } from './test/fixtures.ts';
 
 /**
  * Runs the real server as a child process and talks to it over stdio in raw
@@ -25,9 +27,14 @@ type ToolReply = { content: { type: string; text: string }[]; isError?: boolean 
 /** Sends the messages in order and resolves with every line the server wrote to stdout. */
 function converse(
   messages: object[],
+  options: { env?: Record<string, string>; cwd?: string } = {},
 ): Promise<{ replies: Reply[]; stdout: string; stderr: string }> {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [entry], { stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(process.execPath, [entry], {
+      stdio: ['pipe', 'pipe', 'pipe'],
+      ...(options.cwd ? { cwd: options.cwd } : {}),
+      env: { ...process.env, ...options.env },
+    });
     const expected = messages.filter((message) => 'id' in message).length;
     let stdout = '';
     let stderr = '';
@@ -82,19 +89,98 @@ describe('the stdio server', () => {
     expect(result?.instructions).toBe(SERVER_INSTRUCTIONS);
     expect(SERVER_INSTRUCTIONS).toMatch(/call get_skill with no arguments/);
     expect(SERVER_INSTRUCTIONS).toMatch(/read-only/);
+    expect(SERVER_INSTRUCTIONS).toMatch(/text limit/);
   });
 
-  it('exposes exactly one tool, get_skill, marked read-only', async () => {
+  it('exposes the ten tools of the specification, every one read-only', async () => {
     const { replies } = await converse([...handshake, { id: 2, method: 'tools/list', params: {} }]);
     const tools = reply(replies, 2)?.result?.tools as {
       name: string;
+      description: string;
       annotations?: Record<string, boolean>;
       inputSchema: { properties?: Record<string, unknown>; required?: string[] };
     }[];
-    expect(tools.map((entry) => entry.name)).toEqual(['get_skill']);
-    expect(tools[0]?.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false });
-    expect(Object.keys(tools[0]?.inputSchema.properties ?? {})).toEqual(['file']);
-    expect(tools[0]?.inputSchema.required ?? []).toEqual([]);
+    expect(tools.map((entry) => entry.name)).toEqual([
+      'get_skill',
+      'search_components',
+      'list_components',
+      'get_component',
+      'get_install_command',
+      'get_tokens',
+      'get_theme',
+      'list_themes',
+      'get_profile',
+      'audit_screen',
+    ]);
+    expect(TOOLS).toHaveLength(10);
+    for (const entry of tools) {
+      expect(entry.annotations, entry.name).toMatchObject({
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+      });
+      expect(entry.description.length, entry.name).toBeLessThan(2500);
+    }
+    const skill = tools.find((entry) => entry.name === 'get_skill');
+    expect(Object.keys(skill?.inputSchema.properties ?? {})).toContain('file');
+    expect(skill?.inputSchema.required ?? []).toEqual([]);
+  });
+
+  it('offers the three workflow prompts and expands them', async () => {
+    const { replies } = await converse([
+      ...handshake,
+      { id: 2, method: 'prompts/list', params: {} },
+      {
+        id: 3,
+        method: 'prompts/get',
+        params: { name: 'build-screen', arguments: { request: 'an edit profile screen' } },
+      },
+    ]);
+    const prompts = reply(replies, 2)?.result?.prompts as { name: string }[];
+    expect(prompts.map((entry) => entry.name)).toEqual(PROMPTS.map((entry) => entry.name));
+    const messages = reply(replies, 3)?.result?.messages as { content: { text: string } }[];
+    const body = messages[0]?.content.text ?? '';
+    expect(body).toContain('an edit profile screen');
+    expect(body).toMatch(/search_components/);
+    expect(body).toMatch(/audit_screen/);
+  });
+
+  it('answers every tool over stdio against a registry and an app', async () => {
+    const registry = await startFixtureRegistry();
+    try {
+      const calls: [string, Record<string, unknown>][] = [
+        ['search_components', { query: 'toggle a setting' }],
+        ['list_components', { kind: 'block' }],
+        ['get_component', { name: 'switch' }],
+        ['get_install_command', { names: ['switch', 'theme-cinema'] }],
+        ['list_themes', {}],
+        ['get_tokens', {}],
+        ['get_theme', {}],
+        ['get_profile', {}],
+        ['audit_screen', { path: 'src' }],
+      ];
+      const { replies, stderr } = await converse(
+        [
+          ...handshake,
+          ...calls.map(([name, args], index) => ({
+            id: index + 2,
+            method: 'tools/call',
+            params: { name, arguments: args },
+          })),
+        ],
+        { env: { SWIPEUI_REGISTRY_URL: registry.url }, cwd: fixtureApp() },
+      );
+      calls.forEach(([name], index) => {
+        const result = tool(replies, index + 2);
+        expect(result?.isError, `${name}: ${JSON.stringify(result)}`).toBeFalsy();
+        expect(result?.content[0]?.text.length, name).toBeGreaterThan(0);
+      });
+      expect(tool(replies, 2)?.content[0]?.text).toContain('switch');
+      expect(tool(replies, 10)?.content[0]?.text).toMatch(/swipeui-first/);
+      expect(stderr).toBe('');
+    } finally {
+      await registry.stop();
+    }
   });
 
   it('serves the installed skill byte for byte, entry point first', async () => {

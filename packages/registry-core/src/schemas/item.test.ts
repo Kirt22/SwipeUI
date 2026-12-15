@@ -152,10 +152,10 @@ describe('theme schema v2', () => {
     ).toBe(true);
   });
 
-  it('accepts the AI category in source items', () => {
-    expect(
-      sourceItemSchema.safeParse({ ...cn, meta: { ...cn.meta, category: 'AI' } }).success,
-    ).toBe(true);
+  it.each(['AI', 'Social media'])('accepts the %s category in source items', (category) => {
+    expect(sourceItemSchema.safeParse({ ...cn, meta: { ...cn.meta, category } }).success).toBe(
+      true,
+    );
   });
 
   it('lets built items carry any category, so a newer category never breaks an older reader', () => {

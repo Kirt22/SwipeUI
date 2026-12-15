@@ -1,4 +1,4 @@
-// swipeui:quick-actions@1.0.0
+// swipeui:quick-actions@1.0.1
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AccessibilityInfo, View } from 'react-native';
@@ -136,6 +136,7 @@ export function QuickActionRow({
           variant="subheadline"
           numberOfLines={1}
           className={cn(
+            'shrink',
             align === 'center' && 'text-center',
             'font-medium',
             failed && 'font-semibold text-destructive',

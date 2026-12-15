@@ -1,4 +1,4 @@
-// swipeui:radio-cards@2.2.0
+// swipeui:radio-cards@2.2.1
 import type { ReactNode } from 'react';
 import { I18nManager, Platform, ScrollView, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
@@ -17,7 +17,7 @@ import type {
   SelectionHighlightMode,
   SelectionHighlightValues,
 } from '@/components/swipeui/lib/selection-core';
-import { useControlRadius } from '@/components/swipeui/ui/field';
+import { useGroupRadius } from '@/components/swipeui/ui/field';
 import { Pressable } from '@/components/swipeui/ui/pressable';
 import { Text } from '@/components/swipeui/ui/text';
 import { radioCardColumns, useRadioCards } from '@/components/swipeui/ui/use-radio-cards';
@@ -68,7 +68,8 @@ export function RadioCards<T extends string>(props: RadioCardsProps<T>) {
   } = props;
   const layout = layoutProp ?? (orientation === 'vertical' ? 'stack' : 'grid');
   const control = useRadioCards(props);
-  const radius = useControlRadius();
+  // A card is taller than one line, so a fully round control radius stops at the card radius.
+  const radius = useGroupRadius();
   // One glass layer, reused by every card; each card clips it to its own corners.
   const glass = useThemeSurface('card', 'rounded-none', !props.disabled);
   const foreground = useCSSVariable('--color-foreground');

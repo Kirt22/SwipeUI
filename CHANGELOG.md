@@ -2,6 +2,45 @@
 
 What changed in each update of this repository, newest first. Every component's page on [swipeui.app](https://swipeui.app/components) has its full history.
 
+## 2026-12-15
+
+**Updated**
+
+- [Alert](https://swipeui.app/components/alert) 3.2.1 → 3.2.2
+- [Animated counter](https://swipeui.app/components/animated-counter) 1.1.1 → 1.1.2
+- [Calendar](https://swipeui.app/components/calendar) 2.2.0 → 2.2.1
+- [Chart core](https://swipeui.app/docs/hooks#chart-core) 4.2.0 → 4.2.1
+- [Dialog](https://swipeui.app/components/dialog) 2.3.1 → 2.3.2
+- [Download button](https://swipeui.app/components/download-button) 2.1.0 → 2.1.1
+- [Expandable card](https://swipeui.app/components/expandable-card) 2.2.0 → 2.3.0
+- [Floating action button](https://swipeui.app/components/fab) 2.0.3 → 2.0.4
+- [Field](https://swipeui.app/components/field) 2.4.1 → 2.5.0
+- [Header collapsing](https://swipeui.app/components/header-collapsing) 1.3.1 → 1.3.2
+- [Hold to confirm](https://swipeui.app/components/hold-to-confirm) 2.0.0 → 2.0.1
+- [Icon morph](https://swipeui.app/components/icon-morph) 2.0.1 → 2.0.2
+- [Menu](https://swipeui.app/components/menu) 1.8.0 → 1.8.1
+- [Money input](https://swipeui.app/components/money-input) 2.0.0 → 2.0.1
+- [Number field](https://swipeui.app/components/number-field) 2.2.0 → 2.2.1
+- [OTP input](https://swipeui.app/components/otp-input) 2.1.0 → 2.1.1
+- [Quick actions](https://swipeui.app/docs/hooks#quick-actions) 1.0.0 → 1.0.1
+- [Radio cards](https://swipeui.app/components/radio-cards) 2.2.0 → 2.2.1
+- [Radio group](https://swipeui.app/components/radio-group) 2.0.0 → 2.0.1
+- [Responsive layout](https://swipeui.app/docs/hooks#responsive-layout) 1.0.0 → 1.0.1
+- [Screen core](https://swipeui.app/docs/components/screen-core) 1.1.0 → 1.2.0
+- [Selection core](https://swipeui.app/docs/hooks#selection-core) 1.1.0 → 1.1.1
+- [Settings core](https://swipeui.app/docs/components/settings-core) 2.0.0 → 2.0.1
+- [Bottom Sheet](https://swipeui.app/components/sheet) 1.8.0 → 1.8.1
+- [Slider](https://swipeui.app/components/slider) 2.1.1 → 2.1.2
+- [Tab bar core](https://swipeui.app/docs/components/tab-bars) 1.4.0 → 1.5.0
+- [Text](https://swipeui.app/components/text) 1.1.0 → 1.2.0
+- [Text field](https://swipeui.app/components/text-field) 2.0.2 → 2.0.3
+- [Text shimmer](https://swipeui.app/components/text-shimmer) 1.1.0 → 1.1.1
+- [Time picker](https://swipeui.app/components/time-picker) 2.0.4 → 2.0.5
+- [Toast](https://swipeui.app/components/toast) 5.1.2 → 5.1.3
+- [Tokens](https://swipeui.app/docs/hooks#tokens) 1.2.0 → 1.3.0
+- [Top tabs](https://swipeui.app/components/top-tabs) 1.1.2 → 1.1.3
+- [Ambient motion lifecycle](https://swipeui.app/docs/hooks#use-ambient-motion) 1.1.0 → 1.1.1
+
 ## 2026-12-03
 
 **New**

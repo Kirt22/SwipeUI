@@ -1,5 +1,10 @@
-import { runChecks } from '../core/doctor.ts';
-import { describeProject, destinationFor, detectProject, projectSummary } from '../core/project.ts';
+import { runChecks } from '@repo/project-core/doctor';
+import {
+  describeProject,
+  destinationFor,
+  detectProject,
+  projectSummary,
+} from '@repo/project-core/project';
 import { readProject, readTree } from '../io/fs.ts';
 import type { Context } from './context.ts';
 

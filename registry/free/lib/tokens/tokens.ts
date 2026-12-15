@@ -1,4 +1,4 @@
-// swipeui:tokens@1.2.0
+// swipeui:tokens@1.3.0
 /**
  * SwipeUI's design tokens as TypeScript values, for the places a class name
  * can't reach: Reanimated styles, native props and layout maths. The colours
@@ -118,13 +118,31 @@ export const TYPE_SCALE = {
 export type TypeToken = keyof typeof TYPE_SCALE;
 
 /**
- * The largest font scale a text role allows before its layout breaks. Pass it
- * as `maxFontSizeMultiplier`; body text has no cap.
+ * The text limit: how far the user's text size setting can enlarge SwipeUI
+ * text. Text follows the setting up to this scale, then stops, so layouts
+ * hold. `Text` applies `text` by itself; pass it as `maxFontSizeMultiplier` to
+ * a raw `Text` or `TextInput`. Change a value here to move the limit for every
+ * component.
  */
 export const MAX_FONT_SIZE_MULTIPLIER = {
+  /** Every text style. */
+  text: 1.2,
   /** Tab bar labels. */
-  tabLabel: 1.4,
+  tabLabel: 1.2,
 } as const;
+
+/**
+ * The scale a layout should plan for: the system font scale, held to the text
+ * limit. Use it wherever a size is multiplied by the font scale, so a box
+ * grows exactly as far as its text does.
+ *
+ * @example
+ * const row = 44 * Math.max(1, textScale(useWindowDimensions().fontScale));
+ */
+export function textScale(fontScale: number): number {
+  if (!Number.isFinite(fontScale) || fontScale <= 0) return 1;
+  return Math.min(fontScale, MAX_FONT_SIZE_MULTIPLIER.text);
+}
 
 /** The smallest touch target, in points, for anything pressable. */
 export const MIN_TOUCH_TARGET = 44;

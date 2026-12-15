@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { DEFAULT_REGISTRY_URL } from './config.ts';
-import { catalogueSchema } from './schemas/catalogue.ts';
-import type { Catalogue } from './schemas/catalogue.ts';
+import { catalogueSchema, richCatalogueSchema } from './schemas/catalogue.ts';
+import type { Catalogue, RichCatalogue } from './schemas/catalogue.ts';
 import { builtItemSchema, itemNameSchema } from './schemas/item.ts';
 import type { BuiltItem } from './schemas/item.ts';
 
@@ -158,6 +158,19 @@ export function createRegistryClient(options: RegistryClientOptions = {}) {
       const parsed = catalogueSchema.safeParse(await getJson('/r/index.json', 'The catalogue'));
       if (!parsed.success)
         throw new RegistryError('invalid-response', "The registry's index.json isn't valid.");
+      return parsed.data;
+    },
+
+    /**
+     * `/r/catalog.json`: every item with its usage guidance (`meta` v2), install
+     * command and markdown page. Like the index it lists Pro items, never source.
+     */
+    async getRichCatalogue(): Promise<RichCatalogue> {
+      const parsed = richCatalogueSchema.safeParse(
+        await getJson('/r/catalog.json', 'The rich catalogue'),
+      );
+      if (!parsed.success)
+        throw new RegistryError('invalid-response', "The registry's catalog.json isn't valid.");
       return parsed.data;
     },
 

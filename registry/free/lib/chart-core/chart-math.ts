@@ -1,4 +1,4 @@
-// swipeui:chart-core@4.2.0
+// swipeui:chart-core@4.2.1
 import type { ChartPoint, ChartSeries, ChartSlice, ChartXY } from '@/components/swipeui/lib/chart-types';
 
 /** Clamp a number without allocating. Safe in worklets. */

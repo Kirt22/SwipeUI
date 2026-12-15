@@ -1,4 +1,4 @@
-// swipeui:field@2.4.1
+// swipeui:field@2.5.0
 import { useEffect } from 'react';
 import Animated, {
   ReduceMotion,

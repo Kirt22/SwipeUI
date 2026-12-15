@@ -1,4 +1,4 @@
-// swipeui:radio-group@2.0.0
+// swipeui:radio-group@2.0.1
 import { I18nManager, Platform, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -15,7 +15,7 @@ import type {
   SelectionMessages,
   SelectionHighlightValues,
 } from '@/components/swipeui/lib/selection-core';
-import { useControlRadius } from '@/components/swipeui/ui/field';
+import { useGroupRadius } from '@/components/swipeui/ui/field';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { cn } from '@/components/swipeui/lib/cn';
 import { Pressable } from '@/components/swipeui/ui/pressable';
@@ -65,7 +65,8 @@ function RadioRows<T extends string>(props: RadioGroupProps<T>) {
     accessibilityLabel,
   } = props;
   const control = useRadioGroup(props);
-  const radius = useControlRadius();
+  // Rows hold a label and a description, and the inset group holds every row: neither is a pill.
+  const radius = useGroupRadius();
   const [muted, foreground] = useCSSVariable(['--color-muted-foreground', '--color-foreground']);
   return (
     <GestureDetector gesture={control.hold.gesture}>
@@ -77,10 +78,10 @@ function RadioRows<T extends string>(props: RadioGroupProps<T>) {
         className={cn(
           'relative',
           orientation === 'horizontal' && 'flex-row flex-wrap',
-          appearance === 'inset' && 'rounded-control bg-foreground/8',
+          appearance === 'inset' && 'bg-foreground/8',
           className,
         )}
-        style={style}
+        style={[appearance === 'inset' ? { borderRadius: radius } : undefined, style]}
       >
         {highlight === 'glide' ? (
           <View pointerEvents="none" className="absolute inset-0" style={{ direction: 'ltr' }}>
@@ -155,10 +156,14 @@ function RadioRows<T extends string>(props: RadioGroupProps<T>) {
                   ) : null}
                 </View>
                 {option.badge ? (
-                  <Text className="text-caption-1 text-primary">{option.badge}</Text>
+                  <Text className="shrink-0 text-caption-1 text-primary" numberOfLines={1}>
+                    {option.badge}
+                  </Text>
                 ) : null}
                 {option.detail ? (
-                  <Text className="text-footnote text-muted-foreground">{option.detail}</Text>
+                  <Text className="shrink-0 text-footnote text-muted-foreground" numberOfLines={1}>
+                    {option.detail}
+                  </Text>
                 ) : null}
               </Pressable>
             </View>

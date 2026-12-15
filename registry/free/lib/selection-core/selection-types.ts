@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.0
+// swipeui:selection-core@1.1.1
 import type { FieldIcon } from '@/components/swipeui/ui/field';
 
 /**

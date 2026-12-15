@@ -1,6 +1,7 @@
-// swipeui:fab@2.0.3
+// swipeui:fab@2.0.4
 import { useState } from 'react';
 import { I18nManager, View, useWindowDimensions } from 'react-native';
+import { textScale } from '@/components/swipeui/lib/tokens';
 import Animated, { useAnimatedProps, useAnimatedStyle } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 import { useMotion } from '@/components/swipeui/lib/motion';
@@ -111,7 +112,7 @@ export function Fab({
   )
     throw new RangeError('FAB offsets must be finite and nonnegative');
   const { reduced } = useMotion('layout', motion);
-  const { fontScale } = useWindowDimensions();
+  const fontScale = textScale(useWindowDimensions().fontScale);
   const { theme } = useUniwind();
   const insets = useSafeAreaInsets();
   const source = hideProgress ?? scrollProgress;

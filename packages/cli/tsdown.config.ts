@@ -13,7 +13,7 @@ function packageRoot(id: string) {
  * Bundled MIT code must keep its licence notice, so the build writes
  * THIRD_PARTY_LICENSES.md with the licence text of every package in the bundle.
  */
-function thirdPartyLicenses(): Rolldown.Plugin {
+export function thirdPartyLicenses(product = '@swipeui/cli'): Rolldown.Plugin {
   return {
     name: 'third-party-licenses',
     generateBundle(_options, bundle) {
@@ -41,7 +41,7 @@ function thirdPartyLicenses(): Rolldown.Plugin {
       this.emitFile({
         type: 'asset',
         fileName: 'THIRD_PARTY_LICENSES.md',
-        source: `# Third-party licences\n\n@swipeui/cli bundles the following packages.\n\n${sections.join('\n')}`,
+        source: `# Third-party licences\n\n${product} bundles the following packages.\n\n${sections.join('\n')}`,
       });
     },
   };

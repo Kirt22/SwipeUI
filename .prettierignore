@@ -3,7 +3,8 @@ registry/
 registry.json
 CHANGELOG.md
 pnpm-lock.yaml
-packages/cli/src/test/fixtures/
+packages/project-core/src/test/fixtures/
+packages/mcp/src/test/fixtures/
 r/
 
 # The Contributor Covenant's own text, kept as published

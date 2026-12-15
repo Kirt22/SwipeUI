@@ -1,4 +1,4 @@
-// swipeui:screen-core@1.1.0
+// swipeui:screen-core@1.2.0
 import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { useColorToken } from '@/components/swipeui/lib/screen-tokens';

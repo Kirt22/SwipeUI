@@ -1,6 +1,6 @@
-// swipeui:header-collapsing@1.3.1
+// swipeui:header-collapsing@1.3.2
 import type { ComponentProps, ReactNode } from 'react';
-import { I18nManager, View } from 'react-native';
+import { I18nManager, View, useWindowDimensions } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated, {
   useAnimatedScrollHandler,
@@ -12,7 +12,7 @@ import { useCSSVariable } from 'uniwind';
 import { cn } from '@/components/swipeui/lib/cn';
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
-import { TYPE_SCALE } from '@/components/swipeui/lib/tokens';
+import { TYPE_SCALE, MAX_FONT_SIZE_MULTIPLIER, textScale } from '@/components/swipeui/lib/tokens';
 
 const LARGE = TYPE_SCALE['large-title'];
 const COMPACT = TYPE_SCALE['title-3'];
@@ -124,6 +124,11 @@ export function HeaderCollapsing({
   const large = number(largeToken, LARGE.fontSize);
   const compact = number(compactToken, COMPACT.fontSize);
   const compactScale = compact / large;
+  // A line's height grows with the text size, so the boxes around the title and subtitle do too.
+  const scale = Math.max(1, textScale(useWindowDimensions().fontScale));
+  const largeLine = LARGE.lineHeight * scale;
+  const compactLine = COMPACT.lineHeight * scale;
+  const subtitleLine = SUBTITLE.lineHeight * scale;
   const hasSubtitle = subtitle !== undefined && subtitle !== '';
 
   const progressOf = (y: number) => {
@@ -136,14 +141,14 @@ export function HeaderCollapsing({
     paddingVertical: PADDING_LARGE + (PADDING_COMPACT - PADDING_LARGE) * progressOf(scrollY.get()),
   }));
   const rowStyle = useAnimatedStyle(() => ({
-    height: LARGE.lineHeight + (COMPACT.lineHeight - LARGE.lineHeight) * progressOf(scrollY.get()),
+    height: largeLine + (compactLine - largeLine) * progressOf(scrollY.get()),
   }));
   const titleStyle = useAnimatedStyle(() => {
     const progress = progressOf(scrollY.get());
     return {
       transform: [
         // The title keeps its full-size box, so it is moved to the middle of the shrinking row.
-        { translateY: ((COMPACT.lineHeight - LARGE.lineHeight) * progress) / 2 },
+        { translateY: ((compactLine - largeLine) * progress) / 2 },
         { scale: 1 + (compactScale - 1) * progress },
       ],
     };
@@ -151,7 +156,7 @@ export function HeaderCollapsing({
   const keepSubtitle = subtitleCollapse === 'keep';
   const subtitleStyle = useAnimatedStyle(() => {
     const progress = keepSubtitle ? 0 : progressOf(scrollY.get());
-    return { opacity: 1 - progress, height: SUBTITLE.lineHeight * (1 - progress) };
+    return { opacity: 1 - progress, height: subtitleLine * (1 - progress) };
   });
   const dividerStyle = useAnimatedStyle(() => ({ opacity: progressOf(scrollY.get()) }));
 
@@ -166,6 +171,7 @@ export function HeaderCollapsing({
         <Animated.View style={[{ flex: 1, minWidth: 0 }, blockStyle]}>
           <Animated.View style={rowStyle}>
             <Animated.Text
+              maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.text}
               accessibilityRole="header"
               numberOfLines={1}
               className="font-display font-bold text-foreground"
@@ -176,7 +182,7 @@ export function HeaderCollapsing({
                   top: 0,
                   left: 0,
                   right: 0,
-                  height: LARGE.lineHeight,
+                  height: largeLine,
                   fontSize: large,
                   lineHeight: LARGE.lineHeight,
                   // Scaling from the leading edge keeps the title on its margin while it shrinks.
@@ -190,6 +196,7 @@ export function HeaderCollapsing({
           </Animated.View>
           {hasSubtitle ? (
             <Animated.Text
+              maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.text}
               numberOfLines={1}
               className="text-muted-foreground"
               style={[
@@ -266,7 +273,8 @@ export function HeaderCollapsingScrollView({
         className={headerClassName}
         testID={testID ? `${testID}-header` : undefined}
       />
-      <Animated.ScrollView showsVerticalScrollIndicator={false}
+      <Animated.ScrollView
+        showsVerticalScrollIndicator={false}
         scrollEventThrottle={16}
         {...scrollViewProps}
         onScroll={onScroll}

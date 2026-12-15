@@ -91,5 +91,5 @@ With React Navigation, call `navigation.push('Detail', { page })` in the same ca
 - Every navigate row's `page` exists in `pages`, or your app routes it (such as `account`); every link has an `href` or an `onOpenLink` handler.
 - Row ids are unique across every page: values are keyed by them.
 - Wrap the app in `OverlayProvider` (dialogs), `SheetProvider` (the delete sheet) and `FormProvider` (the account fields). In a page sheet, give the sheet fixed insets with `top: 0` (a nested `SafeAreaProvider` re-renders on every sheet movement and makes scrolling lag), and `OverlayScope` and its own toast provider inside it.
-- Keep sub-page cards free of footer text; the rows' subtitles carry the explanation.
+- Keep sub-page cards free of footer text. Give a row a subtitle only when its title alone can't say what it does; the sample's subtitles show the slot, so drop the ones that repeat their title.
 - Open search from the header with a word only a sub-page row contains, turn a master switch off, pick a choice, flip the theme from a page, and press a locked row.

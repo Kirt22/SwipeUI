@@ -1,4 +1,4 @@
-// swipeui:screen-core@1.1.0
+// swipeui:screen-core@1.2.0
 /**
  * Formatters and mock helpers shared by every SwipeUI kit (Settings, Messaging, Music and the rest).
  * Every built-in word comes from a `messages` object you can replace, and numbers and dates go

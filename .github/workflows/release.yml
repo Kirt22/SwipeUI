@@ -56,8 +56,9 @@ jobs:
           fi
       - name: The package holds only built files, the README and the licences
         working-directory: ${{ env.PACKAGE_DIR }}
+        # The build step above already ran, and a prepack build's log would corrupt the JSON.
         run: |
-          npm pack --dry-run --json > ../../pack.json
+          npm pack --dry-run --json --ignore-scripts > ../../pack.json
           node -e "
             const [pack] = require('../../pack.json');
             const files = pack.files.map((file) => file.path);

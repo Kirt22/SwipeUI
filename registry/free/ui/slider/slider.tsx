@@ -1,4 +1,4 @@
-// swipeui:slider@2.1.1
+// swipeui:slider@2.1.2
 import { useCallback, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AccessibilityInfo, I18nManager, Platform, View } from 'react-native';
@@ -445,7 +445,9 @@ export function SliderEngine({
                     }}
                     testID={part(`mark-${mark.value}`)}
                   >
-                    <Text className="text-caption-1 text-muted-foreground">{mark.label}</Text>
+                    <Text numberOfLines={1} className="text-caption-1 text-muted-foreground">
+                      {mark.label}
+                    </Text>
                   </Pressable>
                 ) : null,
               )}

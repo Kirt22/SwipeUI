@@ -1,4 +1,4 @@
-// swipeui:expandable-card@2.2.0
+// swipeui:expandable-card@2.3.0
 import { useThemeSurface } from '@/components/swipeui/lib/theme';
 import { Children, createContext, isValidElement, useContext, useState } from 'react';
 import type { ReactElement, ReactNode } from 'react';
@@ -18,6 +18,7 @@ import {
   useExpandableFrame,
   useExpandableGrid,
   useExpandableGroupHeight,
+  useExpandableTileText,
 } from '@/components/swipeui/card/use-expandable-grid';
 import type { ExpandableGridFrame } from '@/components/swipeui/card/use-expandable-grid';
 
@@ -40,9 +41,15 @@ export type ExpandableCardProps = {
    * its position. @default the key or index
    */
   id?: string;
-  /** The topic. Shown on the tile and at the top of the open card, and read first. */
+  /**
+   * The topic. Shown on the tile and at the top of the open card, and read first. On a tile it
+   * takes two lines where they fit, and otherwise one line that shrinks to fit.
+   */
   title: string;
-  /** Supporting text under the title: two lines on the tile, three when open. */
+  /**
+   * Supporting text under the title: up to two lines on the tile, as many as its square has room
+   * for (none on a tile too small to hold it), and three when open.
+   */
   description?: string;
   /** Icon or artwork at the top start, on the tile and on the open card. @default undefined */
   leading?: ReactNode;
@@ -86,8 +93,16 @@ export type ExpandableCardProps = {
 export type ExpandableCardGroupProps = {
   /** `ExpandableCard` elements, in reading order. */
   children: ReactNode;
-  /** Tiles per row. @default 2 */
+  /**
+   * Most tiles per row. A narrow group drops a column, so no tile is narrower than
+   * `minTileWidth`. @default 2
+   */
   columns?: number;
+  /**
+   * Narrowest a tile may be, in points at the default text size; it grows with the user's text
+   * size, up to the text limit. Pass 0 to keep `columns` at any width. @default 100
+   */
+  minTileWidth?: number;
   /** Space between tiles and rows, in points. @default 12 */
   gap?: number;
   /** One card open at a time: opening a card closes the others. @default true */
@@ -174,6 +189,7 @@ function CardBody({
   const motion = override ?? cell.motion;
   const feedback = useHaptics(haptics ?? cell.haptics ?? true);
   const animation = useExpandableCardMotion({ open, shown: cell.shown, disabled, motion });
+  const text = useExpandableTileText({ tile: cell.tile, title });
   const label = accessibilityLabel ?? [title, description].filter(Boolean).join(', ');
   const toggle = () => {
     if (disabled) return;
@@ -226,13 +242,24 @@ function CardBody({
           >
             {tile ?? (
               <>
-                <View className="min-h-8 flex-row pe-10">{leading}</View>
+                <View className="min-h-8 flex-row pe-10" onLayout={text.onLeadingLayout}>
+                  {leading}
+                </View>
                 <View className="gap-1">
-                  <Text className="text-headline font-semibold" numberOfLines={2}>
+                  <Text
+                    className="text-headline font-semibold"
+                    numberOfLines={text.titleLines}
+                    adjustsFontSizeToFit={text.titleLines === 1}
+                    minimumFontScale={0.75}
+                    onLayout={text.onTitleLayout}
+                  >
                     {title}
                   </Text>
-                  {description ? (
-                    <Text className="text-subheadline text-muted-foreground" numberOfLines={2}>
+                  {description && text.descriptionLines > 0 ? (
+                    <Text
+                      className="text-subheadline text-muted-foreground"
+                      numberOfLines={text.descriptionLines}
+                    >
                       {description}
                     </Text>
                   ) : null}
@@ -334,9 +361,10 @@ function identity(element: ReactElement<ExpandableCardProps>, index: number) {
 }
 
 /**
- * Lays `ExpandableCard`s out as a grid of square tiles. An open card moves to the start of its
- * row and spans the full width; its row-mates reflow under it, and everything returns to its slot
- * when it closes. Frames and the group's height spring with the layout motion.
+ * Lays `ExpandableCard`s out as a grid of square tiles, as many per row as `columns` allows and
+ * the width can hold. An open card moves to the start of its row and spans the full width; its
+ * row-mates reflow under it, and everything returns to its slot when it closes. Frames and the
+ * group's height spring with the layout motion.
  *
  * @example
  * <ExpandableCardGroup columns={2}>
@@ -347,6 +375,7 @@ function identity(element: ReactElement<ExpandableCardProps>, index: number) {
 export function ExpandableCardGroup({
   children,
   columns = 2,
+  minTileWidth = 100,
   gap = 12,
   single = true,
   value,
@@ -377,6 +406,7 @@ export function ExpandableCardGroup({
   const grid = useExpandableGrid({
     columns,
     gap,
+    minTile: minTileWidth,
     items: entries.map((entry) => ({ id: entry.id, open: isOpen(entry) })),
   });
   const heightStyle = useExpandableGroupHeight(grid.height, grid.epoch, motion);

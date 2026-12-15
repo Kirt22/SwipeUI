@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.0
+// swipeui:selection-core@1.1.1
 import { useState } from 'react';
 
 /** Which way a value moved: 1 to a later option, -1 to an earlier one, 0 when it first appears. */

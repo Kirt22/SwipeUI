@@ -1,4 +1,4 @@
-// swipeui:sheet@1.8.0
+// swipeui:sheet@1.8.1
 import { I18nManager } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';

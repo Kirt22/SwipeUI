@@ -45,6 +45,7 @@ export const categorySchema = z.enum([
   'Actions',
   'Inputs',
   'AI',
+  'Social media',
   'Selection and pickers',
   'Feedback',
   'Text and motion',

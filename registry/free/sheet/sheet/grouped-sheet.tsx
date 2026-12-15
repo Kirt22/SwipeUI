@@ -1,4 +1,4 @@
-// swipeui:sheet@1.8.0
+// swipeui:sheet@1.8.1
 import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { I18nManager, View } from 'react-native';

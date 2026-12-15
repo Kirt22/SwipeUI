@@ -1,10 +1,15 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { PassThrough } from 'node:stream';
 import { afterEach, describe, expect, it } from 'vitest';
 import { run } from './cli.ts';
-import { aliasTsconfig, barePackage, expoPackage, registryFetch } from './test/fixtures.ts';
+import {
+  aliasTsconfig,
+  barePackage,
+  expoPackage,
+  registryFetch,
+} from '@repo/project-core/test/fixtures';
 
 const dirs: string[] = [];
 afterEach(async () => {
@@ -111,6 +116,88 @@ describe('init and add in an Expo Router app', () => {
     const button = await read(dir, 'src/components/swipeui/ui/button.tsx');
     expect(button).toMatch(/^\/\/ swipeui:button@1\.0\.0\n/);
     expect(button).toContain("from '@/components/swipeui/ui/text'");
+  });
+});
+
+/** A stand-in for the project's own Uniwind: its generator writes the declarations it was asked for. */
+function fakeUniwind(version: string, { fails = false } = {}) {
+  return {
+    'node_modules/uniwind/package.json': JSON.stringify({
+      name: 'uniwind',
+      version,
+      bin: { uniwind: 'cli.mjs' },
+    }),
+    'node_modules/uniwind/cli.mjs': [
+      "import { writeFileSync } from 'node:fs';",
+      'const args = process.argv.slice(2);',
+      fails ? 'process.exit(1);' : '',
+      "const at = args.indexOf('--dts');",
+      "writeFileSync(at === -1 ? 'uniwind-types.d.ts' : args[at + 1], `// uniwind ${args.join(' ')}\\n`);",
+    ].join('\n'),
+  };
+}
+
+describe("Uniwind's types before Metro's first start", () => {
+  it("lists them, then writes them once with the project's own Uniwind", async () => {
+    const dir = await project({ 'package.json': expoPackage, ...fakeUniwind('1.14.1') });
+    const dry = await cli(dir, ['init', '--dry-run', '--json']);
+    expect(dry.json().files).toContainEqual({ path: 'uniwind-types.d.ts', action: 'create' });
+    await expect(read(dir, 'uniwind-types.d.ts')).rejects.toThrow();
+
+    const init = await cli(dir, ['init', '--yes', '--skip-install', '--json']);
+    expect(init.code).toBe(0);
+    expect(init.json().files).toContainEqual({ path: 'uniwind-types.d.ts', action: 'create' });
+    expect((init.json().nextSteps as string[]).join('\n')).not.toContain('generate-artifacts');
+    expect(await read(dir, 'uniwind-types.d.ts')).toBe(
+      '// uniwind generate-artifacts --css ./global.css\n',
+    );
+
+    // Metro rewrites the file when it starts; init never runs the generator over it.
+    await writeFile(path.join(dir, 'uniwind-types.d.ts'), '// written by Metro\n');
+    const again = await cli(dir, ['init', '--yes', '--skip-install', '--json']);
+    expect(again.json().files).not.toContainEqual(
+      expect.objectContaining({ path: 'uniwind-types.d.ts' }),
+    );
+    expect(await read(dir, 'uniwind-types.d.ts')).toBe('// written by Metro\n');
+  });
+
+  it('uses the Uniwind that Metro would load, such as a workspace root linked like pnpm', async () => {
+    const stored = Object.entries(fakeUniwind('1.14.1')).map(([file, content]) => [
+      file.replace('node_modules/', 'store/'),
+      content,
+    ]);
+    const root = await project({
+      'apps/app/package.json': expoPackage,
+      ...Object.fromEntries(stored),
+    });
+    await mkdir(path.join(root, 'node_modules'));
+    await symlink(path.join(root, 'store/uniwind'), path.join(root, 'node_modules/uniwind'), 'dir');
+    const app = path.join(root, 'apps/app');
+    const init = await cli(app, ['init', '--yes', '--skip-install', '--json']);
+    expect(init.json().files).toContainEqual({ path: 'uniwind-types.d.ts', action: 'create' });
+    expect(await read(app, 'uniwind-types.d.ts')).toBe(
+      '// uniwind generate-artifacts --css ./global.css\n',
+    );
+  });
+
+  it.each([
+    ['Uniwind is not installed yet', {}, true],
+    ['the generator fails', fakeUniwind('1.14.1', { fails: true }), true],
+    ['Uniwind is older than 1.8, which has no generator', fakeUniwind('1.7.2'), false],
+  ])('when %s, it leaves the file to Metro', async (_case, uniwind, step) => {
+    const dir = await project({ 'package.json': expoPackage, ...uniwind });
+    const init = await cli(dir, ['init', '--yes', '--skip-install', '--json']);
+    expect(init.code).toBe(0);
+    expect(init.json().files).not.toContainEqual(
+      expect.objectContaining({ path: 'uniwind-types.d.ts' }),
+    );
+    const steps = init.json().nextSteps as string[];
+    if (step)
+      expect(steps).toContain(
+        "Write Uniwind's types, so TypeScript knows className before Metro first starts: npx uniwind generate-artifacts --css ./global.css",
+      );
+    else expect(steps.join('\n')).not.toContain('generate-artifacts');
+    await expect(read(dir, 'uniwind-types.d.ts')).rejects.toThrow();
   });
 });
 

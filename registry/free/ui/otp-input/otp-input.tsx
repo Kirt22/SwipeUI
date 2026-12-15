@@ -1,6 +1,7 @@
-// swipeui:otp-input@2.1.0
+// swipeui:otp-input@2.1.1
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { Keyboard, Platform, TextInput, View } from 'react-native';
+import { MAX_FONT_SIZE_MULTIPLIER } from '@/components/swipeui/lib/tokens';
 import {
   Field,
   FIELD_ALIGN_ROW,
@@ -150,6 +151,7 @@ const OtpControl = forwardRef<TextFieldRef, OtpInputProps>(function OtpControl(
         </View>
       </FieldShake>
       <TextInput
+        maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.text}
         {...props}
         underlineColorAndroid="transparent"
         {...autofill}

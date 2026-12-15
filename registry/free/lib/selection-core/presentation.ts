@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.0
+// swipeui:selection-core@1.1.1
 import type { SelectionPresentation } from '@/components/swipeui/lib/selection-types';
 
 /** The most options `auto` shows in a popover; longer lists get a sheet. */

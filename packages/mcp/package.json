@@ -2,29 +2,57 @@
   "name": "@swipeui/mcp",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Read-only MCP server for SwipeUI over stdio. This version exposes one tool, get_skill, which returns the SwipeUI design skill.",
+  "description": "Read-only MCP server for SwipeUI: the catalogue, install commands, your project's theme, an audit, and the design and architecture skills.",
+  "mcpName": "app.swipeui/mcp",
+  "homepage": "https://swipeui.app/docs/ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kirt22/SwipeUI.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/Kirt22/SwipeUI/issues",
+    "email": "support@swipeui.app"
+  },
   "keywords": [
     "react-native",
     "expo",
     "mcp",
+    "model-context-protocol",
     "design",
     "swipeui"
   ],
   "type": "module",
+  "bin": {
+    "swipeui-mcp": "./dist/index.mjs"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
   "engines": {
-    "node": ">=20.12.0"
+    "node": ">=22.13.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
+    "build": "tsdown",
+    "prepack": "tsdown --logLevel warn",
     "start": "node src/index.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:live": "SWIPEUI_MCP_LIVE=1 vitest run src/live.test.ts"
   },
   "devDependencies": {
     "@modelcontextprotocol/server": "2.4.0",
     "@repo/config": "workspace:*",
+    "@repo/project-core": "workspace:*",
+    "@repo/registry-core": "workspace:*",
     "@types/node": "24.19.2",
     "eslint": "10.13.0",
+    "tsdown": "0.23.1",
     "typescript": "~6.0.3",
     "vitest": "5.0.5",
     "zod": "4.6.7"

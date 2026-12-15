@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.swipeui/mcp",
+  "title": "SwipeUI",
+  "description": "SwipeUI components, themes and guidance for React Native and Expo apps, read-only.",
+  "websiteUrl": "https://swipeui.app/docs/ai",
+  "repository": {
+    "url": "https://github.com/Kirt22/SwipeUI",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@swipeui/mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

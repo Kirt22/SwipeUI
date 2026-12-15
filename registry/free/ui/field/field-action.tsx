@@ -1,4 +1,4 @@
-// swipeui:field@2.4.1
+// swipeui:field@2.5.0
 import { Platform } from 'react-native';
 import type { Insets } from 'react-native';
 import { useCSSVariable } from 'uniwind';

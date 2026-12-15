@@ -1,6 +1,6 @@
 # SwipeUI house style
 
-Based on the SwipeUI design standard 1.4.2.
+Based on the SwipeUI design standard 1.4.3.
 
 The defaults the SwipeUI library is built to. Use them when the project has no opinion of its own, or when the user asks for "the SwipeUI look". They are a starting point, not a requirement: anything the user says, the project profile records or the existing app already does takes precedence. See [profile.md](profile.md).
 
@@ -37,17 +37,21 @@ The defaults the SwipeUI library is built to. Use them when the project has no o
 
 ## Themes
 
-SwipeUI ships five presets. Each sets colour, corners, type and a motion feel together:
+SwipeUI ships five presets. Each sets colour, corners, type and a motion feel together. Ink is the default: `npx @swipeui/cli init` installs it unless `--theme` names another.
 
-| Preset      | Look                                                            | Default feel |
-| ----------- | --------------------------------------------------------------- | ------------ |
-| `default`   | Indigo actions on quiet slate surfaces                          | `smooth`     |
-| `cinema`    | True-black surfaces, rose-red actions, compact corners          | `snappy`     |
-| `ride`      | Clear black-and-white hierarchy, blue actions, generous targets | `smooth`     |
-| `tempo`     | Forest-black surfaces, fresh green actions, capsule controls    | `bouncy`     |
-| `cupertino` | Grouped neutral surfaces, blue actions, continuous corners      | `springy`    |
+| Preset      | Look                                                             | Default feel |
+| ----------- | ---------------------------------------------------------------- | ------------ |
+| `ink`       | Pure black and white surfaces, hairline separators, blue actions | `smooth`     |
+| `cinema`    | True-black surfaces, rose-red actions, compact corners           | `snappy`     |
+| `ride`      | Clear black-and-white hierarchy, blue actions, generous targets  | `smooth`     |
+| `tempo`     | Forest-black surfaces, fresh green actions, capsule controls     | `bouncy`     |
+| `cupertino` | Grouped neutral surfaces, blue actions, continuous corners       | `springy`    |
 
-Pick the preset closest to the project's existing look, or the one the profile names. A project with its own tokens keeps them; a preset is only a base.
+Projects made before Ink may still use the older `default` preset (indigo on slate). It keeps working and still installs, but it is no longer listed, so new projects start from Ink.
+
+Pick the preset closest to the project's existing look, or the one the profile names. A project with its own tokens keeps them; a preset is only a base. With no look to match, pick from the app's subject and audience, and say in one line why that preset fits.
+
+To change only the colours, start from a SwipeUI palette: five colours, or a gradient's or a colour set's four, that become the theme's colour lines for light and dark. See [palettes.md](palettes.md).
 
 ## Applying it with judgement
 

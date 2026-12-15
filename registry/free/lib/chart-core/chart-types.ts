@@ -1,4 +1,4 @@
-// swipeui:chart-core@4.2.0
+// swipeui:chart-core@4.2.1
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';

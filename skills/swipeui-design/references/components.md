@@ -30,6 +30,17 @@ If the information isn't available (the item isn't installed, the page isn't rea
 - If the user has edited a file, `add` leaves it alone. Don't pass `--overwrite` without asking.
 - Prefer configuring an installed component through its props over wrapping it. Write new UI only when no item does the job, and say that you did.
 
+## Customise, don't replace
+
+SwipeUI components are built to be changed. When one is close but not right, change it rather than writing a new one:
+
+1. **Props and variants first.** Behaviours are separate props, so most changes are one prop.
+2. **Then tokens and the theme.** Colour, corners, type and motion come from the theme file and the theme provider; `className` adds layout and spacing.
+3. **Then the source.** If props and tokens can't do it, edit its installed source in `components/swipeui/`. Keep the stamp line, change only what the screen needs, and say what you changed. `add` won't overwrite an edited file without `--overwrite`.
+4. **New UI last,** composed from SwipeUI parts, and only when no item does the job. Say so in your summary.
+
+Never wrap a component in a new one just to rename or preset its props, and never rebuild one from React Native primitives because its props weren't read first.
+
 ## Configure with restraint
 
 - Start from the defaults. Change a prop because the screen needs it, not because it exists.

@@ -1,8 +1,8 @@
-import type { Env } from '../core/env.ts';
-import type { ConfigEdit } from '../core/config-files.ts';
-import { formatCommand } from '../core/install.ts';
-import type { Command } from '../core/install.ts';
-import type { FileChange } from '../core/items.ts';
+import type { Env } from '@repo/project-core/env';
+import type { ConfigEdit } from '@repo/project-core/config-files';
+import { formatCommand } from '@repo/project-core/install';
+import type { Command } from '@repo/project-core/install';
+import type { FileChange } from '@repo/project-core/items';
 import { runCommand } from '../io/exec.ts';
 import { writeFiles } from '../io/fs.ts';
 import type { Output } from '../io/output.ts';

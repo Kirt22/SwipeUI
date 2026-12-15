@@ -1,7 +1,7 @@
 import { access, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { cssEntryFromMetro, PROJECT_FILES } from '../core/project.ts';
-import type { ProjectSnapshot } from '../core/project.ts';
+import { cssEntryFromMetro, PROJECT_FILES } from '@repo/project-core/project';
+import type { ProjectSnapshot } from '@repo/project-core/project';
 
 const LOCKFILES = ['pnpm-lock.yaml', 'yarn.lock', 'bun.lock', 'bun.lockb', 'package-lock.json'];
 

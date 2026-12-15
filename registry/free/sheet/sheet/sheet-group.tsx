@@ -1,4 +1,4 @@
-// swipeui:sheet@1.8.0
+// swipeui:sheet@1.8.1
 import { Children, isValidElement, memo } from 'react';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
@@ -201,8 +201,13 @@ export function SheetBadge({
         <SheetGlyph name="warning" size={12} strokeWidth={2} tint="--color-warning" />
       ) : null}
       <Text
+        numberOfLines={1}
         variant="caption-1"
-        className={cn('font-medium', tone === 'warning' ? 'text-warning' : 'text-muted-foreground')}
+        className={cn(
+          'shrink',
+          'font-medium',
+          tone === 'warning' ? 'text-warning' : 'text-muted-foreground',
+        )}
       >
         {label}
       </Text>

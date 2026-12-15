@@ -9,9 +9,13 @@
 ## Rules that keep layouts honest
 
 - Use flexible layout before measuring anything. Measure only when the design depends on the available width.
-- Minimum heights, never fixed heights, on anything that holds text.
+- **One text limit.** Text follows the phone's text size up to the text limit (`MAX_FONT_SIZE_MULTIPLIER.text` in the tokens file, 1.2 by default), then stops. SwipeUI's `Text` applies it; pass it as `maxFontSizeMultiplier` to a raw `Text`, `Animated.Text` or `TextInput`, and size layout with `textScale()`. Never turn text scaling off; pass `1` to hold a glyph.
+- **A box that can't grow limits its text.** A bar, chip, tab, square tile or anything with a fixed height: the text inside has `numberOfLines` and fits at the limit. Everything else uses minimum heights and grows.
+- **Rows share width on purpose.** The text that gives way gets `shrink min-w-0` and a line limit; icons, buttons and counters get `shrink-0`.
+- **A word never breaks in the middle.** A short label in a narrow cell is one line that shrinks to fit (`adjustsFontSizeToFit`), or the grid drops a column.
+- **Corners by role.** `rounded-control` is for single-line controls. A group of rows, a card or a multi-line row uses `rounded-card`; a fully round control radius would draw it as a pill.
 - Images and media keep an explicit aspect ratio.
-- When a row gets crowded, wrap or stack it. Never shrink touch targets or turn off text scaling to make it fit.
+- When a row gets crowded, wrap or stack it. Never shrink touch targets to make it fit.
 - Horizontal scrolling is for things that are horizontal by nature (a carousel, a date strip), not a fix for overflow.
 
 ## Safe areas and the keyboard
@@ -23,7 +27,7 @@
 
 ## Text that varies
 
-Test with the longest realistic content: a long name, a big number, a translated label, the largest text size. Decide on purpose whether each wraps, truncates or scrolls.
+Test with the longest realistic content: a long name, a big number, a translated label, and the phone set to its largest text size (text stops at the limit, and nothing may clip or break mid-word). Decide on purpose whether each wraps, truncates or scrolls.
 
 ## Right-to-left
 

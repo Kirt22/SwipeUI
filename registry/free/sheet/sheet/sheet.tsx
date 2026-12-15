@@ -1,4 +1,4 @@
-// swipeui:sheet@1.8.0
+// swipeui:sheet@1.8.1
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
@@ -11,6 +11,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { MAX_FONT_SIZE_MULTIPLIER } from '@/components/swipeui/lib/tokens';
 import type { ComponentProps, ComponentRef, ReactElement, ReactNode, RefObject } from 'react';
 import type { StyleProp, TextInputProps, ViewStyle } from 'react-native';
 import { BottomSheet, RNHostView } from '@expo/ui';
@@ -173,7 +174,11 @@ export function SheetScrollView({
 /** Text input that participates in the sheet’s keyboard movement. */
 export function SheetTextInput(props: TextInputProps) {
   const engine = useContext(SheetEngineContext);
-  return engine === 'gorhom' ? <BottomSheetTextInput {...props} /> : <TextInput {...props} />;
+  return engine === 'gorhom' ? (
+    <BottomSheetTextInput maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.text} {...props} />
+  ) : (
+    <TextInput maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.text} {...props} />
+  );
 }
 
 function nativeSnapPoint(point: SheetSnapPoint): SnapPoint {

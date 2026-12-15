@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.0
+// swipeui:selection-core@1.1.1
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ItemFrame } from '@/components/swipeui/lib/use-selection-highlight';
 

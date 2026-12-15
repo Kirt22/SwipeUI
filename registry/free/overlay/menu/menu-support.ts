@@ -1,4 +1,4 @@
-// swipeui:menu@1.8.0
+// swipeui:menu@1.8.1
 export type MenuEngine = 'native' | 'javascript';
 /** Native iOS owns opening/dismissal; Android exposes a controlled DropdownMenu. */
 export const MENU_SUPPORT = {

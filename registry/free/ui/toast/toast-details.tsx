@@ -1,4 +1,4 @@
-// swipeui:toast@5.1.2
+// swipeui:toast@5.1.3
 import { useId, useState } from 'react';
 import { Platform, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -180,7 +180,7 @@ export function ToastDetails({
           onPress={() => setExpanded(!expanded)}
         >
           <View className="flex-row items-center gap-2">
-            <Text className="text-footnote font-semibold">
+            <Text className="shrink text-footnote font-semibold">
               {expanded ? messages.less : messages.more}
             </Text>
             <ToastIcon kind={expanded ? 'up' : 'down'} color={String(foreground)} />

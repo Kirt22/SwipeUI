@@ -8,8 +8,8 @@ import { doctor } from './commands/doctor.ts';
 import { init } from './commands/init.ts';
 import { list } from './commands/list.ts';
 import { theme } from './commands/theme.ts';
-import type { Env } from './core/env.ts';
-import { CliError, toCliError } from './core/errors.ts';
+import type { Env } from '@repo/project-core/env';
+import { CliError, toCliError } from '@repo/project-core/errors';
 import { createOutput } from './io/output.ts';
 
 const HELP = `swipeui ${packageJson.version}: add SwipeUI components to your Expo or React Native app.

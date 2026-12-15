@@ -1,4 +1,4 @@
-// swipeui:field@2.4.1
+// swipeui:field@2.5.0
 import { cva } from 'class-variance-authority';
 import { useCSSVariable } from 'uniwind';
 import { cn } from '@/components/swipeui/lib/cn';
@@ -284,4 +284,30 @@ export function useControlRadius(): number {
     '--radius-xl',
   ]);
   return (Array.isArray(radii) ? radiusPoints(radii) : undefined) ?? 10;
+}
+
+/**
+ * The control radius, held to the card radius. A fully round control radius suits a single-line
+ * control; on a taller box it draws a pill.
+ */
+export function groupRadius(control: number, card: number): number {
+  return Math.max(0, Math.min(control, card));
+}
+
+/**
+ * The radius for a box that can hold more than one line: a group of rows, a selectable card or a
+ * row with a description. It is the preset's control radius, held to its card radius, in points.
+ */
+export function useGroupRadius(): number {
+  const radii = useCSSVariable([
+    '--radius-control',
+    '--radius-card',
+    '--radius-sm',
+    '--radius-md',
+    '--radius-lg',
+    '--radius-xl',
+  ]);
+  if (!Array.isArray(radii)) return 10;
+  const [control, card, ...scale] = radii;
+  return groupRadius(radiusPoints([control, ...scale]) ?? 10, radiusPoints([card, ...scale]) ?? 14);
 }

@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.0
+// swipeui:selection-core@1.1.1
 import { useCallback, useEffect, useRef } from 'react';
 import { I18nManager } from 'react-native';
 import { foldText } from '@/components/swipeui/lib/match-options';

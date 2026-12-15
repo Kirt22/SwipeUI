@@ -1,4 +1,4 @@
-// swipeui:settings-core@2.0.0
+// swipeui:settings-core@2.0.1
 import type { SettingsData, SettingsSelectOption } from '@/components/swipeui/settings/settings-core';
 import {
   settingsColorThemeRow,

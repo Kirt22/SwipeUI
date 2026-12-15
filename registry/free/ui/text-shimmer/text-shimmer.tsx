@@ -1,5 +1,6 @@
-// swipeui:text-shimmer@1.1.0
+// swipeui:text-shimmer@1.1.1
 import { I18nManager, View } from 'react-native';
+import { MAX_FONT_SIZE_MULTIPLIER } from '@/components/swipeui/lib/tokens';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
@@ -61,7 +62,11 @@ function Glyph({
     return { color: interpolateColor(glow, [0, 1], [base, highlight]) };
   });
   return (
-    <AnimatedText className={`font-sans min-w-0 max-w-full ${className ?? ''}`} style={sweep}>
+    <AnimatedText
+      maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.text}
+      className={`font-sans min-w-0 max-w-full ${className ?? ''}`}
+      style={sweep}
+    >
       {text}
     </AnimatedText>
   );

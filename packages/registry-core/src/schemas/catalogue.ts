@@ -50,3 +50,4 @@ export const richCatalogueSchema = z.strictObject({
   items: z.array(richCatalogueItemSchema),
 });
 export type RichCatalogue = z.infer<typeof richCatalogueSchema>;
+export type RichCatalogueItem = z.infer<typeof richCatalogueItemSchema>;

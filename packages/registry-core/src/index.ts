@@ -33,7 +33,12 @@ export {
   richCatalogueItemSchema,
   richCatalogueSchema,
 } from './schemas/catalogue.ts';
-export type { Catalogue, CatalogueItem, RichCatalogue } from './schemas/catalogue.ts';
+export type {
+  Catalogue,
+  CatalogueItem,
+  RichCatalogue,
+  RichCatalogueItem,
+} from './schemas/catalogue.ts';
 export { clipName, mediaUrls } from './media.ts';
 export type { MediaTheme } from './media.ts';
 export { addStamp, formatStamp, parseStamp } from './stamp.ts';

@@ -41,7 +41,7 @@ pnpm registry:check
 What's where:
 
 - `registry/free/` holds the components as the CLI installs them. Imports use `@/components/swipeui/…`, and each file starts with its version line; keep it.
-- `packages/cli`, `packages/mcp` and `packages/registry-core` are the CLI, the MCP server and the registry schemas they share. `packages/config` holds the shared TypeScript, ESLint and Prettier settings.
+- `packages/cli` and `packages/mcp` are the CLI and the MCP server. They share `packages/registry-core` (the registry schemas and client) and `packages/project-core` (reading an app's project and theme, and the audit rules). `packages/config` holds the shared TypeScript, ESLint and Prettier settings.
 - `skills/swipeui-design` is the design skill for coding agents.
 
 ### Guidelines

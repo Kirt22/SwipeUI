@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.0
+// swipeui:selection-core@1.1.1
 /**
  * The selection language: one option shape and the helpers every list, chip, segment, toggle,
  * radio, slider and calendar in the selection family composes. Import from here.

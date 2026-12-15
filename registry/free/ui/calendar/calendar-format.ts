@@ -1,4 +1,4 @@
-// swipeui:calendar@2.2.0
+// swipeui:calendar@2.2.1
 import { addDays, startOfDay } from '@/components/swipeui/lib/date-utils';
 
 /** Every built-in string, for translation. Month and weekday names are fallbacks for Hermes builds without `Intl` names. */

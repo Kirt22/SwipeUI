@@ -1,4 +1,4 @@
-// swipeui:radio-cards@2.2.0
+// swipeui:radio-cards@2.2.1
 import { useCallback, useRef, useState } from 'react';
 import type { ComponentRef } from 'react';
 import { I18nManager } from 'react-native';

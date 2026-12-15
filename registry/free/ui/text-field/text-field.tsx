@@ -1,7 +1,8 @@
-// swipeui:text-field@2.0.2
+// swipeui:text-field@2.0.3
 import { forwardRef, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ComponentRef, ReactNode, RefObject } from 'react';
 import { AccessibilityInfo, I18nManager, Keyboard, TextInput, View } from 'react-native';
+import { MAX_FONT_SIZE_MULTIPLIER } from '@/components/swipeui/lib/tokens';
 import type { LayoutChangeEvent, StyleProp, TextInputProps, TextStyle, ViewStyle } from 'react-native';
 import Animated, {
   ReduceMotion,
@@ -545,6 +546,7 @@ const TextFieldControl = forwardRef<TextFieldRef, ControlProps>(function TextFie
           }
         >
           <TextInput
+            maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.text}
             {...props}
             multiline={multiline}
             underlineColorAndroid={props.underlineColorAndroid ?? 'transparent'}

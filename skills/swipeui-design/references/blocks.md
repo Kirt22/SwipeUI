@@ -16,13 +16,13 @@ A kit is a set of finished screens for one kind of app, such as Settings. Before
 
 <!-- kit catalogue -->
 
-| Kit          | Tier | Screens                                                           | Read                                 |
-| ------------ | ---- | ----------------------------------------------------------------- | ------------------------------------ |
-| Settings     | Free | `settings-grouped`, `settings-detail`, `settings-account`         | [kit-settings.md](kit-settings.md)   |
-| Messaging    | Pro  | `chat-inbox`, `chat-conversation`, `chat-contact`                 | [kit-chat.md](kit-chat.md)           |
-| AI assistant | Pro  | `assistant-home`, `assistant-chat`, `assistant-history`           | [kit-assistant.md](kit-assistant.md) |
-| Social       | Pro  | `social-feed`, `social-reels`, `social-stories`, `social-profile` | [kit-social.md](kit-social.md)       |
-| Music        | Pro  | `music-home`, `music-player`, `music-album`                       | [kit-music.md](kit-music.md)         |
+| Kit          | Tier | Screens                                                                             | Read                                 |
+| ------------ | ---- | ----------------------------------------------------------------------------------- | ------------------------------------ |
+| Settings     | Free | `settings-grouped`, `settings-detail`, `settings-account`                           | [kit-settings.md](kit-settings.md)   |
+| Messaging    | Pro  | `chat-inbox`, `chat-conversation`, `chat-contact`                                   | [kit-chat.md](kit-chat.md)           |
+| AI assistant | Pro  | `assistant-home`, `assistant-chat`, `assistant-history`                             | [kit-assistant.md](kit-assistant.md) |
+| Social       | Pro  | `social-feed`, `social-reels`, `social-explore`, `social-stories`, `social-profile` | [kit-social.md](kit-social.md)       |
+| Music        | Pro  | `music-home`, `music-player`, `music-album`                                         | [kit-music.md](kit-music.md)         |
 
 <!-- end kit catalogue -->
 

@@ -1,4 +1,4 @@
-// swipeui:field@2.4.1
+// swipeui:field@2.5.0
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import type { TextInputProps, TextStyle } from 'react-native';

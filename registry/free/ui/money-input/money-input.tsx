@@ -1,4 +1,4 @@
-// swipeui:money-input@2.0.0
+// swipeui:money-input@2.0.1
 import { forwardRef, useMemo, useState } from 'react';
 import { I18nManager, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
@@ -244,7 +244,7 @@ function CurrencyBadge({
           {mark.text}
         </Text>
       ) : null}
-      <Text className="font-semibold text-subheadline text-foreground">{currency}</Text>
+      <Text className="shrink-0 font-semibold text-subheadline text-foreground">{currency}</Text>
       {options.length > 1 ? <FieldGlyph name="chevron" color={String(muted)} size={14} /> : null}
     </View>
   );

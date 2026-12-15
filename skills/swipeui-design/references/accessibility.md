@@ -10,7 +10,7 @@ The floor every screen meets, in any design system. If the user asks for somethi
 
 ## Text and contrast
 
-- Text grows with the user's text-size setting. Use minimum heights, never fixed heights, on anything that holds text; let it wrap.
+- Text grows with the user's text-size setting, up to the text limit (1.2 by default); never turn scaling off. Use minimum heights on anything that holds text and let it wrap; where a box can't grow, give the text a line limit ([layout.md](layout.md)).
 - Body text meets 4.5:1 against its background, large text and essential icons 3:1. Check both light and dark.
 - Never rely on colour alone. A state has a mark, a word or a shape as well.
 

@@ -1,4 +1,4 @@
-// swipeui:animated-counter@1.1.1
+// swipeui:animated-counter@1.1.2
 /** Serializable number-format data: Intl stays on JS, never inside a UI worklet. */
 export type CounterNumberStyle = 'decimal' | 'compact' | 'percent' | 'currency';
 export type CounterFormat = {

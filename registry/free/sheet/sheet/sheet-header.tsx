@@ -1,4 +1,4 @@
-// swipeui:sheet@1.8.0
+// swipeui:sheet@1.8.1
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { GlassSurface } from '@/components/swipeui/glass/glass-surface';
@@ -93,7 +93,7 @@ export function SheetHeader({
           testID={part(onBack ? 'back' : 'close')}
         />
       </View>
-      <Text variant="headline" numberOfLines={1} accessibilityRole="header">
+      <Text className="shrink" variant="headline" numberOfLines={1} accessibilityRole="header">
         {title}
       </Text>
       <View className="flex-1 items-end">{trailing}</View>

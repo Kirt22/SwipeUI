@@ -6,7 +6,8 @@
   "description": "Registry schemas, client and version stamps shared by the registry build, the website, the CLI and the MCP server. Consumed as TypeScript source; never published on its own.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./palettes": "./src/palettes/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

@@ -4,6 +4,11 @@
   "license": "MIT",
   "description": "Add SwipeUI components and blocks to your Expo or React Native app.",
   "homepage": "https://swipeui.app/docs/cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kirt22/SwipeUI.git",
+    "directory": "packages/cli"
+  },
   "bugs": {
     "url": "https://github.com/Kirt22/SwipeUI/issues",
     "email": "support@swipeui.app"
@@ -21,13 +26,18 @@
     "swipeui": "./dist/index.mjs"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=20.12.0"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsdown",
+    "prepack": "tsdown --logLevel warn",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run"
@@ -35,16 +45,12 @@
   "devDependencies": {
     "@clack/prompts": "1.8.1",
     "@repo/config": "workspace:*",
+    "@repo/project-core": "workspace:*",
     "@repo/registry-core": "workspace:*",
     "@types/node": "24.19.2",
-    "acorn": "8.19.0",
     "eslint": "10.13.0",
-    "jsonc-parser": "3.3.1",
-    "postcss": "8.5.31",
-    "shadcn": "4.22.1",
     "tsdown": "0.23.1",
     "typescript": "~6.0.3",
-    "vitest": "5.0.5",
-    "zod": "4.6.7"
+    "vitest": "5.0.5"
   }
 }

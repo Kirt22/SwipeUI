@@ -1,4 +1,4 @@
-// swipeui:chart-core@4.2.0
+// swipeui:chart-core@4.2.1
 import {
   createContext,
   useCallback,
@@ -277,7 +277,9 @@ export function ChartLegend({
           <Text
             variant="caption-1"
             className={
-              selectedId && selectedId !== item.id ? 'text-muted-foreground' : 'text-foreground'
+              selectedId && selectedId !== item.id
+                ? 'shrink text-muted-foreground'
+                : 'shrink text-foreground'
             }
           >
             {item.label}

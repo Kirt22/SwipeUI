@@ -1,4 +1,4 @@
-// swipeui:icon-morph@2.0.1
+// swipeui:icon-morph@2.0.2
 import { useEffect, useRef } from 'react';
 import {
   cancelAnimation,
@@ -36,6 +36,9 @@ export function useIconMorph({
 }) {
   const morph = useMotion('morph', motion);
   const toggle = useMotion('toggle', motion);
+  // The reaction below takes plain values only: the motion object's CSS easing can't be copied
+  // to the UI thread.
+  const { reduced, fade } = morph;
   const count = definition.frames.length;
   const target = iconMorphState(state, count);
   const position = useSharedValue(target);
@@ -71,10 +74,10 @@ export function useIconMorph({
     () =>
       Math.round(iconMorphState(progress ? progress.get() * (count - 1) : position.get(), count)),
     (next, previous) => {
-      if (!morph.reduced || previous === null || next === previous) return;
+      if (!reduced || previous === null || next === previous) return;
       previousFrame.set(previous);
       blend.set(0);
-      blend.set(withTiming(1, { ...morph.fade, reduceMotion: ReduceMotion.Never }));
+      blend.set(withTiming(1, { ...fade, reduceMotion: ReduceMotion.Never }));
     },
   );
   useEffect(
@@ -89,28 +92,26 @@ export function useIconMorph({
 
   const path = useAnimatedProps(() => {
     const value = iconMorphState(progress ? progress.get() * (count - 1) : position.get(), count);
-    const frame = morph.reduced ? Math.round(value) : value;
+    const frame = reduced ? Math.round(value) : value;
     const time = shot.get();
     const geometry = iconMorphGeometry(definition, frame);
     const length = Math.max(1, geometry.length);
     return {
       d: geometry.d,
-      opacity: morph.reduced ? blend.get() : 1,
+      opacity: reduced ? blend.get() : 1,
       strokeDasharray: [length, length],
-      strokeDashoffset: effects && !morph.reduced && effect === 'draw' ? (1 - time) * length : 0,
+      strokeDashoffset: effects && !reduced && effect === 'draw' ? (1 - time) * length : 0,
     };
   });
   const ringStyle = useAnimatedStyle(() => {
     const time = shot.get();
     const angle =
-      effect === 'ring' && effects && !morph.reduced
-        ? Math.sin(time * Math.PI * 6) * (1 - time) * 16
-        : 0;
+      effect === 'ring' && effects && !reduced ? Math.sin(time * Math.PI * 6) * (1 - time) * 16 : 0;
     return { transform: [{ rotate: `${angle}deg` }] };
   });
   const outgoing = useAnimatedProps(() => ({
     d: iconMorphPath(definition, previousFrame.get()),
-    opacity: morph.reduced ? 1 - blend.get() : 0,
+    opacity: reduced ? 1 - blend.get() : 0,
     fillOpacity: definition.fill ? previousFrame.get() / (count - 1) : 0,
   }));
   const filled = useAnimatedProps(() => {
@@ -120,11 +121,11 @@ export function useIconMorph({
     return {
       d: iconMorphPath(
         definition,
-        morph.reduced
+        reduced
           ? Math.round(value * (count - 1))
           : iconMorphState(progress ? progress.get() * (count - 1) : position.get(), count),
       ),
-      opacity: definition.fill ? (morph.reduced ? Math.round(value) * blend.get() : value) : 0,
+      opacity: definition.fill ? (reduced ? Math.round(value) * blend.get() : value) : 0,
     };
   });
   const burst = useAnimatedProps(() => {
@@ -139,10 +140,10 @@ export function useIconMorph({
     return {
       d,
       opacity:
-        effects && !morph.reduced && effect === 'burst' && time > 0 && time < 1
+        effects && !reduced && effect === 'burst' && time > 0 && time < 1
           ? Math.sin(Math.PI * time)
           : 0,
     };
   });
-  return { path, outgoing, filled, burst, ringStyle, reduced: morph.reduced };
+  return { path, outgoing, filled, burst, ringStyle, reduced: reduced };
 }

@@ -1,4 +1,4 @@
-// swipeui:tab-bar-core@1.4.0
+// swipeui:tab-bar-core@1.5.0
 // The drag uses Gesture Handler's builder API, which versions 2 and 3 both support.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Gesture } from 'react-native-gesture-handler';
@@ -92,6 +92,13 @@ export type TabIndicator = {
   ready: boolean;
   /** The tab to draw as selected: the one under a dragging finger, otherwise the active tab. */
   litIndex: number;
+  /**
+   * Starts the glide to a tab now, before the selection reaches `activeIndex`. Call it from a tab's
+   * press when selecting will re-render a heavy screen: the indicator moves on the UI thread at
+   * once, and the selection continues the same glide when it lands. If the selection hasn't
+   * arrived within a second, the indicator glides back.
+   */
+  glideTo: (index: number) => void;
 };
 
 /**
@@ -153,6 +160,11 @@ export function useTabIndicator({
   );
   // Each glide gets a number, so only the latest one reports that it landed.
   const glideId = useRef(0);
+  // True while a glide is under way. A tab's box that moves meanwhile (the bar resizing as the
+  // selection changes) retargets the glide instead of snapping it to the end.
+  const gliding = useRef(false);
+  // A tab `glideTo` is already gliding towards, ahead of its selection.
+  const early = useRef<{ index: number; x: number; width: number } | undefined>(undefined);
   const latest = useRef({ items, activeIndex, feedback, onSettled });
   useEffect(() => {
     latest.current = { items, activeIndex, feedback, onSettled };
@@ -164,11 +176,44 @@ export function useTabIndicator({
     [],
   );
 
+  // Springs the indicator to a box. Only the latest glide reports that it landed.
+  const springTo = useCallback(
+    (toX: number, toWidth: number, speed = 0) => {
+      glideId.current += 1;
+      const id = glideId.current;
+      gliding.current = true;
+      const finish = () => {
+        if (glideId.current !== id) return;
+        gliding.current = false;
+        latest.current.onSettled?.();
+      };
+      x.set(
+        withSpring(toX, { ...spring, velocity: speed }, (finished) => {
+          'worklet';
+          if (finished) scheduleOnRN(finish);
+        }),
+      );
+      width.set(withSpring(toWidth, spring));
+    },
+    [spring, x, width],
+  );
+
   const target = layouts[activeIndex];
   const targetX = target?.x;
   const targetWidth = target?.width;
   useEffect(() => {
     if (targetX === undefined || targetWidth === undefined) return;
+    const ahead = early.current;
+    if (ahead && ahead.index !== activeIndex) {
+      // A `glideTo` is under way ahead of its selection: follow its tab if the row moved, and wait.
+      const box = layouts[ahead.index];
+      if (box && (box.x !== ahead.x || box.width !== ahead.width)) {
+        early.current = { index: ahead.index, x: box.x, width: box.width };
+        springTo(box.x, box.width);
+      }
+      return;
+    }
+    early.current = undefined;
     const previous = placed.current;
     if (
       previous?.index === activeIndex &&
@@ -180,33 +225,30 @@ export function useTabIndicator({
     placed.current = { index: activeIndex, settle, x: targetX, width: targetWidth };
     hover.set(activeIndex);
     restX.set(targetX);
+    // The selection caught up with the glide `glideTo` started: that one lands on its own.
+    if (ahead && ahead.x === targetX && ahead.width === targetWidth) return;
     // Glide for a new selection or a release; a first measure or a resize is not movement to show.
     const glide =
       smoothGlide &&
       previous !== undefined &&
-      (glideOnLayout || previous.index !== activeIndex || previous.settle !== settle) &&
+      (glideOnLayout ||
+        gliding.current ||
+        previous.index !== activeIndex ||
+        previous.settle !== settle) &&
       !reduced;
-    glideId.current += 1;
     if (!glide) {
+      glideId.current += 1;
+      gliding.current = false;
       x.set(targetX);
       width.set(targetWidth);
       velocity.current = 0;
       latest.current.onSettled?.();
       return;
     }
-    const id = glideId.current;
-    const finish = () => {
-      if (glideId.current === id) latest.current.onSettled?.();
-    };
-    x.set(
-      withSpring(targetX, { ...spring, velocity: velocity.current }, (finished) => {
-        'worklet';
-        if (finished) scheduleOnRN(finish);
-      }),
-    );
-    width.set(withSpring(targetWidth, spring));
+    springTo(targetX, targetWidth, velocity.current);
     velocity.current = 0;
   }, [
+    layouts,
     targetX,
     targetWidth,
     activeIndex,
@@ -214,12 +256,29 @@ export function useTabIndicator({
     glideOnLayout,
     smoothGlide,
     reduced,
-    spring,
+    springTo,
     hover,
     restX,
     x,
     width,
   ]);
+
+  const glideTo = useCallback(
+    (index: number) => {
+      const box = layouts[index];
+      if (!box || index === latest.current.activeIndex || reduced || !smoothGlide) return;
+      early.current = { index, x: box.x, width: box.width };
+      hover.set(index);
+      springTo(box.x, box.width);
+      // A selection that never comes (a listener prevented it) glides back.
+      setTimeout(() => {
+        if (early.current?.index !== index || glideId.current < 0) return;
+        early.current = undefined;
+        setSettle((value) => value + 1);
+      }, 1000);
+    },
+    [layouts, reduced, smoothGlide, hover, springTo],
+  );
 
   const onHover = useCallback((index: number) => {
     latest.current.feedback.selection();
@@ -334,5 +393,6 @@ export function useTabIndicator({
     indicatorStyle,
     ready,
     litIndex: hoverIndex ?? activeIndex,
+    glideTo,
   };
 }

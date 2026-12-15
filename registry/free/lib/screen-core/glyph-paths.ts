@@ -1,4 +1,4 @@
-// swipeui:screen-core@1.1.0
+// swipeui:screen-core@1.2.0
 /**
  * SVG path builders for drawn glyphs on a 24-point grid, shared by the kits' icon sets and the
  * items taken from them, so a shape drawn from them comes out the same everywhere.

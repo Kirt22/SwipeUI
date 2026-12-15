@@ -1,7 +1,8 @@
-// swipeui:calendar@2.2.0
+// swipeui:calendar@2.2.1
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentRef, ReactNode, RefObject } from 'react';
 import { AccessibilityInfo, I18nManager, View, useWindowDimensions } from 'react-native';
+import { textScale } from '@/components/swipeui/lib/tokens';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated, {
   FadeIn,
@@ -264,7 +265,7 @@ export function Calendar({
   // Geometry: the pager's width and one row's height, measured from plain views.
   const [width, setWidth] = useState(0);
   const [rowHeight, setRowHeight] = useState(44);
-  const { fontScale } = useWindowDimensions();
+  const fontScale = textScale(useWindowDimensions().fontScale);
   const large = fontScale > 1.6 || (width > 0 && width < 280);
 
   const announcedMonth = useRef(index);
@@ -587,6 +588,9 @@ export function Calendar({
                 <Button
                   variant="ghost"
                   size="sm"
+                  // One line, with less padding, so it fits beside a long month name at larger text.
+                  singleLine
+                  className="px-2"
                   disabled={disabled}
                   motion={motion}
                   haptics={false}

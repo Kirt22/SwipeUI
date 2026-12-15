@@ -1,15 +1,20 @@
 import { createRegistryClient } from '@repo/registry-core';
-import { licenseKey, registryUrl } from '../core/env.ts';
-import { CliError } from '../core/errors.ts';
-import { installCommands } from '../core/install.ts';
+import { licenseKey, registryUrl } from '@repo/project-core/env';
+import { CliError } from '@repo/project-core/errors';
+import { installCommands } from '@repo/project-core/install';
 import {
   itemNotes,
   parseItemArgument,
   planDependencies,
   planItemFiles,
   resolveItems,
-} from '../core/items.ts';
-import { describeProject, destinationFor, detectProject, projectSummary } from '../core/project.ts';
+} from '@repo/project-core/items';
+import {
+  describeProject,
+  destinationFor,
+  detectProject,
+  projectSummary,
+} from '@repo/project-core/project';
 import { readFiles, readProject } from '../io/fs.ts';
 import { applyChanges, dependencyLines } from './context.ts';
 import type { Context } from './context.ts';

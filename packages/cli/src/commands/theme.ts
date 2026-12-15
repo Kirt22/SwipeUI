@@ -1,8 +1,8 @@
 import { createRegistryClient, isListed } from '@repo/registry-core';
-import { registryUrl } from '../core/env.ts';
-import { CliError } from '../core/errors.ts';
-import type { FileChange } from '../core/items.ts';
-import { detectProject, projectSummary } from '../core/project.ts';
+import { registryUrl } from '@repo/project-core/env';
+import { CliError } from '@repo/project-core/errors';
+import type { FileChange } from '@repo/project-core/items';
+import { detectProject, projectSummary } from '@repo/project-core/project';
 import {
   extraThemeNames,
   readThemeFile,
@@ -12,8 +12,8 @@ import {
   shortPreset,
   themePath,
   writePreset,
-} from '../core/theme-file.ts';
-import { planExtraThemes } from '../core/theme-metro.ts';
+} from '@repo/project-core/theme-file';
+import { planExtraThemes } from '@repo/project-core/theme-metro';
 import { readProject } from '../io/fs.ts';
 import { applyChanges, configChange } from './context.ts';
 import type { Context } from './context.ts';

@@ -1,4 +1,4 @@
-// swipeui:top-tabs@1.1.2
+// swipeui:top-tabs@1.1.3
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentRef, ReactNode } from 'react';
 import { I18nManager, ScrollView, View } from 'react-native';
@@ -90,7 +90,7 @@ export type TopTabsProps = {
   className?: string;
   /** Style escape hatch for the container. */
   style?: StyleProp<ViewStyle>;
-  /** The container gets `testID`, each tab `${testID}-${value}`, the pager `${testID}-pages` and the indicator `${testID}-indicator`. */
+  /** The container gets `testID`, each tab `${testID}-${value}`, the label strip `${testID}-strip`, the pager `${testID}-pages` and the indicator `${testID}-indicator`. */
   testID?: string;
 };
 
@@ -208,6 +208,9 @@ export function TopTabs({
         horizontal
         scrollEnabled={!equal}
         showsHorizontalScrollIndicator={false}
+        // A horizontal ScrollView grows by default; in a full-height TopTabs only the pages should.
+        style={{ flexGrow: 0 }}
+        testID={testID ? `${testID}-strip` : undefined}
         contentContainerStyle={{
           direction: 'ltr',
           flexDirection: 'row',

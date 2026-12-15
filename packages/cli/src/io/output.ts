@@ -1,8 +1,8 @@
 import { styleText } from 'node:util';
 import type { Writable } from 'node:stream';
 import * as clack from '@clack/prompts';
-import { CliError } from '../core/errors.ts';
-import type { FileAction, FileChange } from '../core/items.ts';
+import { CliError } from '@repo/project-core/errors';
+import type { FileAction, FileChange } from '@repo/project-core/items';
 
 /** The single JSON object every command prints with --json. */
 export type CommandResult = {

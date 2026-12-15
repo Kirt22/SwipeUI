@@ -1,4 +1,4 @@
-// swipeui:hold-to-confirm@2.0.0
+// swipeui:hold-to-confirm@2.0.1
 import { useState } from 'react';
 import { I18nManager, View } from 'react-native';
 import Animated, { LayoutAnimationConfig, useAnimatedStyle } from 'react-native-reanimated';
@@ -165,7 +165,7 @@ export function HoldToConfirm({
               {done && completionIcon && (
                 <IconMorph name="plus-check" state color={ink} motion={motion} />
               )}
-              <Text>{text}</Text>
+              <Text className="shrink">{text}</Text>
             </View>
           </LayoutAnimationConfig>
         </View>

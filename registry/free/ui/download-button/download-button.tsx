@@ -1,4 +1,4 @@
-// swipeui:download-button@2.1.0
+// swipeui:download-button@2.1.1
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
@@ -207,7 +207,7 @@ export function DownloadButton({
                 />
               </Svg>
             )}
-            <Text numberOfLines={1} ellipsizeMode="clip">
+            <Text className="shrink" numberOfLines={1} ellipsizeMode="clip">
               {words[status]}
             </Text>
           </View>

@@ -1,4 +1,4 @@
-// swipeui:field@2.4.1
+// swipeui:field@2.5.0
 import { createContext, useContext } from 'react';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import type {

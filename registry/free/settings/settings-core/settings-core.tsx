@@ -1,4 +1,4 @@
-// swipeui:settings-core@2.0.0
+// swipeui:settings-core@2.0.1
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { ImageSourcePropType } from 'react-native';

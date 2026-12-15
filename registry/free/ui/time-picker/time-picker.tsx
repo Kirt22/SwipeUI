@@ -1,7 +1,8 @@
-// swipeui:time-picker@2.0.4
+// swipeui:time-picker@2.0.5
 import { useRef, useState } from 'react';
 import type { ComponentRef } from 'react';
 import { FlatList, Platform, View, useWindowDimensions } from 'react-native';
+import { textScale } from '@/components/swipeui/lib/tokens';
 import NativeDateTimePicker from '@expo/ui/community/datetime-picker';
 import { useCSSVariable } from 'uniwind';
 import { Button } from '@/components/swipeui/ui/button';
@@ -82,7 +83,7 @@ function Wheel({
     minimumIntegerDigits: 2,
     maximumFractionDigits: 0,
   });
-  const row = 44 * Math.max(1, useWindowDimensions().fontScale);
+  const row = 44 * Math.max(1, textScale(useWindowDimensions().fontScale));
   const feedback = useHaptics(haptics);
   const index = Math.max(0, values.indexOf(value));
   const choose = (i: number) => {
@@ -340,7 +341,7 @@ function LegacyTimePicker({
           snapPoints={[
             Math.min(
               screen.height * 0.55,
-              engine === 'native' ? 360 : 44 * Math.max(1, screen.fontScale) * 3 + 160,
+              engine === 'native' ? 360 : 44 * Math.max(1, textScale(screen.fontScale)) * 3 + 160,
             ),
           ]}
           closeButton
@@ -407,7 +408,8 @@ export function TimePicker<T extends string | TimeValue = string>(props: TimePic
 }
 function TimePickerControl<T extends string | TimeValue>(props: TimePickerProps<T>) {
   const c = useTimePicker(props),
-    { width, height, fontScale } = useWindowDimensions();
+    { width, height, fontScale: systemScale } = useWindowDimensions(),
+    fontScale = textScale(systemScale);
   const text = c.selected === null ? (props.placeholder ?? 'Choose a time') : c.format(c.selected);
   const trigger = (
     <FieldTrigger
@@ -550,7 +552,7 @@ function TimeList({
   const refs = useRef(new Map<number, ComponentRef<typeof View>>());
   const list = useRef<ComponentRef<typeof SheetScrollView>>(null);
   const screen = useWindowDimensions();
-  const row = 44 * Math.max(1, screen.fontScale);
+  const row = 44 * Math.max(1, textScale(screen.fontScale));
   const viewport = Math.max(row, Math.min(row * 6, screen.height * 0.55 - 96));
   return (
     <SheetScrollView showsVerticalScrollIndicator={false}

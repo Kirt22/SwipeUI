@@ -3,12 +3,26 @@ name: swipeui-design
 description: Design method and SwipeUI house style for React Native and Expo interfaces. Use when building or restyling a mobile screen, choosing and configuring SwipeUI components, adding a tab bar, paywall, form, card or sheet, matching an app's existing design, auditing a screen, setting up or updating a design profile, or polishing a component library. Puts the user's direction and the project's own design system ahead of SwipeUI defaults.
 license: MIT
 metadata:
-  version: '0.1.36'
+  version: '0.4.2'
 ---
 
 # SwipeUI design
 
 A short request should produce the right components, a good composition and a finished result that looks like it belongs in the user's app. This skill is how.
+
+## SwipeUI first
+
+Every piece of UI starts from a SwipeUI component, in this order:
+
+1. a component already installed in `components/swipeui/`;
+2. a catalogue item for the job, installed with `npx @swipeui/cli add <item>` ([references/catalogue.md](references/catalogue.md), or the MCP server's `search_components` and `get_component`);
+3. configured through its props and variants: every behaviour is its own prop;
+4. restyled with tokens, `className`, the theme preset and the motion feel;
+5. if that isn't enough, edit its installed source: it's the user's code (keep the `// swipeui:<item>@<version>` line);
+6. new UI composed from SwipeUI parts (text, buttons, list rows, sections) only when no item does the job, and you say so;
+7. raw React Native or another library's UI last, with the reason stated.
+
+Where code goes (feature folders, view-models, state, data) is the `swipeui-architecture` skill's job.
 
 ## Three layers, in this order
 
@@ -30,9 +44,9 @@ If it isn't clear which, it is the first.
 **Build** (the default for any UI request)
 
 1. Read the project context: profile files if present, otherwise the theme file, a couple of existing screens and the installed components. No profile? Use what the code shows, say which defaults you assumed, and offer `init` once.
-2. State the screen's purpose and its one primary action in a sentence before choosing anything.
-3. Choose real catalogue items by the job they do. Read each candidate's actual API before using it. [references/components.md](references/components.md) For a whole app screen, check the kits first. [references/blocks.md](references/blocks.md)
-4. Compose. [references/composition.md](references/composition.md)
+2. State the screen's purpose and its one primary action in a sentence before choosing anything. For a new app look, or a screen with no existing pattern to follow, plan in a few lines first: the theme (the project's tokens or a preset, and where the accent goes), the components by region as a small text wireframe, and the one memorable moment. Read the plan back and change any part that would come out the same for any app. [references/composition.md](references/composition.md#template-tells)
+3. Choose real catalogue items by the job they do, SwipeUI first. Read each candidate's actual API before using it, and install it with the CLI. [references/components.md](references/components.md) For a whole app screen, check the kits first. [references/blocks.md](references/blocks.md)
+4. Compose, and write the words. [references/composition.md](references/composition.md) [references/writing.md](references/writing.md)
 5. Cover the states the screen can be in: loading, empty, error, disabled, long content.
 6. Audit, then look at the result and refine. [references/checklist.md](references/checklist.md)
 7. Summarise what you built, which defaults you assumed, and what you could not verify.
@@ -51,9 +65,12 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 | File                                                       | Load when                                                                |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
 | [references/composition.md](references/composition.md)     | Laying out any screen or component: hierarchy, grouping, density, states |
-| [references/components.md](references/components.md)       | Choosing, installing or configuring components; free and Pro             |
+| [references/writing.md](references/writing.md)             | Any words on screen: buttons, titles, errors, empty states, labels       |
+| [references/components.md](references/components.md)       | Choosing, installing, configuring or editing components; free and Pro    |
+| [references/catalogue.md](references/catalogue.md)         | Finding the item for a job without the MCP server or the website         |
 | [references/checklist.md](references/checklist.md)         | Before calling anything finished; any audit                              |
 | [references/house-style.md](references/house-style.md)     | The project has no opinion, or the user asks for the SwipeUI look        |
+| [references/palettes.md](references/palettes.md)           | Starting an app's colours from a SwipeUI palette                         |
 | [references/profile.md](references/profile.md)             | Reading, writing or resolving conflicts with the project's design files  |
 | [references/accessibility.md](references/accessibility.md) | Interactive controls, gestures, dynamic content                          |
 | [references/motion.md](references/motion.md)               | Anything that animates or gives feedback                                 |
@@ -64,6 +81,7 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 | [references/blocks.md](references/blocks.md)               | A whole app screen: which kit, and how every kit is wired                |
 | [references/kit-music.md](references/kit-music.md)         | Listening sessions, lyric seeking and queue order                        |
 | [references/kit-social.md](references/kit-social.md)       | Photo feed, story receipts, profiles and SocialAdapter wiring            |
+| [references/social-media.md](references/social-media.md)   | One piece of a photo app: double-tap like, carousel, stories, feed posts |
 | [references/kit-assistant.md](references/kit-assistant.md) | Assistant streaming, history and adapter wiring                          |
 | [references/kit-chat.md](references/kit-chat.md)           | Messaging screens, adapter and audio hooks                               |
 | [references/kit-settings.md](references/kit-settings.md)   | Settings screens: the schema, values, adapter and routes                 |
@@ -74,9 +92,12 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 - Never overwrite `DESIGN.md`, `.swipeui/profile.json` or the theme file without showing the change and getting a yes.
 - Never treat every diff as a preference, and never claim to learn in the background. Learning happens only when asked.
 - Never replace the project's existing design system with SwipeUI's look because it is the default.
+- Never hand-roll UI that a SwipeUI component covers. Configure or edit the component instead.
+- Never ship template words such as "Submit", "Lorem ipsum" or "Item 1". Write what this app would say.
+- Never let text outgrow its box: text stops at the text limit, and text in a bar, chip, tab or tile has a line limit. [references/layout.md](references/layout.md)
 - Never copy Pro source from anywhere other than an authorised install. Without a licence key you can describe a Pro item and how to get it, not reproduce it.
 - Never call a screen finished on the strength of passing checks alone. Look at it, or say that you couldn't.
 
 ## What this version includes
 
-Version 0.1.36 adds light and dark to the Social recipe: the feed follows the app's scheme, stories and Reels stay dark (`darkChrome`), and `onDestinationChange` reports dock switches. Version 0.1.35 fixes an image example in the AI Assistant recipe that read as a link. Version 0.1.34 adds the Music home's song taps that open the player, the playing song's highlight and the promo menu to the Music recipe. Version 0.1.33 updates the overlay guide link. Version 0.1.32 adds the attachment picker (Add to chat) to the AI group. Version 0.1.31 adds the AI chat (the thread, thinking and sources over each answer, a new chat's greeting and the send flight) to the AI group. Version 0.1.30 adds the AI message (text, code, tables, charts, images, citations, stopped) to the AI group. Version 0.1.29 adds the AI actions (thinking, searching with sources, steps) to the AI group. Version 0.1.28 moves the AI parts into their own Pro group and makes the model picker Pro. Version 0.1.27 adds the Music kit's standalone parts, starting with the docked mini player. Version 0.1.26 adds the model picker and the sheet's grouped parts to the AI Assistant kit's standalone parts. Version 0.1.25 adds the AI composer to the AI Assistant kit's standalone parts. Version 0.1.24 adds the AI Assistant kit's standalone parts, starting with the drawer (push and overlay, with header, row, section and footer parts). Version 0.1.23 rewrites the Music recipe for Encore (a player layer over the tabs, a queue sheet, a track menu) and the AI Assistant recipe for Ember (a push drawer, model and depth sheets, answers that show their working). Version 0.1.22 adds the Social reels screen to the Social recipe: tap for sound, hold to pause, edge hold to play faster, double-tap hearts and the feed's in-place Reels tab. Version 0.1.21 names the Social look Prism and drops the old codename from the Social recipe. Version 0.1.11 marks Chat composer and Chat thread as Pro and shows how a custom recording view reads the composer's live meter without re-rendering the screen. Version 0.1.10 added the Music recipe for a shared player, timed lyrics and editable Up next. It has the Blocks chapter with Settings, Messaging, AI Assistant Social and Music recipes; the Messaging recipe now covers the Leaf variant, a familiar phone-messenger look with native tabs, swipe actions, a chat actions sheet, tailed bubbles and a contact page; the Settings recipe now covers its glass header, drawn icons, links and Premium locks, the full-screen and iOS modal variants, the upgrade dialog, colour themes, the Download Button export and the inline-edit account. The Assistant recipe covers adapter-supplied follow-up questions. It bundles no scripts: extraction, auditing and diffing are done by reading the project's files with the agent's own tools. Catalogue lookups go through the SwipeUI CLI and website, and through the SwipeUI MCP server's tools where the client has them.
+Version 0.4.2 adds colour sets to the palettes. Version 0.4.1 names Ink, not the retired Default, as the house style's default preset. Version 0.4.0 adds the layout safety rules: one text limit, line limits where a box can't grow, rows that share width, no word broken in the middle and corners by role. Version 0.3.0 added a chapter on interface words (buttons that say what they do, errors that say what to do next, empty states, labels and sample content), a short plan before a new look, and the template tells to leave out: the defaults generated screens drift to, whatever the app. Version 0.2.1 sets how to confirm (a minimal bottom sheet when there's a safer alternative, a compact dialog for a simple yes or no) and when a row gets a subtitle. Version 0.2.0 made SwipeUI first explicit: install and configure SwipeUI components, edit them when props aren't enough, and write new UI last. It adds a generated catalogue of every listed item, and points to the new `swipeui-architecture` skill for code structure. It keeps everything 0.1 grew: the Blocks chapter with a recipe per kit (Settings, Messaging, AI Assistant, Social and Music), the AI and Social media groups, and the palettes. It bundles no scripts: auditing is done by reading the project's files, or with the SwipeUI MCP server's `audit_screen` where the client has it. Catalogue lookups go through the catalogue chapter, the SwipeUI CLI and website, and the MCP server's tools.

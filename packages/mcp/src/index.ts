@@ -9,13 +9,29 @@ A read-only Model Context Protocol server for SwipeUI, over stdio.
 Add it to an MCP client as a stdio server; it is not meant to be run by hand.
 
 Tools:
-  get_skill   One file of the SwipeUI design skill (omit "file" for the entry point)
+  get_skill             One file of the SwipeUI design or architecture skill
+  search_components     Find components, blocks, themes and helpers for a job
+  list_components       Browse the catalogue by category
+  get_component         Guidance, props, examples and the install command for one item
+  get_install_command   The CLI commands for the items you chose, with notes
+  get_tokens            The project's design tokens
+  get_theme             The project's presets and ThemeProvider props
+  list_themes           The theme presets
+  get_profile           The project's DESIGN.md and .swipeui/profile.json
+  audit_screen          Check files for SwipeUI-first, architecture, accessibility and token rules
+
+Prompts: build-screen, add-feature, review
+
+Environment:
+  SWIPEUI_REGISTRY_URL   Use another registry (default: https://swipeui.app)
+  SWIPEUI_PROJECT_ROOT   The app folder (default: the folder the client starts the server in)
 
 Options:
   -h, --help      Show this help
   -v, --version   Show the version
 
-No telemetry. This server makes no network requests and never writes files.
+No telemetry. The only network requests go to the SwipeUI registry. The server
+never writes files and never returns Pro source.
 `;
 
 const args = process.argv.slice(2);

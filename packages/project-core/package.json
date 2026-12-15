@@ -1,0 +1,31 @@
+{
+  "name": "@repo/project-core",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Pure readers and planners for a buyer's Expo or React Native project (detection, config, theme, tokens, install plans) and the design and architecture audit rules. Shared by the CLI, the MCP server and the repository audits; consumed as TypeScript source and never published on its own.",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@repo/registry-core": "workspace:*",
+    "acorn": "8.19.0",
+    "jsonc-parser": "3.3.1",
+    "postcss": "8.5.31",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@repo/config": "workspace:*",
+    "@types/node": "24.19.2",
+    "eslint": "10.13.0",
+    "shadcn": "4.22.1",
+    "typescript": "~6.0.3",
+    "vitest": "5.0.5"
+  }
+}

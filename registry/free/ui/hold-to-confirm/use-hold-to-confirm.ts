@@ -1,4 +1,4 @@
-// swipeui:hold-to-confirm@2.0.0
+// swipeui:hold-to-confirm@2.0.1
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, AppState, Platform } from 'react-native';
 import { ReduceMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';

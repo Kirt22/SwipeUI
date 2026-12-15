@@ -1,4 +1,4 @@
-// swipeui:settings-core@2.0.0
+// swipeui:settings-core@2.0.1
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { I18nManager, Linking, View } from 'react-native';
@@ -301,7 +301,7 @@ export function SettingsPremiumPill({ label }: { label: string }) {
         size={14}
         strokeWidth={2}
       />
-      <Text variant="footnote" className="font-semibold text-primary">
+      <Text variant="footnote" className="shrink-0 font-semibold text-primary">
         {label}
       </Text>
     </View>
@@ -646,7 +646,7 @@ export function SettingsBackButton({
           />
         </Svg>
       </View>
-      <Text className="text-primary">{label}</Text>
+      <Text className="shrink text-primary">{label}</Text>
     </Pressable>
   );
 }
@@ -995,7 +995,7 @@ export function SettingsPromoCard({
       ) : null}
       {promo.action ? (
         <View className="flex-row items-center gap-1 pt-1">
-          <Text className="font-semibold text-primary-foreground">{promo.action}</Text>
+          <Text className="shrink font-semibold text-primary-foreground">{promo.action}</Text>
           <View style={{ transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }] }}>
             <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
               <Path

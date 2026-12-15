@@ -1,4 +1,4 @@
-// swipeui:icon-morph@2.0.1
+// swipeui:icon-morph@2.0.2
 import { I18nManager } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Svg, { G, Path } from 'react-native-svg';

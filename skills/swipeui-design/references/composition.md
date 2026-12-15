@@ -6,6 +6,8 @@ How to arrange a screen or a component so it reads at a glance. This is method, 
 
 Write one sentence: who is here, what they came to do, and the one action that completes it. Everything on the screen either serves that sentence or goes.
 
+Where the project leaves the look open, the subject decides its character: what the app is about, who uses it and the job they do. A children's drawing app and a trading app shouldn't look alike. Design with the app's real content, not stand-ins ([writing.md](writing.md#placeholder-content)).
+
 ## Hierarchy
 
 - **One primary action.** Give it the strongest treatment on the screen and a size that fits its job (a checkout button can be full width; a filter chip can't). Everything else is visibly secondary: quieter fill, smaller, or text only.
@@ -27,6 +29,34 @@ Write one sentence: who is here, what they came to do, and the one action that c
 - Remove chrome that repeats what is already obvious: a title that restates the trigger, a Close button on something that dismisses by swipe or tap-outside, a check mark on a card that is already highlighted.
 - Keep geometry steady. Reserve width for values that change and keep labels on one line, so nothing jumps when state changes.
 
+## Every mark means something
+
+A divider, number, badge, coloured edge or label tells people something about the content. If it doesn't, leave it out.
+
+- Number things only when order matters, such as onboarding steps or a delivery's progress. A list of features isn't a sequence.
+- A badge shows a real count or status. A coloured edge marks one meaning, such as unread or overdue, and nothing else.
+- One accent colour carries the actions, as the preset or palette sets it. Status colours (success, warning, destructive) mean only their status; don't add a second accent for variety.
+- One icon family across the app: the project's, or the one its SwipeUI components use. Where an icon's meaning would have to be guessed, use a word.
+
+## One standout moment
+
+Pick one thing people will remember the screen by, such as the cover art on a player, the total that rolls in at checkout or the confirm that fills under a thumb, and keep the rest calm. Before you finish, take away one element the purpose sentence doesn't need.
+
+## Template tells
+
+Generated screens drift to the same defaults, whatever the app. Each is fine when the project or the subject asks for it; none belongs on a screen only because it's the default:
+
+- the same card for every kind of content, or a card around every section;
+- big numbers with tiny labels at the top of every screen;
+- a gradient wash or glowing blob behind content as decoration;
+- every section or row sliding or fading in as the screen opens;
+- a pulsing dot or "Live" badge on something that isn't live;
+- one word of every title picked out in another colour or weight;
+- an all-caps label above every heading, or an arrow on every button;
+- one corner radius and one soft shadow on everything, whatever its role.
+
+If a region would come out the same for any other app, rework that region.
+
 ## States are part of the design
 
 Decide these before building, not after:
@@ -47,7 +77,9 @@ Decide these before building, not after:
 - The screen root owns safe-area padding; components inside don't add it again.
 - Scroll the content, pin the primary action when the task needs it reachable.
 - Lists: one row style per list, consistent leading and trailing slots, separators or spacing but not both.
-- Sheets and dialogs: a sheet for choosing or editing in context, a dialog for a decision that blocks. Keep their chrome minimal.
+- **Row subtitles only when needed.** Give a row a subtitle only when its title alone can't say what the row does. "Notifications", "Appearance" and "Privacy policy" need none; "Hide previews" may need "Message text stays off the lock screen".
+- Sheets: for choosing or editing in context. Keep their chrome minimal.
+- **Confirm with the right weight.** A risky choice that has a safer alternative ("Delete chat", where Archive would also do) asks in a minimal bottom sheet: the question, what happens, and both choices. A simple yes or no, such as Sign out, uses a compact dialog.
 
 ## Then check it
 

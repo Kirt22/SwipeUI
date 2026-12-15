@@ -1,4 +1,4 @@
-// swipeui:icon-morph@2.0.1
+// swipeui:icon-morph@2.0.2
 /** Original 24-unit primitives. Angles use degrees, clockwise from the right. */
 export type IconMorphPrimitive =
   | readonly ['line', number, number, number, number]

@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.0
+// swipeui:selection-core@1.1.1
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentRef, ReactNode, RefObject } from 'react';
 import { Platform, View } from 'react-native';
@@ -9,7 +9,7 @@ import { cn } from '@/components/swipeui/lib/cn';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { Pressable } from '@/components/swipeui/ui/pressable';
 import { Text } from '@/components/swipeui/ui/text';
-import { useControlRadius } from '@/components/swipeui/ui/field';
+import { useGroupRadius } from '@/components/swipeui/ui/field';
 import { highlightMatch } from '@/components/swipeui/lib/match-options';
 import { SelectionGlyph } from '@/components/swipeui/lib/selection-glyph';
 import { resolveSelectionMessages } from '@/components/swipeui/lib/selection-types';
@@ -227,7 +227,8 @@ export function OptionList<T extends string>({
     [keyboard, roving, typed],
   );
 
-  const radius = Math.max(4, useControlRadius() - 4);
+  // Rows can hold a description, so a fully round control radius stops at the card radius.
+  const radius = Math.max(4, useGroupRadius() - 4);
   const sections = useMemo(() => {
     const out: { header?: string; key: string; start: number; items: SelectionOption<T>[] }[] = [];
     options.forEach((option, index) => {

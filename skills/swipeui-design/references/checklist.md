@@ -17,6 +17,9 @@ These are either true or false. Find them by reading the code or searching it; r
 | Touch targets under 44pt                      | Pressables with fixed height or width under 44 and no hit slop                                                |
 | Unlabelled controls                           | Icon-only pressables with no accessibility label                                                              |
 | Missing safe-area handling                    | A screen root with no safe-area padding or inset handling                                                     |
+| Text without the text limit                   | A raw `Text`, `Animated.Text` or `TextInput` with no `maxFontSizeMultiplier`; `allowFontScaling={false}`      |
+| Layout sized from the raw font scale          | `fontScale` or `getFontScale()` used in a size without `textScale()`                                          |
+| Text that can outgrow its box                 | Text with no `numberOfLines` inside a fixed height (`h-11`, `size-8`, a numeric `height`)                     |
 | Literal animation values                      | Hard-coded durations or spring configs where the project's motion roles should be used                        |
 | Invented API                                  | A prop, variant or import that doesn't exist in the installed source or the item's documentation              |
 | Props or tokens the project profile rules out | Compare against `DESIGN.md` and `.swipeui/profile.json`                                                       |
@@ -32,10 +35,13 @@ These need eyes. Say what you see, why it matters and what you would change; mar
 - **Spacing:** is the rhythm even? Are related things closer than unrelated things?
 - **Proportion:** is anything taller, wider or heavier than its content needs?
 - **Alignment:** do labels, controls and messages share an axis?
-- **Fit:** longest label, largest number, smallest phone, largest text size. Does anything clip, wrap badly or jump?
+- **Fit:** longest label, largest number, smallest phone (320pt), largest text size. Does anything clip, break a word in the middle, turn into a pill or jump?
 - **States:** step through loading, empty, error, disabled and success. Is each one designed, and shown where it happens?
 - **Motion:** does each animation explain a change? Is anything moving just to move?
 - **Belonging:** next to an existing screen in this app, does the new one look like the same product?
+- **Template:** would this screen come out the same for any other app? Rework any region that is a default rather than a choice ([composition.md](composition.md#template-tells)).
+- **Words:** does every button say what it does, every error what to do next and every empty state how to fill it? ([writing.md](writing.md))
+- **Restraint:** is there one memorable thing, and could one more element go? ([composition.md](composition.md#one-standout-moment))
 
 ## 3. Look at it
 

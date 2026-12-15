@@ -16,11 +16,16 @@ import {
   SKILL_EXTRA_FILES,
   SKILL_FILES,
   SKILL_FILE_NAMES,
+  SKILL_NAMES,
   defaultSkillRoot,
+  defaultSkillsRoot,
   getSkillFile,
   packageSkill,
+  packageSkills,
   readSkillVersion,
   resolveSkillFileName,
+  skillRootOf,
+  skillTable,
 } from './skill-files.ts';
 
 const canonical = path.resolve(
@@ -124,7 +129,7 @@ describe('getSkillFile', () => {
     expect(version).toMatch(/^\d+\.\d+\.\d+$/);
     for (const name of SKILL_FILE_NAMES) {
       const result = getSkillFile(name, canonical);
-      expect(result).toMatchObject({ ok: true, name, path: SKILL_FILES[name].path, version });
+      expect(result).toMatchObject({ ok: true, name, path: SKILL_FILES[name]?.path, version });
       if (result.ok) {
         expect(result.content).toBe(readFileSync(path.join(canonical, result.path), 'utf8'));
       }
@@ -132,7 +137,7 @@ describe('getSkillFile', () => {
   });
 
   it('serves exactly the files the installed skill has, and nothing else', () => {
-    const served = SKILL_FILE_NAMES.map((name) => SKILL_FILES[name].path);
+    const served = SKILL_FILE_NAMES.map((name) => SKILL_FILES[name]?.path);
     expect(new Set(served).size).toBe(served.length);
     expect(listFiles(canonical).sort()).toEqual([...served, ...SKILL_EXTRA_FILES].sort());
   });
@@ -178,5 +183,55 @@ describe('packageSkill', () => {
     packageSkill(source, out);
     expect(listFiles(out)).not.toContain('references/internal-notes.md');
     expect(listFiles(out)).not.toContain('.env');
+  });
+});
+
+describe('every skill', () => {
+  it.each(SKILL_NAMES)('%s: serves exactly the files its folder has, byte for byte', (skill) => {
+    const root = skillRootOf(skill);
+    const table = skillTable(skill, root);
+    const served = Object.values(table).map((file) => file.path);
+    expect(new Set(served).size).toBe(served.length);
+    expect(listFiles(root).sort()).toEqual([...served, ...SKILL_EXTRA_FILES].sort());
+    for (const name of Object.keys(table)) {
+      const result = getSkillFile(name, root, skill);
+      expect(result.ok, name).toBe(true);
+      if (result.ok)
+        expect(result.content).toBe(readFileSync(path.join(root, result.path), 'utf8'));
+    }
+  });
+
+  it('allowlists every kit recipe that ships, by family, and nothing else', () => {
+    const root = tempDir();
+    packageSkill(canonical, root);
+    writeFileSync(path.join(root, 'references/kit-fitness.md'), '# Fitness');
+    writeFileSync(path.join(root, 'references/kit-unknown.md'), '# Not a family');
+    expect(resolveSkillFileName('kit-fitness', 'design', root)).toBe('kit-fitness');
+    expect(resolveSkillFileName('kit-unknown', 'design', root)).toBeUndefined();
+    expect(getSkillFile('kit-fitness', root)).toMatchObject({ ok: true, content: '# Fitness' });
+  });
+
+  it('serves the architecture skill by name, with its aliases and example', () => {
+    const root = skillRootOf('architecture');
+    expect(resolveSkillFileName('mvvm', 'architecture')).toBe('mvvm');
+    expect(resolveSkillFileName('examples/profile-feature.md', 'architecture')).toBe(
+      'profile-feature',
+    );
+    expect(resolveSkillFileName('example', 'architecture')).toBe('profile-feature');
+    expect(resolveSkillFileName('mvvm', 'design')).toBeUndefined();
+    expect(getSkillFile('state', root, 'architecture')).toMatchObject({
+      ok: true,
+      path: 'references/state.md',
+    });
+  });
+
+  it('packages both skills side by side', () => {
+    const out = tempDir();
+    packageSkills(defaultSkillsRoot(), out);
+    for (const skill of SKILL_NAMES) {
+      expect(listFiles(skillRootOf(skill, out)).sort()).toEqual(
+        listFiles(skillRootOf(skill)).sort(),
+      );
+    }
   });
 });
