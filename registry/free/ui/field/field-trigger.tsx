@@ -1,4 +1,4 @@
-// swipeui:field@2.5.0
+// swipeui:field@2.6.0
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';

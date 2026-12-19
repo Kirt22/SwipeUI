@@ -10,8 +10,9 @@
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
   <a href="https://www.npmjs.com/package/@swipeui/cli"><img alt="@swipeui/cli on npm" src="https://img.shields.io/npm/v/%40swipeui%2Fcli?style=flat-square&label=%40swipeui%2Fcli&color=111111"></a>
+  <a href="https://www.npmjs.com/package/@swipeui/mcp"><img alt="@swipeui/mcp on npm" src="https://img.shields.io/npm/v/%40swipeui%2Fmcp?style=flat-square&label=%40swipeui%2Fmcp&color=111111"></a>
   <a href="https://github.com/Kirt22/SwipeUI/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Kirt22/SwipeUI/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <img alt="105 components" src="https://img.shields.io/badge/components-105-2b54e0?style=flat-square">
+  <img alt="107 components" src="https://img.shields.io/badge/components-107-2b54e0?style=flat-square">
   <img alt="Expo SDK 57 and 58" src="https://img.shields.io/badge/Expo%20SDK-57%20%7C%2058-111111?style=flat-square">
   <img alt="iOS and Android" src="https://img.shields.io/badge/platforms-iOS%20%7C%20Android-111111?style=flat-square">
 </p>
@@ -28,7 +29,7 @@
   <a href="https://swipeui.app/pricing"><b>Pro</b></a>
 </p>
 
-SwipeUI is a library of React Native and Expo components with motion built in. Every item is TypeScript source that you own: styled with [Uniwind](https://docs.uniwind.dev) classes on a small set of theme tokens and animated on the UI thread with Reanimated 4, with gestures, haptics, light and dark, right-to-left layouts, accessibility roles and labels, and a reduced-motion path. Add anything with the SwipeUI CLI or the shadcn CLI, or copy the files by hand. This repository holds the free, open-source part: **105 components, 3 screens and 5 theme presets**, plus the hooks and libraries they share, the CLI, the MCP server and the design skill for coding agents. Every component has a live preview at [swipeui.app](https://swipeui.app/components).
+SwipeUI is a library of React Native and Expo components with motion built in. Every item is TypeScript source that you own: styled with [Uniwind](https://docs.uniwind.dev) classes on a small set of theme tokens and animated on the UI thread with Reanimated 4, with gestures, haptics, light and dark, right-to-left layouts, accessibility roles and labels, and a reduced-motion path. Add anything with the SwipeUI CLI or the shadcn CLI, or copy the files by hand. This repository holds the free, open-source part: **107 components, 3 screens and 5 theme presets**, plus the hooks and libraries they share, the CLI, the MCP server and the design skill for coding agents. Every component has a live preview at [swipeui.app](https://swipeui.app/components).
 
 ## Contents
 
@@ -347,9 +348,9 @@ More in the [theming](https://swipeui.app/docs/theming) and [motion](https://swi
 
 ## Components
 
-105 free components, grouped as on the site. Each name links to its live preview and docs.
+107 free components, grouped as on the site. Each name links to its live preview and docs.
 
-[Actions](#actions) (16) · [Inputs](#inputs) (14) · [Selection and pickers](#selection-and-pickers) (22) · [Feedback](#feedback) (13) · [Text and motion](#text-and-motion) (8) · [Cards](#cards) (9) · [Lists and data display](#lists-and-data-display) (8) · [Overlays and iOS modals](#overlays-and-ios-modals) (5) · [Navigation](#navigation) (9) · [Special](#special) (1)
+[Actions](#actions) (16) · [Inputs](#inputs) (14) · [Selection and pickers](#selection-and-pickers) (22) · [Feedback](#feedback) (13) · [Text and motion](#text-and-motion) (8) · [Effects](#effects) (2) · [Cards](#cards) (9) · [Lists and data display](#lists-and-data-display) (8) · [Overlays and iOS modals](#overlays-and-ios-modals) (5) · [Navigation](#navigation) (9) · [Special](#special) (1)
 
 ### Actions
 
@@ -449,6 +450,13 @@ More in the [theming](https://swipeui.app/docs/theming) and [motion](https://swi
 | [Text reveal](https://swipeui.app/components/text-reveal)           | A restrained staggered line with whole-run shaping fallbacks.                                                                | `npx @swipeui/cli add text-reveal`      |
 | [Text shimmer](https://swipeui.app/components/text-shimmer)         | Token-colour text sweep with viewport/background/reduced-motion pause.                                                       | `npx @swipeui/cli add text-shimmer`     |
 
+### Effects
+
+| Component                                           | Description                                                                                         | Install                         |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------- |
+| [Confetti](https://swipeui.app/components/confetti) | A burst of paper confetti in your theme's colours, from the top, the bottom or both corners.        | `npx @swipeui/cli add confetti` |
+| [Snowfall](https://swipeui.app/components/snowfall) | Soft snow at six depths over any screen, with wind, three intensities and a light and dark palette. | `npx @swipeui/cli add snowfall` |
+
 ### Cards
 
 | Component                                                           | Description                                                                                                                                                                     | Install                                 |
@@ -526,10 +534,12 @@ The shared code under every component. `add` brings in what an item needs, so yo
 | [Chart core](https://swipeui.app/docs/hooks#chart-core)                         | Measured chart geometry, readonly data, formatting, SVG motion and accessible value selection.                                                                                                 |
 | [cn](https://swipeui.app/docs/hooks#cn)                                         | Joins conditional class names and resolves conflicting Tailwind utilities, including the SwipeUI type scale.                                                                                   |
 | [Date utilities](https://swipeui.app/docs/hooks#date-utils)                     | Local calendar-day arithmetic and inclusive bounds without UTC day conversion.                                                                                                                 |
+| [Effects core](https://swipeui.app/docs/hooks#effects-core)                     | Seeded randomness, a one-shot or looping effect clock, measured layout, dot fields and theme tones for full-screen effects.                                                                    |
 | [Feedback core](https://swipeui.app/docs/hooks#feedback-core)                   | Typed notice presets, semantic colours and original status glyphs.                                                                                                                             |
 | [Motion](https://swipeui.app/docs/motion)                                       | Shared role springs, generated CSS curves, reduced-motion fallbacks and app-wide feels.                                                                                                        |
 | [Overlay host](https://swipeui.app/docs/hooks#overlay-host)                     | Shared modal compositor with scoped hosts, exit retention, topmost dismissal and focus restoration.                                                                                            |
 | [Responsive layout](https://swipeui.app/docs/hooks#responsive-layout)           | Container measurement and adaptive composition policy for phones and tablets.                                                                                                                  |
+| [Season](https://swipeui.app/docs/theming#seasons)                              | A seasonal look worn over any preset: snow on buttons and cards, candy-cane borders on pills, holly and a bell, and snow falling over the app, with the theme underneath untouched.            |
 | [Selection core](https://swipeui.app/docs/hooks#selection-core)                 | The selection language: one option shape, a gliding highlight, drawn checks, option rows, matching, keys, paint-select, press-drag-release, roll direction, presentation and per-part haptics. |
 | [Text segments](https://swipeui.app/docs/hooks#text-segments)                   | Conservative shaping-safe motion segmentation with whole-run fallbacks.                                                                                                                        |
 | [Theme](https://swipeui.app/docs/theming#presets)                               | App and subtree presets, light/dark/system schemes, runtime brand overrides and preset haptics.                                                                                                |
@@ -543,6 +553,15 @@ The shared code under every component. `add` brings in what an item needs, so yo
 
 SwipeUI is built to be used from coding agents.
 
+- **MCP server:** `@swipeui/mcp` lets your agent search the catalogue, read each component's guidance and props, get the install commands, read your project's theme and audit the screens it writes. It's read-only, runs on your machine and needs no account or key.
+
+  ```sh
+  claude mcp add swipeui -- npx -y @swipeui/mcp
+  ```
+
+  Codex, Cursor, VS Code and other clients start the same `npx -y @swipeui/mcp`; see [AI and MCP](https://swipeui.app/docs/ai) for each one's setup.
+
+- **Claude Code plugin:** `/plugin marketplace add Kirt22/SwipeUI`, then `/plugin install swipeui@swipeui`, adds both skills and the MCP server together.
 - **Skills:** `npx skills add Kirt22/SwipeUI` adds [`swipeui-design`](skills/swipeui-design), which teaches an agent to compose screens from SwipeUI's components, put your project's own design first and check its work, and [`swipeui-architecture`](skills/swipeui-architecture), which teaches where an app's code goes: feature folders, view-model hooks, state and data.
 - **Docs for AI:** [`llms.txt`](https://swipeui.app/llms.txt) indexes everything, [`llms-full.txt`](https://swipeui.app/llms-full.txt) has all the docs in one file, and every page has a markdown version.
 - **The CLI for agents:** `npx @swipeui/cli add <item> --json` prints one JSON object and never waits for a prompt.
@@ -623,7 +642,7 @@ scripts/check-registry.mjs   checks registry/ against registry.json
 
 ## SwipeUI Pro
 
-[SwipeUI Pro](https://swipeui.app/pricing) adds 64 more components and 14 screens on top of this library: screen kits for Messaging, AI assistant, Social and Music, richer charts, and special pieces such as seat maps and receipt printers. They follow the same rules as everything here: plain source you own, both themes, accessibility and a reduced-motion path. They install with the same CLI and a licence key.
+[SwipeUI Pro](https://swipeui.app/pricing) adds 68 more components and 18 screens on top of this library: screen kits for Messaging, AI assistant, Social and Music, richer charts, and special pieces such as seat maps and receipt printers. They follow the same rules as everything here: plain source you own, both themes, accessibility and a reduced-motion path. They install with the same CLI and a licence key.
 
 Everything in this repository stays free and MIT licensed.
 

@@ -1,4 +1,4 @@
-// swipeui:field@2.5.0
+// swipeui:field@2.6.0
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AccessibilityInfo, Platform, View } from 'react-native';

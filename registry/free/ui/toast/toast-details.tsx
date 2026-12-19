@@ -1,4 +1,4 @@
-// swipeui:toast@5.1.3
+// swipeui:toast@5.2.0
 import { useId, useState } from 'react';
 import { Platform, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';

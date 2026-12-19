@@ -1,4 +1,4 @@
-// swipeui:toast@5.1.3
+// swipeui:toast@5.2.0
 import Svg, { Path } from 'react-native-svg';
 
 /** Small original 24-unit status symbols; the close mark has its own 44pt parent target. */

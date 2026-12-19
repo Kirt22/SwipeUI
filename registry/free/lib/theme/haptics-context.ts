@@ -1,4 +1,4 @@
-// swipeui:theme@2.0.0
+// swipeui:theme@2.1.0
 import { createContext, useContext } from 'react';
 
 export type PresetHaptics = 'soft' | 'light' | 'rigid' | 'off';

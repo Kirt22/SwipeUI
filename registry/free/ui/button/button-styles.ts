@@ -1,4 +1,4 @@
-// swipeui:button@2.4.1
+// swipeui:button@2.5.0
 import { cva } from 'class-variance-authority';
 import { cn } from '@/components/swipeui/lib/cn';
 import { useThemeSurface } from '@/components/swipeui/lib/theme';

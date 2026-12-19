@@ -1,0 +1,17 @@
+{
+  "name": "swipeui",
+  "owner": {
+    "name": "SwipeUI",
+    "email": "support@swipeui.app"
+  },
+  "metadata": {
+    "description": "SwipeUI's plugin for coding agents that build React Native and Expo apps."
+  },
+  "plugins": [
+    {
+      "name": "swipeui",
+      "source": "./",
+      "description": "The SwipeUI MCP server and the design and architecture skills."
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed: `search_components`, `list_components`, `get_component`, `get_install_command`, `list_themes` and `get_theme` answered "The registry's catalog.json isn't valid" once the registry added the Effects category. The catalogue is now read entry by entry: a category or a field added after a release is accepted, and one entry a release can't read never hides the others.
+- Ships the SwipeUI design skill 0.6.1. New through `get_skill`: `header` (one minimal glass header on every app screen, built with the free Header search), `seasons` (with the falling snow chosen screen by screen), `effects`, and the Habit tracker and Stocks kit recipes (`kit-habit`, `kit-stocks`).
+- The connect-time instructions and the `build-screen` prompt carry the header rule: a glass circle button at the start, the title centred, one glass circle button at the end, and nothing else at the top of a screen.
+- The MCP Registry listing also names the hosted server, `https://swipeui.app/api/mcp`, for clients that connect by URL.
+
 ## 0.1.0
 
 First release.

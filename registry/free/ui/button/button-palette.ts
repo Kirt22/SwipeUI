@@ -1,4 +1,4 @@
-// swipeui:button@2.4.1
+// swipeui:button@2.5.0
 /**
  * Light that sits on a button's material rather than a UI colour, so it stays the same in every
  * theme. Pass a partial `palette` to `Button` to change it.

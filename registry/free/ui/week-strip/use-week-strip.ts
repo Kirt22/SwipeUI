@@ -1,8 +1,15 @@
-// swipeui:week-strip@2.0.1
+// swipeui:week-strip@2.1.0
 import { useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
+import type { AccessibilityActionEvent } from 'react-native';
 import { useControllableState } from '@/components/swipeui/hooks/use-controllable-state';
-import { addDays, isDayAllowed, isSameDay, startOfDay } from '@/components/swipeui/lib/date-utils';
+import {
+  addDays,
+  dayKey,
+  isDayAllowed,
+  isSameDay,
+  startOfDay,
+} from '@/components/swipeui/lib/date-utils';
 import {
   useItemFrames,
   useRovingKeys,
@@ -25,12 +32,27 @@ export function useWeekStrip(props: WeekStripProps) {
       props.weekStartsOn === 'locale'
         ? localeWeekStart(props.locale)
         : (props.weekStartsOn ?? props.firstDayOfWeek ?? 1);
-  const start = addDays(selected, -((selected.getDay() - first + 7) % 7));
+  const weekOf = (date: Date) => addDays(date, -((date.getDay() - first + 7) % 7));
+  // With `selectOnPage` off the strip browses: the week in view is its own state, and only a
+  // new selected day in another week brings that week into view.
+  const browse = props.selectOnPage === false;
+  const [browsed, setBrowsed] = useState(() => weekOf(selected));
+  const [shownFor, setShownFor] = useState(() => dayKey(selected));
+  if (browse && dayKey(selected) !== shownFor) {
+    setShownFor(dayKey(selected));
+    if (!isSameDay(weekOf(selected), browsed)) setBrowsed(weekOf(selected));
+  }
+  const start = browse ? browsed : weekOf(selected);
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
   const messages = useMemo(() => ({ ...CALENDAR_MESSAGES, ...props.messages }), [props.messages]);
   const formats = useMemo(() => calendarFormats(props.locale, messages), [messages, props.locale]);
   const allowed = (date: Date) =>
     !props.disabled && isDayAllowed(date, props.minDate, props.maxDate, props.isDateDisabled);
+  /** Whether the week `weeks` away can be shown: one of its days for a browsing strip. */
+  const canPage = (weeks: number) =>
+    browse
+      ? Array.from({ length: 7 }, (_, i) => addDays(start, weeks * 7 + i)).some(allowed)
+      : allowed(addDays(selected, weeks * 7));
   const feedback = useSelectionHaptics(props.haptics),
     refs = useRef(new Map<number, { focus: () => void }>());
   const pick = (date: Date) => {
@@ -50,11 +72,17 @@ export function useWeekStrip(props: WeekStripProps) {
   const pageIndex = Math.floor(
     Date.UTC(start.getFullYear(), start.getMonth(), start.getDate()) / 604800000,
   );
+  const browseTo = (weeks: number) => {
+    const next = addDays(start, weeks * 7);
+    setBrowsed(next);
+    props.onWeekChange?.(next);
+    AccessibilityInfo.announceForAccessibility(formats.title(next));
+  };
   const pager = useWeekGesture({
     index: pageIndex,
     width,
-    onIndexChange: (next) => move((next - pageIndex) * 7),
-    canShow: (next) => allowed(addDays(selected, (next - pageIndex) * 7)),
+    onIndexChange: (next) => (browse ? browseTo(next - pageIndex) : move((next - pageIndex) * 7)),
+    canShow: (next) => canPage(next - pageIndex),
     disabled: props.disabled,
     motion: props.motion,
     testID: props.testID,
@@ -86,6 +114,19 @@ export function useWeekStrip(props: WeekStripProps) {
     allowed,
     pick,
     move: (days: number) => pager.go(days / 7),
+    canPage,
+    browse,
+    /** Each day's week paging for screen readers, when the header's buttons are hidden. */
+    weekActions: {
+      accessibilityActions: [
+        { name: 'previousWeek', label: 'Previous week' },
+        { name: 'nextWeek', label: 'Next week' },
+      ],
+      onAccessibilityAction: (event: AccessibilityActionEvent) => {
+        if (event.nativeEvent.actionName === 'previousWeek') pager.go(-1);
+        if (event.nativeEvent.actionName === 'nextWeek') pager.go(1);
+      },
+    },
     gesture: pager.gesture,
     pager,
     pageIndex,

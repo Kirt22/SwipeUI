@@ -1,4 +1,4 @@
-// swipeui:list-section@2.3.0
+// swipeui:list-section@2.4.0
 import { Children } from 'react';
 import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
 import { useMotion } from '@/components/swipeui/lib/motion';
@@ -8,7 +8,7 @@ import { View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Text } from '@/components/swipeui/ui/text';
 import { cn } from '@/components/swipeui/lib/cn';
-import { useThemeSurface } from '@/components/swipeui/lib/theme';
+import { useThemeDecoration, useThemeSurface } from '@/components/swipeui/lib/theme';
 export type ListSectionProps = {
   /** Fade newly added rows in. @default false */ animateEntrance?: boolean;
   /** Animate group resizing and row reflow. @default false */ animateLayout?: boolean;
@@ -27,6 +27,11 @@ export type ListSectionProps = {
    */
   separatorInsetStart?: number;
   /** Optional independent action beside the section heading. */ headerAction?: ReactNode;
+  /**
+   * Wear the active season's decoration on the group's surface. Draws nothing unless a season is
+   * on, and a plain section has no surface to carry it. @default true
+   */
+  seasonal?: boolean;
   /** Root classes. */ className?: string;
   /** Root layout escape hatch. */ style?: StyleProp<ViewStyle>;
   /** Root identifier. */ testID?: string;
@@ -45,6 +50,7 @@ export function ListSection({
   separatorInset = 16,
   separatorInsetStart,
   headerAction,
+  seasonal = true,
   className,
   style,
   testID,
@@ -61,6 +67,11 @@ export function ListSection({
     treatment === 'filled' ? 'group' : 'card',
     'rounded-card',
     treatment === 'raised' || treatment === 'filled',
+  );
+  const decoration = useThemeDecoration(
+    'group',
+    'rounded-card',
+    seasonal && (treatment === 'raised' || treatment === 'filled'),
   );
   const rows = Children.toArray(children);
   return (
@@ -113,6 +124,7 @@ export function ListSection({
             </Animated.View>
           ))}
         </Animated.View>
+        {decoration}
       </View>
       {footer ? (
         <Text variant="caption-1" className="px-4 text-muted-foreground">

@@ -1,7 +1,8 @@
-// swipeui:tab-bar-basic@1.2.0
+// swipeui:tab-bar-basic@1.3.0
 import { View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { cn } from '@/components/swipeui/lib/cn';
+import { useThemeDecoration } from '@/components/swipeui/lib/theme';
 import { TabBarTab } from '@/components/swipeui/tab-bar/tab-bar-tab';
 import { useTabBar, useTabColors } from '@/components/swipeui/tab-bar/use-tab-bar';
 import type { TabBarMessages, TabBarProps } from '@/components/swipeui/tab-bar/use-tab-bar';
@@ -34,6 +35,12 @@ export type TabBarBasicProps = TabBarProps & {
   hideOnKeyboard?: boolean;
   /** Replaces the built-in spoken wording, such as "Inbox, 3 new". */
   messages?: TabBarMessages;
+  /**
+   * Wear the active season's decoration along the bar's top edge. Draws nothing unless a season
+   * is on.
+   * @default true
+   */
+  seasonal?: boolean;
   /** Classes merged over the bar. */
   className?: string;
   /** Style escape hatch for the bar. */
@@ -58,6 +65,7 @@ export function TabBarBasic({
   haptics = true,
   hideOnKeyboard = true,
   messages,
+  seasonal = true,
   className,
   style,
   testID,
@@ -70,6 +78,7 @@ export function TabBarBasic({
     messages,
   });
   const colors = useTabColors();
+  const decoration = useThemeDecoration('navigation', 'rounded-none', seasonal);
   if (hidden) return null;
 
   return (
@@ -98,6 +107,7 @@ export function TabBarBasic({
           testID={testID}
         />
       ))}
+      {decoration}
     </View>
   );
 }

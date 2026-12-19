@@ -1,4 +1,4 @@
-// swipeui:fab@2.0.4
+// swipeui:fab@2.1.0
 import { useAnimatedScrollHandler, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';

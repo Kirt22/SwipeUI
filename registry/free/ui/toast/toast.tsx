@@ -1,5 +1,5 @@
-// swipeui:toast@5.1.3
-import { ThemeMaterialScope, useThemeSurface } from '@/components/swipeui/lib/theme';
+// swipeui:toast@5.2.0
+import { ThemeMaterialScope, useThemeDecoration, useThemeSurface } from '@/components/swipeui/lib/theme';
 import { OverlayPortal } from '@/components/swipeui/lib/overlay-host';
 import {
   createContext,
@@ -58,6 +58,11 @@ export type ToastMessage = FeedbackContent & {
   detailMessages?: { more: string; less: string };
   /** Exit direction, independently of the safe-area placement. @default 'fade' */
   exitDirection?: 'fade' | 'up';
+  /**
+   * Wear the active season's decoration. Draws nothing unless a season is on.
+   * @default true
+   */
+  seasonal?: boolean;
   /** Show a close control; pills offer an accessibility dismiss action. @default true for cards */
   showDismiss?: boolean;
   /** Leading status symbol; null hides it. @default a symbol matching tone */
@@ -231,6 +236,7 @@ export function Toast({
   announce = true,
   haptics = true,
   motion: override,
+  seasonal = true,
   className,
   style,
   testID,
@@ -256,6 +262,13 @@ export function Toast({
     true,
     appearance === 'pill' ? undefined : glassTone,
     'wash',
+  );
+  // `sm` tells the look there is no close control at the end, so an accent may sit nearer it.
+  const decoration = useThemeDecoration(
+    'feedback',
+    appearance === 'pill' ? 'rounded-full' : 'rounded-card',
+    seasonal,
+    { size: showDismiss ? 'md' : 'sm' },
   );
   const announced = useRef(false);
   const longPressed = useRef(false);
@@ -485,6 +498,7 @@ export function Toast({
             </Pressable>
           ) : null}
         </View>
+        {decoration}
       </Animated.View>
     </GestureDetector>
   );
@@ -625,7 +639,8 @@ export function ToastHost({
         style={{ [placement]: insets[placement] + 16 + offset }}
         testID={testID}
       >
-        <ScrollView showsVerticalScrollIndicator={false}
+        <ScrollView
+          showsVerticalScrollIndicator={false}
           testID={testID ? `${testID}-viewport` : undefined}
           scrollEnabled={scrollable}
           style={{

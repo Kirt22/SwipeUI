@@ -1,4 +1,4 @@
-// swipeui:switch@2.1.0
+// swipeui:switch@2.2.0
 import type { ReactNode } from 'react';
 import { I18nManager, Platform, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
@@ -19,7 +19,7 @@ import { IconMorph } from '@/components/swipeui/ui/icon-morph';
 import type { IconMorphName } from '@/components/swipeui/ui/icon-morph';
 import { ButtonSpinner } from '@/components/swipeui/ui/button-spinner';
 import { useSwitch } from '@/components/swipeui/ui/use-switch';
-import { useThemeSurface } from '@/components/swipeui/lib/theme';
+import { useThemeDecoration, useThemeSurface } from '@/components/swipeui/lib/theme';
 export type SwitchProps = {
   /** Spoken name, overriding label. */ accessibilityLabel?: string;
   /** Supporting spoken setting description. */ accessibilityHint?: string;
@@ -43,6 +43,7 @@ export type SwitchProps = {
   /** Per-event feedback. @default true */ haptics?:
     boolean | (SelectionHaptics & { error?: boolean });
   /** Local toggle and drag feel. @default app feel */ motion?: MotionOverride;
+  /** Wear the active season's decoration. Draws nothing unless a season is on. @default true */ seasonal?: boolean;
   /** Translate built-in error feedback. @default English */ messages?: {
     error?: string;
   };
@@ -65,6 +66,7 @@ export function Switch(props: SwitchProps) {
     thumbIcon,
     trackLabels = false,
     motion,
+    seasonal = true,
     className,
     style,
     testID,
@@ -77,6 +79,7 @@ export function Switch(props: SwitchProps) {
   const control = useSwitch(props, geometry.width - geometry.thumb - 4);
   // Clear glass over the track's own fill, so on and off keep their colours.
   const glass = useThemeSurface('action', 'rounded-full', !disabled, undefined, 'over-fill');
+  const decoration = useThemeDecoration('pill', 'rounded-full', seasonal, { size });
   const keyboard =
     Platform.OS === 'web'
       ? ({
@@ -173,6 +176,7 @@ export function Switch(props: SwitchProps) {
               icon={thumbIcon}
               testID={testID ? `${testID}-thumb` : undefined}
             />
+            {decoration}
           </View>
         </View>
       </GestureDetector>

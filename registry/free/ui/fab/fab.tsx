@@ -1,4 +1,4 @@
-// swipeui:fab@2.0.4
+// swipeui:fab@2.1.0
 import { useState } from 'react';
 import { I18nManager, View, useWindowDimensions } from 'react-native';
 import { textScale } from '@/components/swipeui/lib/tokens';
@@ -37,6 +37,11 @@ export type FabProps = Omit<ButtonProps, 'children' | 'leadingIcon' | 'trailingI
   edgeOffset?: number;
   /** Extra bottom clearance in points for a keyboard or navigation bar. @default 0 */
   bottomOffset?: number;
+  /**
+   * Wear the active season's decoration. Draws nothing unless a season is on.
+   * @default true
+   */
+  seasonal?: boolean;
 };
 function FoldingLabel({
   label,

@@ -1,4 +1,4 @@
-// swipeui:theme@2.0.0
+// swipeui:theme@2.1.0
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
 import { Platform, useColorScheme } from 'react-native';
@@ -102,6 +102,57 @@ export function useThemeSurface(
   return treatment
     ? renderSurface(role, radiusClass, tone, treatment)
     : renderSurface(role, radiusClass, tone);
+}
+
+/** A component part that a season may dress: a surface role, a pill-shaped control or a meter's fill. */
+export type ThemeDecorationRole = ThemeSurfaceRole | 'pill' | 'meter';
+export type ThemeDecorationOptions = {
+  /** The component's size step, for art that scales with it. */
+  size?: 'sm' | 'md' | 'lg';
+  /** The semantic tone the component shows. */
+  tone?: ThemeSurfaceTone;
+};
+/** Returns a layer for the component to draw last inside its own frame, or nothing. */
+export type ThemeDecorationRenderer = (
+  role: ThemeDecorationRole,
+  radiusClass: string,
+  options?: ThemeDecorationOptions,
+) => ReactElement | null;
+
+const DecorationContext = createContext<ThemeDecorationRenderer | null>(null);
+
+/** Sets a subtree's decoration renderer; `null` clears it and leaving it out keeps the parent's. */
+export function ThemeDecorationScope({
+  renderDecoration,
+  children,
+}: {
+  renderDecoration?: ThemeDecorationRenderer | null;
+  children: ReactNode;
+}) {
+  const parent = useContext(DecorationContext);
+  return (
+    <DecorationContext.Provider value={renderDecoration === undefined ? parent : renderDecoration}>
+      {children}
+    </DecorationContext.Provider>
+  );
+}
+
+/**
+ * A decorative layer for this component, when a scope above supplies one; otherwise nothing, so a
+ * component without a scope renders exactly as before. Unlike a surface it never replaces the
+ * fill: the component keeps its own background, foreground and interaction.
+ */
+export function useThemeDecoration(
+  role: ThemeDecorationRole,
+  radiusClass: string,
+  enabled = true,
+  options?: ThemeDecorationOptions,
+) {
+  const renderDecoration = useContext(DecorationContext);
+  if (!enabled || !renderDecoration) return null;
+  return options
+    ? renderDecoration(role, radiusClass, options)
+    : renderDecoration(role, radiusClass);
 }
 
 /** The CLI records the base name in CSS; a file without one is treated as the Ink default. */

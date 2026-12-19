@@ -55,6 +55,8 @@ export const UNLISTED_ITEMS: ReadonlySet<string> = new Set([
   'music-core',
   'social-core',
   'settings-core',
+  'habit-core',
+  'stocks-core',
 ]);
 
 /**

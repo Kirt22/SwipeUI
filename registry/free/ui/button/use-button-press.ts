@@ -1,4 +1,4 @@
-// swipeui:button@2.4.1
+// swipeui:button@2.5.0
 import { useCallback } from 'react';
 import { I18nManager } from 'react-native';
 import { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';

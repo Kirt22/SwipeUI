@@ -7,7 +7,7 @@ import { createRegistryAccess } from '../core/registry.ts';
 import type { ToolResult } from '../core/results.ts';
 import { defaultSkillsRoot } from '../core/skill-files.ts';
 import type { ServerContext, ToolDefinition } from '../core/tool.ts';
-import { SITE, fixtureApp, fixtureFetch } from '../test/fixtures.ts';
+import { SITE, fixtureApp, fixtureFetch, richCatalogue } from '../test/fixtures.ts';
 import { auditScreen } from './audit-screen.ts';
 import { getComponent } from './get-component.ts';
 import { getInstallCommand } from './get-install-command.ts';
@@ -68,6 +68,31 @@ describe('list_components', () => {
     expect(result.text).toMatch(/## Actions/);
     expect(result.text).toContain('- switch (free, component)');
     expect(result.text).not.toContain('- pressable');
+  });
+
+  it('still answers when the registry is newer than this release', async () => {
+    // What a later registry may serve: a category added since, a field added since, and an
+    // entry this release can't read at all.
+    const later = {
+      ...richCatalogue,
+      items: richCatalogue.items.flatMap((item) =>
+        item.name === 'switch'
+          ? [
+              { ...item, badge: 'new', meta: { ...item.meta, category: 'Wearables' } },
+              { ...item, name: 'later-item', tier: 'team' },
+            ]
+          : [item],
+      ),
+    };
+    const registry = createRegistryAccess({
+      env: { SWIPEUI_REGISTRY_URL: SITE },
+      fetch: async () => new Response(JSON.stringify(later)),
+    });
+    const result = await run(listComponents, {}, { ...context(), registry });
+    expect(result.isError).toBeUndefined();
+    expect(result.text).toMatch(/## Wearables\n- switch \(free, component\)/);
+    expect(result.text).not.toContain('later-item');
+    expect(result.text).not.toContain('badge');
   });
 
   it('lists the categories when a filter matches nothing', async () => {

@@ -1,4 +1,4 @@
-// swipeui:week-strip@2.0.1
+// swipeui:week-strip@2.1.0
 import { I18nManager, Platform, View } from 'react-native';
 import type { ReactNode } from 'react';
 import type { SharedValue } from 'react-native-reanimated';
@@ -34,6 +34,23 @@ export type WeekStripProps = {
   markers?: (date: Date) => readonly CalendarMarkerTone[] | undefined;
   /** Show Today when its week is off-screen. @default true */
   showTodayPill?: boolean;
+  /**
+   * Paging to another week selects its same weekday. Turn it off to browse instead: a swipe or the
+   * week buttons only change the week in view, the selected day and `onValueChange` stay put, and
+   * the selected day's box shows only in its own week. A new `value` in another week still brings
+   * that week into view.
+   * @default true
+   */
+  selectOnPage?: boolean;
+  /** The first day of the week in view, when a swipe or a week button pages while `selectOnPage` is off. */
+  onWeekChange?: (weekStart: Date) => void;
+  /**
+   * The week's title and the previous and next week buttons above the days. Turn it off for just
+   * the days: a swipe pages, and screen readers page with each day's Previous week and Next week
+   * actions.
+   * @default true
+   */
+  showHeader?: boolean;
   /** Custom blocked-day rule. */
   isDateDisabled?: (date: Date) => boolean;
   /** Localized calendar labels. */
@@ -63,32 +80,34 @@ export function WeekStrip(props: WeekStripProps) {
   return (
     <GestureDetector gesture={c.gesture}>
       <View className={cn('gap-4', props.className)} style={props.style} testID={props.testID}>
-        <View className="flex-row items-center justify-between">
-          <Button
-            variant="ghost"
-            accessibilityLabel="Previous week"
-            disabled={!c.allowed(addDays(c.selected, -7))}
-            onPress={() => c.move(-7)}
-            haptics={false}
-          >
-            {I18nManager.isRTL ? '›' : '‹'}
-          </Button>
-          <SlotText
-            text={c.formats.title(c.selected)}
-            wrap={false}
-            motion={props.motion}
-            textClassName="text-subheadline font-semibold text-foreground"
-          />
-          <Button
-            variant="ghost"
-            accessibilityLabel="Next week"
-            disabled={!c.allowed(addDays(c.selected, 7))}
-            onPress={() => c.move(7)}
-            haptics={false}
-          >
-            {I18nManager.isRTL ? '‹' : '›'}
-          </Button>
-        </View>
+        {props.showHeader !== false ? (
+          <View className="flex-row items-center justify-between">
+            <Button
+              variant="ghost"
+              accessibilityLabel="Previous week"
+              disabled={!c.canPage(-1)}
+              onPress={() => c.move(-7)}
+              haptics={false}
+            >
+              {I18nManager.isRTL ? '›' : '‹'}
+            </Button>
+            <SlotText
+              text={c.formats.title(c.browse ? c.start : c.selected)}
+              wrap={false}
+              motion={props.motion}
+              textClassName="text-subheadline font-semibold text-foreground"
+            />
+            <Button
+              variant="ghost"
+              accessibilityLabel="Next week"
+              disabled={!c.canPage(1)}
+              onPress={() => c.move(7)}
+              haptics={false}
+            >
+              {I18nManager.isRTL ? '‹' : '›'}
+            </Button>
+          </View>
+        ) : null}
         <View
           className="overflow-hidden"
           style={{ direction: 'ltr' }}
@@ -113,7 +132,11 @@ export function WeekStrip(props: WeekStripProps) {
                   className="relative flex-1 flex-row"
                   style={{ direction: I18nManager.isRTL ? 'rtl' : 'ltr' }}
                 >
-                  {current ? (
+                  {c.browse ? (
+                    <BrowseBox
+                      frame={c.frames.frames[days.findIndex((d) => isSameDay(d, c.selected))]}
+                    />
+                  ) : current ? (
                     <View
                       pointerEvents="none"
                       className="absolute inset-0"
@@ -147,6 +170,7 @@ export function WeekStrip(props: WeekStripProps) {
                             selected,
                             disabled: !c.allowed(date),
                           }}
+                          {...(props.showHeader === false ? c.weekActions : null)}
                           disabled={!c.allowed(date)}
                           haptics={false}
                           tabIndex={Platform.OS === 'web' ? c.keys.tabIndex(i) : undefined}
@@ -211,6 +235,23 @@ export function WeekStrip(props: WeekStripProps) {
         ) : null}
       </View>
     </GestureDetector>
+  );
+}
+
+/**
+ * A browsing strip's box: drawn in whichever week holds the selected day, so it slides with that
+ * week and is simply absent from the others. The days share one layout, so the measured frames
+ * of the week in view place it in any week.
+ */
+function BrowseBox({ frame }: { frame?: { x: number; y: number; width: number; height: number } }) {
+  if (!frame) return null;
+  return (
+    <View pointerEvents="none" className="absolute inset-0" style={{ direction: 'ltr' }}>
+      <View
+        className="absolute rounded-control bg-primary/12"
+        style={{ left: frame.x, top: frame.y, width: frame.width, height: frame.height }}
+      />
+    </View>
   );
 }
 

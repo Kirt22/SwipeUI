@@ -1,4 +1,4 @@
-// swipeui:field@2.5.0
+// swipeui:field@2.6.0
 import { cva } from 'class-variance-authority';
 import { useCSSVariable } from 'uniwind';
 import { cn } from '@/components/swipeui/lib/cn';

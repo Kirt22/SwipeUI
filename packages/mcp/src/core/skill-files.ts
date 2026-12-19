@@ -3,6 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLOCK_FAMILIES } from '@repo/registry-core';
 
+import { echoSkillRequest, normaliseSkillRequest } from './skill-names.ts';
+import type { SkillSnapshot } from './skill-snapshot.ts';
+
 export type SkillFile = { path: string; summary: string };
 
 /**
@@ -45,10 +48,25 @@ const DESIGN_FILES = {
     path: 'references/house-style.md',
     summary: 'SwipeUI defaults and presets, for when the project has no opinion',
   },
+  header: {
+    path: 'references/header.md',
+    summary:
+      'The app header: one minimal glass header on every screen, and how to build it with Header search',
+  },
   palettes: {
     path: 'references/palettes.md',
     summary:
       "Starting an app's colours from a SwipeUI palette: where its colour lines are and how to apply them",
+  },
+  seasons: {
+    path: 'references/seasons.md',
+    summary:
+      'A seasonal look over any preset: turning it on, the seasonal prop and where to hold it back',
+  },
+  effects: {
+    path: 'references/effects.md',
+    summary:
+      'Confetti and snowfall over a screen: one effect per moment, how to fire it and what it costs',
   },
   profile: {
     path: 'references/profile.md',
@@ -191,8 +209,6 @@ export const SKILL_NAMES = Object.keys(SKILLS) as SkillName[];
 /** Files every installed skill carries that are not instructions (never served, always packaged). */
 export const SKILL_EXTRA_FILES = ['LICENSE'] as const;
 
-const MAX_REQUEST_LENGTH = 64;
-
 /**
  * Where the skills are: the folder holding `swipeui-design/` and
  * `swipeui-architecture/`. A built package carries its own copies in
@@ -273,14 +289,8 @@ export function resolveSkillFileName(
   skill: SkillName = 'design',
   root: string = skillRootOf(skill),
 ): string | undefined {
-  if (request === undefined) return 'skill';
-  if (request.length > MAX_REQUEST_LENGTH) return undefined;
-  let name = request.trim().toLowerCase();
-  if (name === '') return 'skill';
-  for (const prefix of ['references/', 'examples/'])
-    if (name.startsWith(prefix)) name = name.slice(prefix.length);
-  if (name.endsWith('.md')) name = name.slice(0, -'.md'.length);
-  if (!/^[a-z]+(-[a-z]+)*$/.test(name)) return undefined;
+  const name = normaliseSkillRequest(request);
+  if (name === undefined) return undefined;
   const table = skillTable(skill, root);
   if (Object.hasOwn(table, name)) return name;
   const aliases = SKILLS[skill].aliases;
@@ -327,9 +337,7 @@ export function getSkillFile(
   const name = resolveSkillFileName(request, skill, root);
   const entry = name ? table[name] : undefined;
   if (!name || !entry) {
-    // Echo a bounded, single-line version of what was asked for, never a path we tried.
-    const requested = (request ?? '').slice(0, MAX_REQUEST_LENGTH).replace(/[^\x20-\x7e]/g, '?');
-    return { ok: false, requested, available: Object.keys(table) };
+    return { ok: false, requested: echoSkillRequest(request), available: Object.keys(table) };
   }
   return {
     ok: true,
@@ -373,4 +381,27 @@ export function packageSkills(sourceSkillsRoot: string, outSkillsRoot: string) {
       packageSkill(skillRootOf(skill, sourceSkillsRoot), skillRootOf(skill, outSkillsRoot), skill),
     ]),
   ) as Record<SkillName, string[]>;
+}
+
+/**
+ * Both skills' allowlisted files with their contents, for a server with no disk to read: the
+ * hosted endpoint reads this at build time. Nothing outside the allowlist is included.
+ */
+export function buildSkillSnapshot(skillsRoot: string = defaultSkillsRoot()): SkillSnapshot {
+  const entry = (skill: SkillName) => {
+    const root = skillRootOf(skill, skillsRoot);
+    const files = Object.fromEntries(
+      Object.entries(skillTable(skill, root)).map(([name, file]) => [
+        name,
+        { path: file.path, summary: file.summary, content: readAllowlisted(root, file.path) },
+      ]),
+    );
+    return {
+      folder: SKILLS[skill].folder,
+      version: readSkillVersion(root),
+      aliases: { ...SKILLS[skill].aliases },
+      files,
+    };
+  };
+  return { design: entry('design'), architecture: entry('architecture') };
 }

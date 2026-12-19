@@ -74,6 +74,7 @@ Decide these before building, not after:
 
 ## Screen structure
 
+- **One glass header for every app screen.** Header search (`header-search`): a glass circle button at the start (back, or close on a flow's first screen), the title centred, a glass circle button at the end (the screen's one top action). Never give a screen its own top block, such as a date over a large title; that goes in the header's centre. It keeps the top of the app minimal ([header.md](header.md)).
 - The screen root owns safe-area padding; components inside don't add it again.
 - Scroll the content, pin the primary action when the task needs it reachable.
 - Lists: one row style per list, consistent leading and trailing slots, separators or spacing but not both.

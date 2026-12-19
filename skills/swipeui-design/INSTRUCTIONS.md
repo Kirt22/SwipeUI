@@ -7,6 +7,7 @@ Paste this into `AGENTS.md`, `CLAUDE.md` or your editor's rules file. It is the 
 - Use tokens from the project's theme file. No raw colours, and no spacing or radii off the scale.
 - SwipeUI first: use an installed SwipeUI component, else add one with `npx @swipeui/cli add <item>`. Configure it through its props and tokens, edit its installed source if props aren't enough, and write new UI only when no item does the job.
 - Never invent components, props, variants or tokens. Read the item's page or its installed source first.
+- Give every app screen the same minimal header, unless the project already has its own: SwipeUI's `header-search` with a glass circle button at the start (back or close), the title centred and one glass circle button at the end. No extra top block, no row of icons.
 - Confirm with the right weight: a risky choice with a safer alternative (Delete, where Archive would also do) asks in a minimal bottom sheet offering both; a simple yes or no, such as Sign out, uses a compact dialog. Give a row a subtitle only when its title alone can't say what it does.
 - Buttons say what they do ("Save changes", not "Submit"), errors say what happened and what to do next, and nothing on screen is template filler.
 - Cover loading, empty, error and disabled states. Keep touch targets at 44pt or more and give every control a label.

@@ -35,7 +35,7 @@ describe('listing', () => {
       expect(isListed(name)).toBe(false);
       expect(isListed({ name })).toBe(false);
     }
-    expect(UNLISTED_ITEMS.size).toBe(45);
+    expect(UNLISTED_ITEMS.size).toBe(47);
   });
   it('keeps kit libraries out of browsing; buyers get them through their screens', () => {
     expect(isListed('screen-core')).toBe(false);

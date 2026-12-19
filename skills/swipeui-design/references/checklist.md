@@ -38,6 +38,7 @@ These need eyes. Say what you see, why it matters and what you would change; mar
 - **Fit:** longest label, largest number, smallest phone (320pt), largest text size. Does anything clip, break a word in the middle, turn into a pill or jump?
 - **States:** step through loading, empty, error, disabled and success. Is each one designed, and shown where it happens?
 - **Motion:** does each animation explain a change? Is anything moving just to move?
+- **Header:** does the screen wear the app's one header (back or close at the start, the title centred, one action at the end), with nothing else at the top? ([header.md](header.md))
 - **Belonging:** next to an existing screen in this app, does the new one look like the same product?
 - **Template:** would this screen come out the same for any other app? Rework any region that is a default rather than a choice ([composition.md](composition.md#template-tells)).
 - **Words:** does every button say what it does, every error what to do next and every empty state how to fill it? ([writing.md](writing.md))

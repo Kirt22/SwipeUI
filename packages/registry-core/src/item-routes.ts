@@ -24,6 +24,7 @@ export const BLOCK_FAMILIES = [
   'video',
   'food',
   'fitness',
+  'habit',
   'stocks',
   'energy',
 ] as const;
@@ -52,6 +53,7 @@ export function isScreenBlock(item: RoutableItem): boolean {
 const GUIDE_SECTIONS: Readonly<Record<string, string>> = {
   'glass-theme': '/docs/guides/liquid-glass#glass-across-a-screen',
   'glass-theme-cards': '/docs/guides/liquid-glass#glass-for-cards',
+  season: '/docs/theming#seasons',
 };
 
 /**

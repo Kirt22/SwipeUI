@@ -1,6 +1,6 @@
 # Catalogue
 
-Every listed SwipeUI item (211), by category, with the job it does. Free items come first in each category. Use it to find the item for a job, then read the item before using it: its page, `get_component` on the MCP server, or its installed source. Install with `npx @swipeui/cli add <item>`; themes with `npx @swipeui/cli theme add <preset>`.
+Every listed SwipeUI item (223), by category, with the job it does. Free items come first in each category. Use it to find the item for a job, then read the item before using it: its page, `get_component` on the MCP server, or its installed source. Install with `npx @swipeui/cli add <item>`; themes with `npx @swipeui/cli theme add <preset>`.
 
 This chapter is generated from the items themselves; it is rebuilt with every release.
 
@@ -9,10 +9,12 @@ This chapter is generated from the items themselves; it is rebuilt with every re
 - `chart-core` (Free, helper): Measured chart geometry, readonly data, formatting, SVG motion and accessible value selection.
 - `cn` (Free, helper): Merge a component default with caller-supplied Tailwind classes.
 - `date-utils` (Free, helper): Share local calendar-day arithmetic across date and range pickers.
+- `effects-core` (Free, helper): Building your own full-screen effect that should pace, pause and respect Reduce Motion like Confetti and…
 - `feedback-core` (Free, helper): Share semantic notices and original glyphs across feedback components.
 - `motion` (Free, helper): Set one motion feel for an app or choose a role inside an animated item.
 - `overlay-host` (Free, helper): Shared modal compositor with scoped hosts, exit retention, topmost dismissal and focus restoration.
 - `responsive-layout` (Free, helper): Measure available container width for adaptive compositions.
+- `season` (Free, helper): Dress an app for a season without changing its preset, colours or layout.
 - `selection-core` (Free, helper): Building a list, chip, segment, toggle, radio, slider or calendar that should feel like the rest…
 - `text-segments` (Free, helper): Share conservative motion segmentation across text effects.
 - `theme` (Free, helper): Coordinate app appearance and preset behavior, or render a scoped preview.
@@ -155,6 +157,15 @@ This chapter is generated from the items themselves; it is rebuilt with every re
 - `text-shimmer` (Free): Status text while something works, such as "Thinking…" in an AI chat or "Generating preview".
 - `gradient-text` (Pro): Give one word weight: a plan name, a hero word or an upgrade prompt.
 
+## Effects
+
+- `confetti` (Free): A moment worth celebrating: a goal reached, a streak kept, a first order placed.
+- `snowfall` (Free): A winter or holiday mood over a hero, a greeting or a seasonal screen.
+- `emoji-rain` (Pro): A message or moment with a feeling of its own: a birthday wish, a thank-you, a…
+- `fireworks` (Pro): The biggest moments: a new year, a level or milestone reached, a launch.
+- `season-transition` (Pro): Turning a seasonal look on or off: the screen goes under snow and comes back wearing…
+- `sparkles` (Pro): One thing on a screen that is special: an upgrade button, a premium plan, a new…
+
 ## Cards
 
 - `card-stack` (Free): Swipe-to-decide flows: matching, triaging a reading list or reviewing flashcards one at a time.
@@ -251,6 +262,8 @@ This chapter is generated from the items themselves; it is rebuilt with every re
 - `chat-contact` (Pro, screen): A contact profile with shared media, links, documents and conversation preferences.
 - `chat-conversation` (Pro, screen): A message thread with replies, attachments, reactions, delivery receipts and voice-note controls.
 - `chat-inbox` (Pro, screen): A searchable conversation list with pinned and archived chats, unread counts and reversible actions.
+- `habit-detail` (Pro, screen): The page a habit opens to from Today: how it is going (streaks and the last…
+- `habit-today` (Pro, screen): The home of a habit tracker: the day's habits with a ring that fills as they…
 - `music-album` (Pro, screen): Show an album, single, EP or playlist the listener opened from the home, a menu or…
 - `music-home` (Pro, screen): The home tab of a music app: mood chips that filter the feed, the listener's pinned…
 - `music-player` (Pro, screen): Give a music app one player for every screen: MusicPlayerLayer docks a mini player above the…
@@ -259,3 +272,5 @@ This chapter is generated from the items themselves; it is rebuilt with every re
 - `social-profile` (Pro, screen): Your own profile as a tab: + to create, the account switcher on your username, ☰…
 - `social-reels` (Pro, screen): A full-screen feed of short vertical videos that people swipe through, with likes, comments and sharing.
 - `social-stories` (Pro, screen): Full-screen stories from a story rail: timed photo and video segments, a reply bar and a…
+- `stocks-detail` (Pro, screen): The page a watchlist row or a search result opens: one symbol's price, chart, stats and…
+- `stocks-watchlist` (Pro, screen): The home of an investing or trading app: the account's value, its chart and the symbols…

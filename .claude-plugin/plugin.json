@@ -1,0 +1,20 @@
+{
+  "name": "swipeui",
+  "version": "0.1.0",
+  "description": "Build React Native and Expo screens from SwipeUI components: the read-only SwipeUI MCP server and the SwipeUI design and architecture skills.",
+  "author": {
+    "name": "SwipeUI",
+    "email": "support@swipeui.app",
+    "url": "https://swipeui.app"
+  },
+  "homepage": "https://swipeui.app/docs/ai",
+  "repository": "https://github.com/Kirt22/SwipeUI",
+  "license": "MIT",
+  "keywords": ["react-native", "expo", "mcp", "skills", "design", "swipeui"],
+  "mcpServers": {
+    "swipeui": {
+      "command": "npx",
+      "args": ["-y", "@swipeui/mcp"]
+    }
+  }
+}

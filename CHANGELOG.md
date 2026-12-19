@@ -2,6 +2,36 @@
 
 What changed in each update of this repository, newest first. Every component's page on [swipeui.app](https://swipeui.app/components) has its full history.
 
+## 2026-12-19
+
+**New**
+
+- [Confetti](https://swipeui.app/components/confetti) 1.0.0: A burst of paper confetti in your theme's colours, from the top, the bottom or both corners.
+- [Effects core](https://swipeui.app/docs/hooks#effects-core) 1.0.0: Seeded randomness, a one-shot or looping effect clock, measured layout, dot fields and theme tones for full-screen effects.
+- [Season](https://swipeui.app/docs/theming#seasons) 1.4.0: A seasonal look worn over any preset: snow on buttons and cards, candy-cane borders on pills, holly and a bell, and snow falling over the app, with the theme underneath untouched.
+- [Snowfall](https://swipeui.app/components/snowfall) 1.0.0: Soft snow at six depths over any screen, with wind, three intensities and a light and dark palette.
+
+**Updated**
+
+- [Badge](https://swipeui.app/components/badge) 3.1.0 → 3.2.0
+- [Button](https://swipeui.app/components/button) 2.4.1 → 2.5.0
+- [Chip](https://swipeui.app/components/chip) 2.0.0 → 2.1.0
+- [Floating action button](https://swipeui.app/components/fab) 2.0.4 → 2.1.0
+- [Field](https://swipeui.app/components/field) 2.5.0 → 2.6.0
+- [Header search](https://swipeui.app/components/header-search) 2.2.0 → 2.4.1
+- [List section](https://swipeui.app/components/list-section) 2.3.0 → 2.4.0
+- [Progress](https://swipeui.app/components/progress) 3.0.0 → 3.1.0
+- [Segmented control](https://swipeui.app/components/segmented-control) 2.3.0 → 2.4.0
+- [Switch](https://swipeui.app/components/switch) 2.1.0 → 2.2.0
+- [Basic tab bar](https://swipeui.app/components/tab-bar-basic) 1.2.0 → 1.3.0
+- [Theme](https://swipeui.app/docs/theming#presets) 2.0.0 → 2.1.0
+- [Toast](https://swipeui.app/components/toast) 5.1.3 → 5.2.0
+- [Week strip](https://swipeui.app/components/week-strip) 2.0.1 → 2.1.0
+
+**Tools**
+
+- `@swipeui/mcp` 0.1.1 (was 0.1.0)
+
 ## 2026-12-15
 
 **Updated**

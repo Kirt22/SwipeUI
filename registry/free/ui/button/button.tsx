@@ -1,4 +1,4 @@
-// swipeui:button@2.4.1
+// swipeui:button@2.5.0
 import { Children } from 'react';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
@@ -12,6 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useCSSVariable } from 'uniwind';
 import { useHaptics } from '@/components/swipeui/hooks/use-haptics';
+import { useThemeDecoration } from '@/components/swipeui/lib/theme';
 import type { ThemeSurfaceTone } from '@/components/swipeui/lib/theme';
 import { cn } from '@/components/swipeui/lib/cn';
 import { useMotion } from '@/components/swipeui/lib/motion';
@@ -181,6 +182,12 @@ export type ButtonProps = Omit<PressableProps, 'children' | 'style' | 'className
   /** Keeps a completed or failed action’s Glass status visible when the control is locked. */
   glassStatus?: ThemeSurfaceTone;
   /**
+   * Wear the active season's decoration. Draws nothing unless a season is on. Solid, tinted and
+   * outline buttons wear it; ghost and plain buttons have no edge to rest it on.
+   * @default true
+   */
+  seasonal?: boolean;
+  /**
    * Colours that belong to the button's material rather than the theme (the top highlight).
    * @default BUTTON_PALETTE
    */
@@ -244,6 +251,7 @@ export function Button({
   pressEffect = 'both',
   disabledStyle = 'muted',
   glassStatus,
+  seasonal = true,
   palette,
   haptics = true,
   motion: override,
@@ -285,6 +293,12 @@ export function Button({
   const scales = pressEffect === 'both' || pressEffect === 'scale';
   const solid = resolved.style === 'solid';
   const muted = inactive && disabledStyle === 'muted';
+  const decoration = useThemeDecoration(
+    'action',
+    radius,
+    seasonal && resolved.style !== 'ghost' && resolved.style !== 'plain',
+    { size },
+  );
   const press = useButtonPress({
     wash: washes,
     washOpacity: wash.opacity,
@@ -431,6 +445,7 @@ export function Button({
             {spinner}
           </View>
         ) : null}
+        {decoration}
       </Pressable>
     </TextClassContext.Provider>
   );

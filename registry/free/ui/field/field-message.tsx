@@ -1,4 +1,4 @@
-// swipeui:field@2.5.0
+// swipeui:field@2.6.0
 import { useRef } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { View } from 'react-native';

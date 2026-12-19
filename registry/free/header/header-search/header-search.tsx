@@ -1,4 +1,4 @@
-// swipeui:header-search@2.2.0
+// swipeui:header-search@2.4.1
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Keyboard, View } from 'react-native';
@@ -7,12 +7,14 @@ import { BlurView } from 'expo-blur';
 import Animated, {
   cancelAnimation,
   useAnimatedProps,
+  useAnimatedReaction,
   useAnimatedStyle,
   useDerivedValue,
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 import { useCSSVariable, useUniwind } from 'uniwind';
 import { GlassSurface, useGlassMaterial } from '@/components/swipeui/glass/glass-surface';
 import type { GlassSurfaceProps } from '@/components/swipeui/glass/glass-surface';
@@ -39,6 +41,10 @@ const PAD = 8;
 const CLOSE = BAR + GAP;
 /** Where the search glyph sits inside the capsule, so it is centred in the resting circle. */
 const ICON_INSET = (BAR - 20) / 2;
+/** How far the content scrolls while a revealed title comes in, ending at `revealTitleAt`. */
+const REVEAL_SPAN = 16;
+/** How far a revealed title rises as it comes in. */
+const REVEAL_RISE = 6;
 
 /**
  * The header's height for a given top inset: the row and its padding. Pad
@@ -60,6 +66,12 @@ export type HeaderSearchMessages = {
    * @default 'Close search'
    */
   close?: string;
+  /**
+   * What pressing the title does, spoken after it when `onTitlePress` is set, such as
+   * "Goes back to today".
+   * @default none
+   */
+  titleHint?: string;
 };
 
 /** The search field's props. The query and the search itself stay yours. */
@@ -74,8 +86,17 @@ export type HeaderSearchProps = Pick<
   GlassSurfaceProps,
   'material' | 'glassStyle' | 'blurTarget' | 'blurIntensity'
 > & {
-  /** The title, centred in the bar. It fades away while searching and, unless `fadeTitleOnScroll` is off, once the content scrolls. */
+  /**
+   * The title, centred in the bar. It fades away while searching and, unless `fadeTitleOnScroll` is
+   * off, once the content scrolls. With `revealTitleOnScroll` it comes in as the content scrolls instead.
+   */
   title?: string;
+  /**
+   * Makes the title a button, such as one that goes back to today on a day's page. Name what it
+   * does with `messages.titleHint`. Without it the title is a plain heading.
+   * @default undefined
+   */
+  onTitlePress?: () => void;
   /** Before everything else, such as a back or menu button. Use `HeaderSearchButton` for a glass circle that matches. */
   leading?: ReactNode;
   /**
@@ -91,6 +112,23 @@ export type HeaderSearchProps = Pick<
    * @default true
    */
   fadeTitleOnScroll?: boolean;
+  /**
+   * Keeps the title out of the bar at rest and brings it in as the content scrolls, the way a large
+   * title hands over to the bar: put the page's own large title at the top of the content, and the
+   * bar's title fades in with a short rise once that title has scrolled under the bar, and leaves
+   * again on the way back. While it is out, the title is hidden from screen readers and takes no
+   * press. Needs `scrollY`; without it the title shows as usual. `fadeTitleOnScroll` is ignored
+   * while it is on.
+   * @default false
+   */
+  revealTitleOnScroll?: boolean;
+  /**
+   * With `revealTitleOnScroll`, the scroll offset in points at which the title is fully in, usually
+   * where the page's large title has passed under the bar. The title comes in over the 16 points
+   * before it.
+   * @default collapseDistance
+   */
+  revealTitleAt?: number;
   /** The field: its placeholder, value and callbacks. */
   searchProps?: HeaderSearchFieldProps;
   /** Controlled searching state: `true` while the search button is open as a field. */
@@ -149,7 +187,7 @@ export type HeaderSearchProps = Pick<
   className?: string;
   /** Style escape hatch for the header. Position it absolutely over the content so the blur has something to show. */
   style?: StyleProp<ViewStyle>;
-  /** The header gets `testID`, the search button `${testID}-open`, the field `${testID}-field` and the close button `${testID}-close`. */
+  /** The header gets `testID`, the search button `${testID}-open`, the field `${testID}-field`, the close button `${testID}-close` and a pressable title `${testID}-title`. */
   testID?: string;
 };
 
@@ -228,6 +266,12 @@ function CrossGlyph() {
 function clamp(value: number): number {
   'worklet';
   return Math.min(1, Math.max(0, value));
+}
+
+/** How far a revealed title is in at a scroll offset: 0 out, 1 fully in at `at`. */
+function revealAmount(offset: number, at: number): number {
+  'worklet';
+  return clamp((offset - (at - REVEAL_SPAN)) / REVEAL_SPAN);
 }
 
 /**
@@ -335,7 +379,9 @@ function Backdrop({
  * a round close button takes the trailing corner. Close puts everything back.
  * As the content scrolls, the title fades and the bar turns into a blur of
  * what is under it, keeping its buttons; scrolling back to the top brings the
- * title back. The morph runs on the UI thread with the morph spring, and
+ * title back. With `revealTitleOnScroll` the title works the other way round:
+ * out at rest, in once the page's own large title has scrolled under the bar.
+ * The morph runs on the UI thread with the morph spring, and
  * Reduce Motion makes it instant.
  *
  * @example
@@ -354,10 +400,13 @@ function Backdrop({
  */
 export function HeaderSearch({
   title,
+  onTitlePress,
   leading,
   search = true,
   trailing,
   fadeTitleOnScroll = true,
+  revealTitleOnScroll = false,
+  revealTitleAt,
   searchProps,
   active: activeProp,
   defaultActive = false,
@@ -425,6 +474,24 @@ export function HeaderSearch({
   const scroll = scrollY ?? fallback;
   const collapse = useDerivedValue(() => clamp(scroll.get() / Math.max(1, collapseDistance)));
 
+  // A revealed title is out at rest and comes in over the last few points before `revealTitleAt`.
+  const reveal = revealTitleOnScroll && scrollY !== undefined;
+  const revealAt = revealTitleAt ?? collapseDistance;
+  const rise = motion.reduced ? 0 : REVEAL_RISE;
+  // While it is out it leaves the accessibility tree and takes no press. Only crossing the edge
+  // re-renders; the fade itself runs on the UI thread.
+  const [titleOutState, setTitleOut] = useState(
+    () => reveal && revealAmount(scroll.get(), revealAt) <= 0,
+  );
+  useAnimatedReaction(
+    () => reveal && revealAmount(scroll.get(), revealAt) <= 0,
+    (next, previous) => {
+      if (next !== previous) scheduleOnRN(setTitleOut, next);
+    },
+    [reveal, revealAt],
+  );
+  const titleOut = reveal && titleOutState;
+
   // The open field spans the row, less the close button and any leading button that stays.
   const open = Math.max(
     BAR,
@@ -439,6 +506,14 @@ export function HeaderSearch({
     transform: [{ scale: Math.max(0.001, clamp(progress.get())) }],
   }));
   const titleStyle = useAnimatedStyle(() => {
+    if (reveal) {
+      const shown = revealAmount(scroll.get(), revealAt);
+      const searching = clamp(progress.get());
+      return {
+        opacity: shown * (1 - searching),
+        transform: [{ translateY: rise * (1 - shown) }, { scale: 1 - 0.06 * searching }],
+      };
+    }
     const hidden = Math.max(fadeTitleOnScroll ? collapse.get() : 0, clamp(progress.get()));
     return { opacity: 1 - hidden, transform: [{ scale: 1 - 0.06 * hidden }] };
   });
@@ -467,22 +542,47 @@ export function HeaderSearch({
       >
         {title !== undefined ? (
           <Animated.View
-            pointerEvents="none"
-            accessibilityElementsHidden={active}
-            importantForAccessibility={active ? 'no-hide-descendants' : 'auto'}
+            pointerEvents={onTitlePress && !active && !titleOut ? 'box-none' : 'none'}
+            accessibilityElementsHidden={active || titleOut}
+            importantForAccessibility={active || titleOut ? 'no-hide-descendants' : 'auto'}
             className="absolute inset-y-0 items-center justify-center"
             // Clear of the circles on both sides, so a long title never runs under them.
             style={[{ left: 16 + CLOSE, right: 16 + CLOSE }, titleStyle]}
           >
-            <Text
-              variant="headline"
-              accessibilityRole="header"
-              numberOfLines={1}
-              maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.tabLabel}
-              className="font-semibold"
-            >
-              {title}
-            </Text>
+            {onTitlePress ? (
+              // A pressable title keeps the heading's look; the press shows as the shared squeeze.
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={title}
+                accessibilityHint={messages?.titleHint}
+                disabled={active || titleOut}
+                haptics={haptics}
+                motion={motionOverride}
+                onPress={onTitlePress}
+                testID={part('title')}
+                className="max-w-full justify-center rounded-full px-3"
+                style={{ minHeight: BAR }}
+              >
+                <Text
+                  variant="headline"
+                  numberOfLines={1}
+                  maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.tabLabel}
+                  className="font-semibold"
+                >
+                  {title}
+                </Text>
+              </Pressable>
+            ) : (
+              <Text
+                variant="headline"
+                accessibilityRole="header"
+                numberOfLines={1}
+                maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER.tabLabel}
+                className="font-semibold"
+              >
+                {title}
+              </Text>
+            )}
           </Animated.View>
         ) : null}
         {leading !== undefined ? (
@@ -582,7 +682,12 @@ export function HeaderSearch({
             </Animated.View>
           </>
         ) : (
-          <View className="min-w-0 flex-1 flex-row items-center justify-end">
+          // The row spans the centred title: it passes touches through, so a pressable title
+          // takes its press and only the trailing slot's own controls are hit.
+          <View
+            pointerEvents="box-none"
+            className="min-w-0 flex-1 flex-row items-center justify-end"
+          >
             {trailing !== undefined ? (
               <View className="flex-row items-center ps-2">{trailing}</View>
             ) : null}

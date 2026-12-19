@@ -1,6 +1,7 @@
-// swipeui:progress@3.0.0
+// swipeui:progress@3.1.0
+import { useState } from 'react';
 import { View } from 'react-native';
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native';
 import Animated, {
   interpolateColor,
   useAnimatedProps,
@@ -12,6 +13,7 @@ import { Text } from '@/components/swipeui/ui/text';
 import { useMotionValue } from '@/components/swipeui/lib/use-motion-value';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { cn } from '@/components/swipeui/lib/cn';
+import { useThemeDecoration } from '@/components/swipeui/lib/theme';
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 import { useAmbientMotion } from '@/components/swipeui/hooks/use-ambient-motion';
 export type ProgressProps = {
@@ -37,6 +39,12 @@ export type ProgressProps = {
   showValue?: boolean;
   /** Shared number motion. */
   motion?: MotionOverride;
+  /**
+   * Wear the active season's decoration on the linear fill. Draws nothing unless a season is on;
+   * the circular and segmented shapes stay as they are.
+   * @default true
+   */
+  seasonal?: boolean;
   /** Root classes. */
   className?: string;
   /** Native layout escape hatch. */
@@ -93,6 +101,7 @@ export function Progress({
   label = 'Progress',
   showValue,
   motion,
+  seasonal = true,
   className,
   style,
   testID,
@@ -131,6 +140,9 @@ export function Progress({
     strokeDashoffset: 2 * Math.PI * 26 * (1 - Math.max(0, Math.min(1, progress.get()))),
   }));
   const colors = useCSSVariable(['--color-primary', '--color-muted']);
+  // The decoration is drawn once at the track's full width; the moving fill only reveals it.
+  const decoration = useThemeDecoration('meter', 'rounded-full', seasonal && variant === 'linear');
+  const [trackWidth, setTrackWidth] = useState(0);
   return (
     <View
       ref={ambientRef}
@@ -175,8 +187,29 @@ export function Progress({
           ))}
         </View>
       ) : (
-        <View className="h-2 overflow-hidden rounded-full bg-muted">
-          <Animated.View className="h-full rounded-full bg-primary" style={fill} />
+        <View
+          className="h-2 overflow-hidden rounded-full bg-muted"
+          {...(decoration
+            ? {
+                onLayout: (event: LayoutChangeEvent) =>
+                  setTrackWidth(event.nativeEvent.layout.width),
+              }
+            : null)}
+        >
+          <Animated.View
+            className={cn('h-full rounded-full bg-primary', decoration && 'overflow-hidden')}
+            style={fill}
+          >
+            {decoration && trackWidth > 0 ? (
+              <View
+                pointerEvents="none"
+                className="absolute inset-y-0 start-0"
+                style={{ width: trackWidth }}
+              >
+                {decoration}
+              </View>
+            ) : null}
+          </Animated.View>
         </View>
       )}
       {showValue ? (

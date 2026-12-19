@@ -11,6 +11,7 @@ The defaults the SwipeUI library is built to. Use them when the project has no o
 - **Elevation for groups.** Content with several parts, or a short workflow (a product row, a setup checklist, a usage summary), sits on one raised, borderless card. Small indicators (a badge, a spinner, page dots) stay flat and light.
 - **One clear primary action,** sized for its job. A checkout button can span the width; a secondary control never does.
 - **Compact, not cramped.** Controls and cards are sized to their content. Visible size can be small while the touch area stays 44pt.
+- **One glass header.** Every screen has the same top bar: a glass circle button at the start, the title centred, a glass circle button at the end, and no other block at the top. Content scrolls under it into a blur ([header.md](header.md)).
 - **Minimal chrome.** Menus without a title or Close button, sheets with just a handle, cards without a redundant check mark. If the context already says it, don't repeat it.
 - **Alignment follows the control.** A compact control that centres itself gets a centred label and message. A full-width field keeps its label at the leading edge.
 - **Concentric corners.** Inner corners follow the outer one; a fill matches its outline exactly. Corners follow semantic theme roles for controls, demo actions, fields, cards and sheets.

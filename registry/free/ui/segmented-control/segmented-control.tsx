@@ -1,11 +1,11 @@
-// swipeui:segmented-control@2.3.0
+// swipeui:segmented-control@2.4.0
 /* eslint-disable react-hooks/refs -- Hook bundles carry refs; current is read only by event callbacks, never while rendering. */
 import { I18nManager, Platform, ScrollView, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { GestureDetector } from 'react-native-gesture-handler';
 import { useCSSVariable } from 'uniwind';
-import { useThemeSurface } from '@/components/swipeui/lib/theme';
+import { useThemeDecoration, useThemeSurface } from '@/components/swipeui/lib/theme';
 import { cn } from '@/components/swipeui/lib/cn';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import type {
@@ -39,6 +39,7 @@ export type SegmentedControlProps<T extends string = string> = {
   /** Disable all options. @default false */ disabled?: boolean;
   /** Per-event feedback. @default true */ haptics?: boolean | SelectionHaptics;
   /** Shared motion. @default app feel */ motion?: MotionOverride;
+  /** Wear the active season's decoration. Draws nothing unless a season is on. @default true */ seasonal?: boolean;
   /** Built-in hints. @default English */ messages?: Partial<SelectionMessages>;
   /** Root classes. */ className?: string;
   /** Use a capsule for the selection highlight. @default 'preset' */ indicatorShape?:
@@ -57,8 +58,10 @@ export function SegmentedControl<T extends string>(props: SegmentedControlProps<
     style,
     testID,
     messages,
+    seasonal = true,
   } = props;
   const glass = useThemeSurface('group', 'rounded-control', !disabled);
+  const decoration = useThemeDecoration('group', 'rounded-control', seasonal);
   const control = useSegmentedControl(props),
     radius = useControlRadius(),
     [foreground, primary] = useCSSVariable(['--color-foreground', '--color-primary']);
@@ -201,6 +204,7 @@ export function SegmentedControl<T extends string>(props: SegmentedControlProps<
           </View>
         </GestureDetector>
       </ScrollView>
+      {decoration}
     </View>
   );
 }

@@ -1,10 +1,11 @@
-// swipeui:badge@3.1.0
+// swipeui:badge@3.2.0
 import { useCSSVariable } from 'uniwind';
 import { cva } from 'class-variance-authority';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import type { StyleProp, ViewProps, ViewStyle } from 'react-native';
 import { cn } from '@/components/swipeui/lib/cn';
+import { useThemeDecoration } from '@/components/swipeui/lib/theme';
 import { Text, TextClassContext } from '@/components/swipeui/ui/text';
 
 /** Remove the white admixture in pastel semantic tokens for a saturated destructive badge.
@@ -84,6 +85,11 @@ export type BadgeProps = Omit<ViewProps, 'children' | 'style' | 'className'> & {
    * @default 'dark'
    */
   textTone?: 'dark' | 'light';
+  /**
+   * Wear the active season's decoration. Draws nothing unless a season is on.
+   * @default true
+   */
+  seasonal?: boolean;
   /** Style escape hatch for the container. */
   style?: StyleProp<ViewStyle>;
 };
@@ -103,10 +109,17 @@ export function Badge({
   soft = false,
   dot = false,
   textTone = 'dark',
+  seasonal = true,
   accessibilityLabel,
   style,
   ...props
 }: BadgeProps) {
+  const decoration = useThemeDecoration(
+    'pill',
+    /(^|\s)rounded-full(\s|$)/.test(className ?? '') ? 'rounded-full' : 'rounded-control',
+    seasonal,
+    { size: 'sm' },
+  );
   const [destructive, foreground, background] = useCSSVariable([
     '--color-destructive',
     '--color-foreground',
@@ -170,6 +183,7 @@ export function Badge({
         ) : (
           children
         )}
+        {decoration}
       </View>
     </TextClassContext.Provider>
   );

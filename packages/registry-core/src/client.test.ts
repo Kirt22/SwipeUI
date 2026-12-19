@@ -28,6 +28,54 @@ const item = {
   },
 };
 
+const generatedAt = '2026-12-19T10:00:00Z';
+
+/** An entry of `/r/index.json`. */
+const indexItem = {
+  name: 'snowfall',
+  title: 'Snowfall',
+  description: 'Snow over a screen.',
+  family: 'effects',
+  tier: 'free',
+  version: '1.0.0',
+  releasedAt: '2026-12-18',
+  platforms: ['ios', 'android'],
+  docs: 'https://example.com/components/snowfall',
+};
+
+/** The same item as `/r/catalog.json` lists it. */
+const richItem = {
+  ...indexItem,
+  type: 'registry:component',
+  dependencies: ['react-native-reanimated'],
+  registryDependencies: ['effects-core'],
+  markdown: 'https://example.com/components/snowfall.md',
+  install: 'npx @swipeui/cli add snowfall',
+  meta: {
+    version: '1.0.0',
+    releasedAt: '2026-12-18',
+    pro: false,
+    family: 'effects',
+    variants: ['gentle'],
+    platforms: ['ios', 'android'],
+    minExpoSdk: 57,
+    needsDevBuild: false,
+    category: 'Effects',
+    keywords: ['snow'],
+    whenToUse: ['A winter mood over a screen.'],
+    whenNotToUse: ['Behind text that must be read quickly.'],
+    interactions: [],
+    accessibility: [],
+    motion: { roles: [], notes: [] },
+    layout: [],
+    performance: [],
+    aiNotes: [],
+    related: [],
+    examples: [],
+    exports: ['Snowfall'],
+  },
+};
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
@@ -100,6 +148,37 @@ describe('createRegistryClient', () => {
       json({ generatedAt: '2026-10-23T10:00:00Z', items: [{ name: 'x' }] }),
     );
     expect((await failure(invalid.client.getRichCatalogue())).code).toBe('invalid-response');
+  });
+
+  it('keeps an entry in a category this release has never heard of', async () => {
+    const later = { ...richItem, meta: { ...richItem.meta, category: 'Wearables' } };
+    const { client } = clientWith(json({ generatedAt, items: [richItem, later] }));
+    const { items } = await client.getRichCatalogue();
+    expect(items.map((entry) => entry.meta.category)).toEqual(['Effects', 'Wearables']);
+  });
+
+  it('drops a field added after this release instead of passing it on', async () => {
+    const later = {
+      ...richItem,
+      files: [{ content: 'source' }],
+      meta: { ...richItem.meta, audience: 'everyone', motion: { roles: [], notes: [], tempo: 1 } },
+    };
+    const { client } = clientWith(json({ generatedAt, items: [later], next: 'page-2' }));
+    await expect(client.getRichCatalogue()).resolves.toEqual({ generatedAt, items: [richItem] });
+    const index = clientWith(json({ generatedAt, items: [{ ...indexItem, badge: 'new' }] }));
+    await expect(index.client.getCatalogue()).resolves.toEqual({ generatedAt, items: [indexItem] });
+  });
+
+  it("leaves out an entry it can't read and keeps the rest", async () => {
+    const unreadable = { ...richItem, name: 'later', tier: 'team' };
+    const { client } = clientWith(json({ generatedAt, items: [unreadable, richItem] }));
+    expect((await client.getRichCatalogue()).items.map((entry) => entry.name)).toEqual([
+      'snowfall',
+    ]);
+    const index = clientWith(json({ generatedAt, items: [{ ...indexItem, tier: 'team' }] }));
+    expect((await failure(index.client.getCatalogue())).message).toContain('index.json');
+    const shapeless = clientWith(json({ items: [richItem] }));
+    expect((await failure(shapeless.client.getRichCatalogue())).code).toBe('invalid-response');
   });
 
   it('sends the Bearer key only to the Pro endpoint', async () => {

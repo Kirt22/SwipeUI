@@ -1,4 +1,4 @@
-// swipeui:field@2.5.0
+// swipeui:field@2.6.0
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
@@ -10,7 +10,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useCSSVariable } from 'uniwind';
-import { useThemeSurface } from '@/components/swipeui/lib/theme';
+import { useThemeDecoration, useThemeSurface } from '@/components/swipeui/lib/theme';
 import { cn } from '@/components/swipeui/lib/cn';
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
@@ -62,6 +62,12 @@ export type FieldSurfaceProps = {
   multiline?: boolean;
   /** Ring and halo motion (toggle role). @default the app's feel */
   motion?: MotionOverride;
+  /**
+   * Wear the active season's decoration. Draws nothing unless a season is on. It steps aside
+   * while the field is focused or invalid, so the ring is never covered.
+   * @default true
+   */
+  seasonal?: boolean;
   /** Classes merged over the surface. */
   className?: string;
   /** Native style escape hatch. */
@@ -90,6 +96,7 @@ export function FieldSurface({
   tall = false,
   multiline = false,
   motion: motionProp,
+  seasonal = true,
   className,
   style,
   onLayout,
@@ -135,6 +142,17 @@ export function FieldSurface({
   const ringShown = !disabled && (invalid || (active && focusRing !== 'none'));
   const haloShown = active && focusRing === 'halo' && appearance !== 'underline';
   const part = (name: string) => (testID ? `${testID}-${name}` : undefined);
+  // Only a filled or outlined field has a top edge to rest on; focus and errors come first.
+  const decoration = useThemeDecoration(
+    'field',
+    radiusClass,
+    seasonal &&
+      (appearance === 'filled' || appearance === 'outline') &&
+      !disabled &&
+      !focused &&
+      !invalid,
+    { size },
+  );
   return (
     <View
       className={cn(
@@ -173,6 +191,16 @@ export function FieldSurface({
         />
       )}
       {children}
+      {decoration ? (
+        // Over the 1pt border, like the ring, so the layer matches the field's outer edge.
+        <View
+          pointerEvents="none"
+          className="absolute"
+          style={{ top: -BORDER, bottom: -BORDER, left: -BORDER, right: -BORDER }}
+        >
+          {decoration}
+        </View>
+      ) : null}
     </View>
   );
 }

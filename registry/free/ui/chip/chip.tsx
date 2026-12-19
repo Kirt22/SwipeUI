@@ -1,4 +1,4 @@
-// swipeui:chip@2.0.0
+// swipeui:chip@2.1.0
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
@@ -10,6 +10,7 @@ import { useControllableState } from '@/components/swipeui/hooks/use-controllabl
 import { useMotionValue } from '@/components/swipeui/lib/use-motion-value';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { cn } from '@/components/swipeui/lib/cn';
+import { useThemeDecoration } from '@/components/swipeui/lib/theme';
 import { SelectionGlyph, useSelectionHaptics } from '@/components/swipeui/lib/selection-core';
 import type { SelectionHaptics } from '@/components/swipeui/lib/selection-core';
 
@@ -127,6 +128,12 @@ export type ChipProps = {
   check?: boolean;
   /** No pressing. @default false */
   disabled?: boolean;
+  /**
+   * Wear the active season's decoration. Draws nothing unless a season is on. A ghost chip has no
+   * edge to carry it, so it stays bare.
+   * @default true
+   */
+  seasonal?: boolean;
   /** Haptics: a switch, or per part (`toggle` for a toggle, `select` for a plain press). @default true */
   haptics?: boolean | SelectionHaptics;
   /** Check, press and colour motion. @default the app's feel */
@@ -169,6 +176,7 @@ export function Chip({
   shape = 'preset',
   check = true,
   disabled = false,
+  seasonal = true,
   haptics,
   motion,
   accessibilityLabel,
@@ -190,6 +198,16 @@ export function Chip({
     ? chipLook(selectedVariant, selectedTone, disabled)
     : chipLook(variant, tone, disabled);
   const [color] = useCSSVariable([look.colorVar]);
+  const radius =
+    shape === 'pill' || /(^|\s)rounded-full(\s|$)/.test(className ?? '')
+      ? 'rounded-full'
+      : 'rounded-control';
+  const decoration = useThemeDecoration(
+    'pill',
+    radius,
+    seasonal && (active ? selectedVariant : variant) !== 'ghost',
+    { size },
+  );
   const shown = icon ?? leading;
   const iconSize = ICON[size];
   const slop = SLOP[size];
@@ -243,6 +261,7 @@ export function Chip({
           children
         )}
         {trailing ? <View className="ms-1.5">{trailing}</View> : null}
+        {decoration}
       </Pressable>
     </TextClassContext.Provider>
   );

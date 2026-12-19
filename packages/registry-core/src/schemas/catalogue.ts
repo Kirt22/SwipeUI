@@ -36,12 +36,19 @@ export const catalogueSchema = z.strictObject({
 export type CatalogueItem = z.infer<typeof catalogueItemSchema>;
 export type Catalogue = z.infer<typeof catalogueSchema>;
 
-/** Rich metadata catalogue; strict allowlist deliberately has no file/source field. */
+/**
+ * Rich metadata catalogue; strict allowlist deliberately has no file/source field.
+ *
+ * Its readers are published packages (the MCP server), so the category is any
+ * name: a category added later must never make an older release refuse the whole
+ * file. Source items keep the strict list through `sourceItemMetaSchema`, which
+ * the registry build checks before it writes a catalogue.
+ */
 export const richCatalogueItemSchema = catalogueItemSchema.extend({
   type: itemTypeSchema,
   dependencies: z.array(z.string()),
   registryDependencies: z.array(z.string()),
-  meta: sourceItemMetaSchema,
+  meta: sourceItemMetaSchema.extend({ category: z.string().min(1) }),
   markdown: z.url(),
   install: z.string().min(1),
 });

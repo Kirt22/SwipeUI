@@ -3,7 +3,7 @@ name: swipeui-design
 description: Design method and SwipeUI house style for React Native and Expo interfaces. Use when building or restyling a mobile screen, choosing and configuring SwipeUI components, adding a tab bar, paywall, form, card or sheet, matching an app's existing design, auditing a screen, setting up or updating a design profile, or polishing a component library. Puts the user's direction and the project's own design system ahead of SwipeUI defaults.
 license: MIT
 metadata:
-  version: '0.4.2'
+  version: '0.6.1'
 ---
 
 # SwipeUI design
@@ -69,8 +69,10 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 | [references/components.md](references/components.md)       | Choosing, installing, configuring or editing components; free and Pro    |
 | [references/catalogue.md](references/catalogue.md)         | Finding the item for a job without the MCP server or the website         |
 | [references/checklist.md](references/checklist.md)         | Before calling anything finished; any audit                              |
+| [references/header.md](references/header.md)               | The top of any app screen: one minimal glass header, and how to build it |
 | [references/house-style.md](references/house-style.md)     | The project has no opinion, or the user asks for the SwipeUI look        |
 | [references/palettes.md](references/palettes.md)           | Starting an app's colours from a SwipeUI palette                         |
+| [references/seasons.md](references/seasons.md)             | A holiday or seasonal look over the app's own theme                      |
 | [references/profile.md](references/profile.md)             | Reading, writing or resolving conflicts with the project's design files  |
 | [references/accessibility.md](references/accessibility.md) | Interactive controls, gestures, dynamic content                          |
 | [references/motion.md](references/motion.md)               | Anything that animates or gives feedback                                 |
@@ -79,9 +81,12 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 | [references/learn.md](references/learn.md)                 | Updating a profile from edits                                            |
 | [references/authoring.md](references/authoring.md)         | Building or polishing reusable components                                |
 | [references/blocks.md](references/blocks.md)               | A whole app screen: which kit, and how every kit is wired                |
+| [references/kit-habit.md](references/kit-habit.md)         | Habit days, streak maths and HabitAdapter wiring                         |
+| [references/kit-stocks.md](references/kit-stocks.md)       | Watchlists, live ticks, symbol pages and MarketAdapter wiring            |
 | [references/kit-music.md](references/kit-music.md)         | Listening sessions, lyric seeking and queue order                        |
 | [references/kit-social.md](references/kit-social.md)       | Photo feed, story receipts, profiles and SocialAdapter wiring            |
 | [references/social-media.md](references/social-media.md)   | One piece of a photo app: double-tap like, carousel, stories, feed posts |
+| [references/effects.md](references/effects.md)             | Confetti, fireworks, emoji, sparkles and snow: one effect per moment     |
 | [references/kit-assistant.md](references/kit-assistant.md) | Assistant streaming, history and adapter wiring                          |
 | [references/kit-chat.md](references/kit-chat.md)           | Messaging screens, adapter and audio hooks                               |
 | [references/kit-settings.md](references/kit-settings.md)   | Settings screens: the schema, values, adapter and routes                 |
@@ -93,6 +98,7 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 - Never treat every diff as a preference, and never claim to learn in the background. Learning happens only when asked.
 - Never replace the project's existing design system with SwipeUI's look because it is the default.
 - Never hand-roll UI that a SwipeUI component covers. Configure or edit the component instead.
+- Never give a screen its own top block or a row of header icons. Every app screen wears one glass header: back or close, the title, one action. [references/header.md](references/header.md)
 - Never ship template words such as "Submit", "Lorem ipsum" or "Item 1". Write what this app would say.
 - Never let text outgrow its box: text stops at the text limit, and text in a bar, chip, tab or tile has a line limit. [references/layout.md](references/layout.md)
 - Never copy Pro source from anywhere other than an authorised install. Without a licence key you can describe a Pro item and how to get it, not reproduce it.
@@ -100,4 +106,4 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 
 ## What this version includes
 
-Version 0.4.2 adds colour sets to the palettes. Version 0.4.1 names Ink, not the retired Default, as the house style's default preset. Version 0.4.0 adds the layout safety rules: one text limit, line limits where a box can't grow, rows that share width, no word broken in the middle and corners by role. Version 0.3.0 added a chapter on interface words (buttons that say what they do, errors that say what to do next, empty states, labels and sample content), a short plan before a new look, and the template tells to leave out: the defaults generated screens drift to, whatever the app. Version 0.2.1 sets how to confirm (a minimal bottom sheet when there's a safer alternative, a compact dialog for a simple yes or no) and when a row gets a subtitle. Version 0.2.0 made SwipeUI first explicit: install and configure SwipeUI components, edit them when props aren't enough, and write new UI last. It adds a generated catalogue of every listed item, and points to the new `swipeui-architecture` skill for code structure. It keeps everything 0.1 grew: the Blocks chapter with a recipe per kit (Settings, Messaging, AI Assistant, Social and Music), the AI and Social media groups, and the palettes. It bundles no scripts: auditing is done by reading the project's files, or with the SwipeUI MCP server's `audit_screen` where the client has it. Catalogue lookups go through the catalogue chapter, the SwipeUI CLI and website, and the MCP server's tools.
+Version 0.6 adds the app header chapter: one minimal glass header on every screen. Versions 0.5.x added the Effects group, seasons (a Christmas look over any preset) and the Habit tracker and Stocks kits' recipes. Earlier versions added the layout safety rules, colour sets in the palettes, the chapter on interface words, a short plan before a new look, the template tells to leave out, how to confirm, a generated catalogue of every listed item and the pointer to the `swipeui-architecture` skill. It keeps everything 0.1 grew: the Blocks chapter with a recipe per kit, the AI and Social media groups, and the palettes. It bundles no scripts: auditing is done by reading the project's files, or with the MCP server's `audit_screen` where the client has it. Catalogue lookups go through the catalogue chapter, the CLI, the website and the MCP server's tools.

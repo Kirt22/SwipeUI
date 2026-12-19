@@ -1,4 +1,4 @@
-// swipeui:button@2.4.1
+// swipeui:button@2.5.0
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, {

@@ -1,4 +1,4 @@
-// swipeui:switch@2.1.0
+// swipeui:switch@2.2.0
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, I18nManager } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';
