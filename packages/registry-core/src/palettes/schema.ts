@@ -72,14 +72,74 @@ export const setPaletteSchema = z
     "Name one of the palette's own four colours as its main colour.",
   );
 
+/**
+ * One palette of a colour pair: the two colours a post is made of, as it names them,
+ * a light one and a deep one in either order (Sunset and Violet). Where its slides print their
+ * shades as exact swatches, it keeps the palest and the deepest too, which become light mode's
+ * screen and dark mode's; without them the theme works both out from the pair. The deep colour
+ * leads in light mode and the light one in dark mode (see `pairParts`).
+ */
+export const pairPaletteSchema = z
+  .strictObject({
+    ...paletteFields,
+    /**
+     * The pair's two colours as the post prints them, in its order; then, where its slides print
+     * them exactly, the palest and the deepest of their shades.
+     */
+    steps: z.union([
+      z.tuple([paletteHexSchema, paletteHexSchema]),
+      z.tuple([paletteHexSchema, paletteHexSchema, paletteHexSchema, paletteHexSchema]),
+    ]),
+    /** The names the post gives its two colours, in the same order. */
+    names: z.tuple([z.string().min(1).max(16), z.string().min(1).max(16)]),
+  })
+  .refine((palette) => palette.steps[0] !== palette.steps[1], 'A pair is two different colours.')
+  .refine((palette) => {
+    const [first, second, palest, deepest] = palette.steps;
+    if (palest === undefined || deepest === undefined) return true;
+    const levels = [first, second].map((step) => luminance(step));
+    return levels.every((level) => luminance(palest) > level && luminance(deepest) < level);
+  }, "List a pair's shades after its two colours: the palest, then the deepest.");
+
 /** Where the art sits on a collection's slides, for the website's crops. */
 export const slideSchema = z.strictObject({
   /** The slide's size in pixels. */
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  /** The rows from the top that hold only art, above the printed name and colours. */
+  /**
+   * The rows from the top that hold only art, above the printed name and colours. A colour pair's
+   * slides are shown whole, so theirs is the slide's height.
+   */
   artHeight: z.number().int().positive(),
 });
+
+/** One slide of a colour pair's post, which is not a palette of its own. */
+export const pairSlideSchema = z.strictObject({
+  /** Kebab-case id, unique in its post; its file is `NN-<id>.png`. */
+  id: idSchema,
+  /** What it shows, as the wall's caption names it. */
+  name: z.string().min(1).max(24),
+});
+
+/**
+ * A colour pair's post: its slides in the post's order (its two colours, the scenes
+ * drawn in them and a type slide), as they are not a palette each, and the slide its palette's
+ * page shows.
+ */
+export const pairPostSchema = z
+  .strictObject({
+    slides: z.array(pairSlideSchema).min(2).max(12),
+    /** The id of the slide the pair's page shows beside its colours. */
+    poster: idSchema,
+  })
+  .refine(
+    (post) => new Set(post.slides.map((slide) => slide.id)).size === post.slides.length,
+    'Each slide of a post needs its own id.',
+  )
+  .refine(
+    (post) => post.slides.some((slide) => slide.id === post.poster),
+    "Name one of the post's own slides as its poster.",
+  );
 
 /** A collection: the palettes of one post, in the post's order. */
 export const paletteCollectionSchema = z
@@ -105,12 +165,17 @@ export const paletteCollectionSchema = z
     gradient: z.strictObject({ angle: z.number().int().min(0).max(359) }).optional(),
     slide: slideSchema,
     /**
+     * A colour pair's post: its slides, which are not a palette each. Its one palette is the pair.
+     * Leave it out when each slide is a palette.
+     */
+    pair: pairPostSchema.optional(),
+    /**
      * Five-colour palettes; in a gradient collection, its gradients' four colours; in a colour
-     * set, four colours each with its main one.
+     * set, four colours each with its main one; in a colour pair's post, the pair alone.
      */
     palettes: z
-      .array(z.union([paletteSchema, gradientPaletteSchema, setPaletteSchema]))
-      .min(2)
+      .array(z.union([paletteSchema, gradientPaletteSchema, setPaletteSchema, pairPaletteSchema]))
+      .min(1)
       .max(12),
   })
   .refine(
@@ -123,13 +188,26 @@ export const paletteCollectionSchema = z
     'Choose another slug: /palettes/page/<n> holds the palettes index after its first page.',
   )
   .refine(
-    (collection) => collection.slide.artHeight < collection.slide.height,
-    'The art sits above the printed colours, so it is shorter than the slide.',
+    (collection) =>
+      collection.pair
+        ? collection.slide.artHeight === collection.slide.height
+        : collection.slide.artHeight < collection.slide.height,
+    "The art sits above the printed colours, so it is shorter than the slide; a colour pair's slides are shown whole.",
+  )
+  .refine(
+    (collection) =>
+      collection.pair
+        ? collection.palettes.length === 1 &&
+          collection.gradient === undefined &&
+          collection.palettes.every((palette) => 'names' in palette)
+        : collection.palettes.length >= 2 &&
+          collection.palettes.every((palette) => !('names' in palette)),
+    "A colour pair's post has one palette, the pair, and its slides; every other collection has a palette per slide, two or more.",
   )
   .refine(
     (collection) =>
       collection.palettes.every((palette) =>
-        'main' in palette
+        'main' in palette || 'names' in palette
           ? collection.gradient === undefined
           : (palette.steps.length === 4) === (collection.gradient !== undefined),
       ),
@@ -151,13 +229,23 @@ export const paletteCollectionSchema = z
     'Print every palette in a collection the same way and keep them all dark or all light, so one set of role names fits.',
   );
 
-/** A palette: five colours, a gradient's four, or a colour set's four and its main one. */
+/**
+ * A palette: five colours, a gradient's four, a colour set's four and its main one, or a colour
+ * pair's two and their names.
+ */
 export type Palette =
   | z.infer<typeof paletteSchema>
   | z.infer<typeof gradientPaletteSchema>
-  | z.infer<typeof setPaletteSchema>;
+  | z.infer<typeof setPaletteSchema>
+  | z.infer<typeof pairPaletteSchema>;
 /** A colour set's palette: four colours and the main one. */
 export type SetPalette = z.infer<typeof setPaletteSchema>;
+/** A colour pair's palette: its two colours, their names and, where printed, two shades. */
+export type PairPalette = z.infer<typeof pairPaletteSchema>;
+/** A colour pair's post: its slides and its poster. */
+export type PairPost = z.infer<typeof pairPostSchema>;
+/** One slide of a colour pair's post. */
+export type PairSlide = z.infer<typeof pairSlideSchema>;
 export type PaletteCollection = z.infer<typeof paletteCollectionSchema>;
 export type PaletteSlide = z.infer<typeof slideSchema>;
 export type PaletteMaterial = NonNullable<PaletteCollection['material']>;

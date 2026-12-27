@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- New `skills list` and `skills add [names…]`: agent skills for Claude Code and other coding agents that read `SKILL.md` files. The Design and Architecture skills install without a key; the others come with SwipeUI Pro and use the same `SWIPEUI_LICENSE_KEY` as Pro items.
+- `skills add` writes real files to `.claude/skills/` and `.agents/skills/`, or to the folder you pass with `--dir`. A skill folder that differs from the registry is left alone unless you pass `--overwrite`, and the files that removes are listed.
+- `skills list` shows each skill's tier and version, and which installed ones have an update.
+
 ## 0.1.1
 
 - Reads registry items in any category, so items in categories added after a release, such as AI and Social media, still install.

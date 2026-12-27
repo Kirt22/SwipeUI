@@ -16,18 +16,34 @@ export class ApiError extends Error {
   }
 }
 
-export async function request(path: string, init: RequestInit & { signal?: AbortSignal } = {}) {
+type RequestOptions = Omit<RequestInit, 'headers'> & { headers?: Record<string, string> };
+
+const TIMEOUT_MS = 15_000;
+
+export async function request(path: string, init: RequestOptions = {}): Promise<unknown> {
   const token = await getToken(); // from expo-secure-store, never from a store or a bundle
-  const response = await fetch(`${API_URL}${path}`, {
-    ...init,
-    headers: {
-      'content-type': 'application/json',
-      ...(token ? { authorization: `Bearer ${token}` } : {}),
-      ...init.headers,
-    },
-  });
-  if (!response.ok) throw new ApiError(response.status, await response.text());
-  return (await response.json()) as unknown;
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (init.signal?.aborted) abort();
+  init.signal?.addEventListener('abort', abort); // the caller can still cancel
+  const timer = setTimeout(abort, TIMEOUT_MS);
+  try {
+    const response = await fetch(`${API_URL}${path}`, {
+      ...init,
+      signal: controller.signal,
+      headers: {
+        'content-type': 'application/json',
+        ...(token ? { authorization: `Bearer ${token}` } : {}),
+        ...init.headers,
+      },
+    });
+    if (!response.ok) throw new ApiError(response.status, await response.text());
+    if (response.status === 204) return undefined; // no body to parse
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+    init.signal?.removeEventListener('abort', abort);
+  }
 }
 ```
 

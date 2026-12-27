@@ -3,7 +3,7 @@ name: swipeui-design
 description: Design method and SwipeUI house style for React Native and Expo interfaces. Use when building or restyling a mobile screen, choosing and configuring SwipeUI components, adding a tab bar, paywall, form, card or sheet, matching an app's existing design, auditing a screen, setting up or updating a design profile, or polishing a component library. Puts the user's direction and the project's own design system ahead of SwipeUI defaults.
 license: MIT
 metadata:
-  version: '0.6.1'
+  version: '0.8.4'
 ---
 
 # SwipeUI design
@@ -70,6 +70,8 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 | [references/catalogue.md](references/catalogue.md)         | Finding the item for a job without the MCP server or the website         |
 | [references/checklist.md](references/checklist.md)         | Before calling anything finished; any audit                              |
 | [references/header.md](references/header.md)               | The top of any app screen: one minimal glass header, and how to build it |
+| [references/tab-bars.md](references/tab-bars.md)           | The bottom bar: native tabs, shared behaviours, the bar index            |
+| [references/tab-bar-looks.md](references/tab-bar-looks.md) | Each custom bar's look, props and folded form                            |
 | [references/house-style.md](references/house-style.md)     | The project has no opinion, or the user asks for the SwipeUI look        |
 | [references/palettes.md](references/palettes.md)           | Starting an app's colours from a SwipeUI palette                         |
 | [references/seasons.md](references/seasons.md)             | A holiday or seasonal look over the app's own theme                      |
@@ -81,13 +83,15 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 | [references/learn.md](references/learn.md)                 | Updating a profile from edits                                            |
 | [references/authoring.md](references/authoring.md)         | Building or polishing reusable components                                |
 | [references/blocks.md](references/blocks.md)               | A whole app screen: which kit, and how every kit is wired                |
-| [references/kit-habit.md](references/kit-habit.md)         | Habit days, streak maths and HabitAdapter wiring                         |
-| [references/kit-stocks.md](references/kit-stocks.md)       | Watchlists, live ticks, symbol pages and MarketAdapter wiring            |
+| [references/kit-habit.md](references/kit-habit.md)         | Habit days, streak maths and HabitAdapter                                |
+| [references/kit-water.md](references/kit-water.md)         | Water days, pours and WaterAdapter                                       |
+| [references/kit-stocks.md](references/kit-stocks.md)       | Watchlists, live ticks, symbol pages and MarketAdapter                   |
+| [references/kit-shop.md](references/kit-shop.md)           | Store home, product page, checkout and ShopAdapter                       |
 | [references/kit-music.md](references/kit-music.md)         | Listening sessions, lyric seeking and queue order                        |
-| [references/kit-social.md](references/kit-social.md)       | Photo feed, story receipts, profiles and SocialAdapter wiring            |
+| [references/kit-social.md](references/kit-social.md)       | Photo feed, story receipts, profiles and SocialAdapter                   |
 | [references/social-media.md](references/social-media.md)   | One piece of a photo app: double-tap like, carousel, stories, feed posts |
 | [references/effects.md](references/effects.md)             | Confetti, fireworks, emoji, sparkles and snow: one effect per moment     |
-| [references/kit-assistant.md](references/kit-assistant.md) | Assistant streaming, history and adapter wiring                          |
+| [references/kit-assistant.md](references/kit-assistant.md) | Assistant streaming, history and its adapter                             |
 | [references/kit-chat.md](references/kit-chat.md)           | Messaging screens, adapter and audio hooks                               |
 | [references/kit-settings.md](references/kit-settings.md)   | Settings screens: the schema, values, adapter and routes                 |
 
@@ -106,4 +110,4 @@ Look at the user's deliberate edits, propose scoped preferences with evidence an
 
 ## What this version includes
 
-Version 0.6 adds the app header chapter: one minimal glass header on every screen. Versions 0.5.x added the Effects group, seasons (a Christmas look over any preset) and the Habit tracker and Stocks kits' recipes. Earlier versions added the layout safety rules, colour sets in the palettes, the chapter on interface words, a short plan before a new look, the template tells to leave out, how to confirm, a generated catalogue of every listed item and the pointer to the `swipeui-architecture` skill. It keeps everything 0.1 grew: the Blocks chapter with a recipe per kit, the AI and Social media groups, and the palettes. It bundles no scripts: auditing is done by reading the project's files, or with the MCP server's `audit_screen` where the client has it. Catalogue lookups go through the catalogue chapter, the CLI, the website and the MCP server's tools.
+Version 0.8 adds the Water tracker's recipe and the Shop's second round. Version 0.7 added the tab bars chapters (native tabs, shared behaviours, the looks of each custom bar) and the Shop kit, 0.6 the app header, and 0.5.x the Effects group, seasons and the Habit tracker and Stocks kits. Earlier versions added layout safety, palette colour sets, interface words, a generated catalogue of every listed item, the Blocks chapter, and the AI and Social media groups. It bundles no scripts: audit by reading the project's files, or with the MCP server's `audit_screen` where the client has it.

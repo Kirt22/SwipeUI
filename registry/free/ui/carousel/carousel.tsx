@@ -1,4 +1,4 @@
-// swipeui:carousel@3.3.0
+// swipeui:carousel@3.3.1
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComponentRef, ReactNode } from 'react';
 import { FlatList, I18nManager, Platform, ScrollView, View } from 'react-native';
@@ -285,6 +285,9 @@ export function Carousel({
             ref={ref}
             horizontal
             renderScrollComponent={renderPagesScrollView}
+            // iOS answers a tap on the status bar only while one scroll view on screen takes it: the
+            // page's own.
+            scrollsToTop={false}
             pagingEnabled
             inverted={I18nManager.isRTL}
             style={{
@@ -376,6 +379,7 @@ export function Carousel({
         <ScrollView
           ref={thumbnails}
           horizontal
+          scrollsToTop={false}
           showsHorizontalScrollIndicator={false}
           className="mt-4"
           style={{ flexGrow: 0 }}

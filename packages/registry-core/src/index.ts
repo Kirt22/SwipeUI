@@ -57,3 +57,15 @@ export { RETIRED_PRESETS, UNLISTED_ITEMS, isListed } from './listing.ts';
 export type { CardJob } from './card-jobs.ts';
 
 export { SUCCESS_BASE, SUCCESS_COLORS } from './success-palette.ts';
+export {
+  FREE_SKILLS,
+  PRO_SKILLS,
+  SKILLS_INSTALL_COMMAND,
+  SKILL_CATALOGUE,
+  findSkill,
+  skillBundleSchema,
+  skillFilePathSchema,
+  skillIndexSchema,
+  skillNameSchema,
+} from './skills.ts';
+export type { SkillBundle, SkillEntry, SkillIndex, SkillName } from './skills.ts';

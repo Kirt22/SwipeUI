@@ -23,8 +23,10 @@ export const BLOCK_FAMILIES = [
   'music',
   'video',
   'food',
+  'shop',
   'fitness',
   'habit',
+  'water',
   'stocks',
   'energy',
 ] as const;

@@ -55,4 +55,23 @@ Turn on typed routes in the app config (`experiments.typedRoutes`). `router.push
 
 ## Guards
 
-Redirect signed-out users in a layout, from the session store: `if (!userId) return <Redirect href="/sign-in" />`. Don't check the session in every screen.
+Guard signed-in screens once, in the root layout, from the session store. Don't check the session in every screen.
+
+```tsx
+const signedIn = useSessionStore((s) => s.userId !== null);
+
+return (
+  <Stack screenOptions={{ headerShown: false }}>
+    <Stack.Protected guard={signedIn}>
+      <Stack.Screen name="(app)" />
+    </Stack.Protected>
+    <Stack.Protected guard={!signedIn}>
+      <Stack.Screen name="sign-in" />
+    </Stack.Protected>
+  </Stack>
+);
+```
+
+- When a guard turns false, its screens close and leave the history, and the router opens a screen that is still allowed.
+- `Stack.Protected` needs Expo SDK 53 or later. On an older SDK, return `<Redirect href="/sign-in" />` from the signed-in group's layout instead.
+- **A guard only hides screens.** It runs on the device, so the server must still authorise every request.

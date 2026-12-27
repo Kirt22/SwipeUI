@@ -9,7 +9,7 @@ The project's own design is the top layer. This file covers where it lives, how 
 3. **The project's design system as the code shows it:** the theme file's tokens, the fonts, the spacing and radius scale, existing components and screens, the brand.
 4. **SwipeUI house style,** only for whatever the first three leave open.
 
-When two layers disagree, the higher one wins, quietly. Don't lecture the user about a house default they chose not to follow. Mention a conflict only when it has a cost they may not have seen (a contrast failure, a touch target under 44pt, a pattern that breaks on a small phone), and mention it once.
+When two layers disagree, the higher one wins, quietly. Don't lecture the user about a house default they chose not to follow. Mention a conflict only when it has a cost they may not have seen (a contrast failure, a touch target under 44pt on iOS or 48dp on Android, a pattern that breaks on a small phone), and mention it once.
 
 If a request contradicts the recorded profile ("make this one screen dense" in an app whose profile says comfortable), do it for this request and leave the profile alone. Offer to record it only if the user says it should apply from now on.
 

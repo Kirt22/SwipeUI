@@ -56,6 +56,7 @@ export const categorySchema = z.enum([
   'Overlays and iOS modals',
   'Glass',
   'Navigation',
+  'Tab bars',
   'Charts',
   'Special',
   'Screen blocks',

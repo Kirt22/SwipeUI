@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- `get_skill` knows the Pro skills by name. Ask for one (`swipeui-select`, or `select`) and it says what the skill does and gives the CLI command that installs it with your licence key. The server never holds, fetches or returns a Pro skill's text. The design and architecture skills stay free and are served as before.
+- `get_skill` also takes the free skills' full names (`swipeui-design`, `swipeui-architecture`), and a name it doesn't know is answered with the skills it serves.
+- Ships the SwipeUI design skill 0.8.4 and architecture skill 0.1.2.
+
 ## 0.1.1
 
 - Fixed: `search_components`, `list_components`, `get_component`, `get_install_command`, `list_themes` and `get_theme` answered "The registry's catalog.json isn't valid" once the registry added the Effects category. The catalogue is now read entry by entry: a category or a field added after a release is accepted, and one entry a release can't read never hides the others.

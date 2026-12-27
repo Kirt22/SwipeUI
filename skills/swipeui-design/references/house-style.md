@@ -10,7 +10,7 @@ The defaults the SwipeUI library is built to. Use them when the project has no o
 - **Quiet surfaces.** Fields, triggers and resting controls use a soft tinted fill with no border. Focus adds a thin ring and a soft halo. Outline, underline and ghost looks exist as options, not as the default.
 - **Elevation for groups.** Content with several parts, or a short workflow (a product row, a setup checklist, a usage summary), sits on one raised, borderless card. Small indicators (a badge, a spinner, page dots) stay flat and light.
 - **One clear primary action,** sized for its job. A checkout button can span the width; a secondary control never does.
-- **Compact, not cramped.** Controls and cards are sized to their content. Visible size can be small while the touch area stays 44pt.
+- **Compact, not cramped.** Controls and cards are sized to their content. Visible size can be small while the touch area stays at least 44pt on iOS and 48dp on Android.
 - **One glass header.** Every screen has the same top bar: a glass circle button at the start, the title centred, a glass circle button at the end, and no other block at the top. Content scrolls under it into a blur ([header.md](header.md)).
 - **Minimal chrome.** Menus without a title or Close button, sheets with just a handle, cards without a redundant check mark. If the context already says it, don't repeat it.
 - **Alignment follows the control.** A compact control that centres itself gets a centred label and message. A full-width field keeps its label at the leading edge.
@@ -30,7 +30,7 @@ The defaults the SwipeUI library is built to. Use them when the project has no o
 - **Real icons,** drawn as icons. Never a text character standing in for one.
 - **Relevant imagery** where a real product would have it: a product photo in a cart row, a portrait in an avatar. The app supplies images; components take them as props.
 - **Distinct demo variants.** Each board demonstrates a distinct capability, interaction contract or meaningful layout. Changed data, imagery or initial shared-control values belong as options on one board; do not add repetitive variants. Buyer-facing appearance/state props remain available.
-- **Demo placement and controls.** Center bounded demos vertically and let tall content scroll from the top. Keep screen-edge components anchored. Use the active preset’s demo action radius and keep 44pt touch targets. Default uses pills and Cinema uses compact rectangular corners.
+- **Demo placement and controls.** Center bounded demos vertically and let tall content scroll from the top. Keep screen-edge components anchored. Use the active preset’s demo action radius and keep touch targets of 44pt on iOS and 48dp on Android. Default uses pills and Cinema uses compact rectangular corners.
 - **Glass material.** Apply it to a component-owned surface that benefits from it. Keep artwork, semantic status treatments and OS chrome intact. Keep the authored label and icon colors in every state. Place Glass over the original fill on paired surfaces and use palette-owned tints for dedicated fills, quiet washes and edges. Keep the same status treatment in the solid accessibility fallback.
 - **Real examples.** Demo and placeholder content describes a believable job (an offline notice, a resend-code timer, a pricing choice), not "Lorem ipsum" or "Item 1".
 - **Ready-made presets** for the common cases (for example offline, maintenance and load-failed notices), each open to override.

@@ -1,4 +1,4 @@
-// swipeui:tab-bar-core@1.5.0
+// swipeui:tab-bar-core@1.7.1
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, Platform, StyleSheet } from 'react-native';
 import type { ReactNode } from 'react';
@@ -35,6 +35,8 @@ export type TabBarScreenOptions = {
   tabBarHideOnKeyboard?: boolean;
   /** Only `display: 'none'` is read; it hides the bar for that screen. */
   tabBarStyle?: unknown;
+  /** Only `display: 'none'` is read; it leaves the tab out, as Expo Router's `href: null` does. */
+  tabBarItemStyle?: unknown;
 };
 
 /** The event a bar emits; the navigator answers whether a listener prevented it. */
@@ -60,7 +62,7 @@ export type TabBarEmitter = { emit(event: TabBarEvent): EmitResult };
 type TabBarCommonProps = {
   /** Local motion feel or spring override. @default the app feel */
   motion?: MotionOverride;
-  state: { index: number; routes: readonly TabBarRoute[] };
+  state: { index: number; routes: readonly TabBarRoute[]; history?: readonly unknown[] };
   descriptors: Record<string, { options: TabBarScreenOptions }>;
   insets: { top: number; right: number; bottom: number; left: number };
 };
@@ -169,6 +171,18 @@ export function floatingTabBarHeight(bottomInset: number, barHeight: number, gap
   return Math.max(0, bottomInset) + gap + barHeight;
 }
 
+/**
+ * Where the bar rests among the tabs it shows: on the open one or, while a hidden tab's screen is
+ * open, on the last one in the navigator's history, else the first.
+ */
+function restingIndex(state: TabBarCommonProps['state'], shown: readonly TabBarRoute[]): number {
+  const indexOf = (key: unknown) => shown.findIndex((route) => route.key === key);
+  const open = indexOf(state.routes[state.index]?.key);
+  if (open >= 0) return open;
+  const visited = (state.history ?? []).map((entry) => indexOf((entry as { key?: unknown }).key));
+  return visited.filter((index) => index >= 0).at(-1) ?? 0;
+}
+
 function isDisplayNone(style: unknown): boolean {
   // Animated values can't be flattened; a hidden bar is always a plain `display: 'none'`.
   const flat = StyleSheet.flatten(style as Parameters<typeof StyleSheet.flatten>[0]) as
@@ -210,7 +224,8 @@ export function useKeyboardVisible(enabled = true): boolean {
  * props (Expo Router or React Navigation), emits `tabPress` and `tabLongPress`
  * like the built-in bars, navigates unless a listener prevents it, plays a
  * selection haptic on change and hides the bar for the keyboard or
- * `tabBarStyle: { display: 'none' }`.
+ * `tabBarStyle: { display: 'none' }`. A tab hidden with `href: null` or
+ * `tabBarItemStyle: { display: 'none' }` is left out.
  *
  * @example
  * function MyTabBar(props: TabBarProps) {
@@ -263,9 +278,13 @@ export function useTabBar(props: TabBarProps, options: UseTabBarOptions = {}): T
     }
   };
 
-  const items = state.routes.map((route, index): TabBarItem => {
+  // Expo Router 57 and React Navigation hand a custom bar its hidden tabs too; SDK 58 drops them.
+  const shown = state.routes.filter(
+    (route) => !isDisplayNone(descriptors[route.key]?.options.tabBarItemStyle),
+  );
+  const items = shown.map((route, index): TabBarItem => {
     const screen = descriptors[route.key]?.options ?? {};
-    const isFocused = index === state.index;
+    const isFocused = route.key === focusedRoute?.key;
     const label =
       typeof screen.tabBarLabel === 'string' ? screen.tabBarLabel : (screen.title ?? route.name);
     const badge = screen.tabBarBadge;
@@ -298,7 +317,7 @@ export function useTabBar(props: TabBarProps, options: UseTabBarOptions = {}): T
 
   return {
     items,
-    activeIndex: state.index,
+    activeIndex: restingIndex(state, shown),
     onSelectionSettled,
     hidden: isDisplayNone(focusedOptions?.tabBarStyle) || (hideOnKeyboard && keyboardVisible),
     insets,

@@ -1,4 +1,4 @@
-// swipeui:chip-group@2.0.0
+// swipeui:chip-group@2.0.1
 /** Which options show while folded: the first `maxVisible`, plus any chosen ones further on. */
 export function visibleOptions<T extends { value: string }>(
   options: readonly T[],

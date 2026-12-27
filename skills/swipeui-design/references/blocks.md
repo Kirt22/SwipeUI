@@ -23,7 +23,9 @@ A kit is a set of finished screens for one kind of app, such as Settings. Before
 | AI assistant  | Pro  | `assistant-home`, `assistant-chat`, `assistant-history`                             | [kit-assistant.md](kit-assistant.md) |
 | Social        | Pro  | `social-feed`, `social-reels`, `social-explore`, `social-stories`, `social-profile` | [kit-social.md](kit-social.md)       |
 | Music         | Pro  | `music-home`, `music-player`, `music-album`                                         | [kit-music.md](kit-music.md)         |
+| Shop          | Pro  | `shop-home`, `shop-product`, `shop-checkout`                                        | [kit-shop.md](kit-shop.md)           |
 | Habit tracker | Pro  | `habit-today`, `habit-detail`                                                       | [kit-habit.md](kit-habit.md)         |
+| Water tracker | Pro  | `water-today`, `water-history`                                                      | [kit-water.md](kit-water.md)         |
 | Stocks        | Pro  | `stocks-watchlist`, `stocks-detail`                                                 | [kit-stocks.md](kit-stocks.md)       |
 
 <!-- end kit catalogue -->

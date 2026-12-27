@@ -25,7 +25,7 @@ Where the project leaves the look open, the subject decides its character: what 
 ## Density and proportion
 
 - Size things to their content. Avoid tall minimum heights "for balance"; empty space inside a control reads as unfinished.
-- Compact visuals, generous targets: a 32pt pill can still have a 44pt touch area.
+- Compact visuals, generous targets: a 32pt pill can still have a 44pt (iOS) or 48dp (Android) touch area.
 - Remove chrome that repeats what is already obvious: a title that restates the trigger, a Close button on something that dismisses by swipe or tap-outside, a check mark on a card that is already highlighted.
 - Keep geometry steady. Reserve width for values that change and keep labels on one line, so nothing jumps when state changes.
 

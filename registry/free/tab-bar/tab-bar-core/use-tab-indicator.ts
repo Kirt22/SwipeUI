@@ -1,4 +1,4 @@
-// swipeui:tab-bar-core@1.5.0
+// swipeui:tab-bar-core@1.7.1
 // The drag uses Gesture Handler's builder API, which versions 2 and 3 both support.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Gesture } from 'react-native-gesture-handler';

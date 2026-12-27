@@ -10,7 +10,7 @@ Paste this into `AGENTS.md`, `CLAUDE.md` or your editor's rules file. It is the 
 - Give every app screen the same minimal header, unless the project already has its own: SwipeUI's `header-search` with a glass circle button at the start (back or close), the title centred and one glass circle button at the end. No extra top block, no row of icons.
 - Confirm with the right weight: a risky choice with a safer alternative (Delete, where Archive would also do) asks in a minimal bottom sheet offering both; a simple yes or no, such as Sign out, uses a compact dialog. Give a row a subtitle only when its title alone can't say what it does.
 - Buttons say what they do ("Save changes", not "Submit"), errors say what happened and what to do next, and nothing on screen is template filler.
-- Cover loading, empty, error and disabled states. Keep touch targets at 44pt or more and give every control a label.
+- Cover loading, empty, error and disabled states. Keep touch targets at 44pt or more on iOS and 48dp or more on Android, and give every control a label.
 - Keep layouts whole at any text size and width: text stops at the text limit (SwipeUI's `Text` applies it; a raw text or input passes `maxFontSizeMultiplier`), text in a box that can't grow has `numberOfLines`, and sizes come from the parent's width, never the device.
 - Before finishing, run the checklist, look at the result, and tell me what you assumed and what you couldn't verify.
 - Ask before changing `DESIGN.md`, `.swipeui/profile.json` or the theme file. Learn from my edits only when I ask.

@@ -3,7 +3,7 @@ name: swipeui-architecture
 description: Architecture, state and coding conventions for React Native and Expo apps built with SwipeUI. Use when adding a feature or screen, wiring a SwipeUI kit to real data, setting up global state or server data, structuring or refactoring an app, deciding where code belongs, or reviewing React Native code. Covers feature folders, MVVM (views, view-model hooks, models), Zustand and TanStack Query, services and repositories, Expo Router, naming, testing and the principles that keep an app easy to change. Puts the project's existing architecture first.
 license: MIT
 metadata:
-  version: '0.1.1'
+  version: '0.1.2'
 ---
 
 # SwipeUI architecture

@@ -1,4 +1,4 @@
-// swipeui:morph-select@1.1.1
+// swipeui:morph-select@1.1.2
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentRef } from 'react';
 import {
@@ -190,6 +190,11 @@ export function MorphSelect<T extends string>({
   const [flight, setFlight] = useState(0);
   const pillRef = useRef<ComponentRef<typeof View>>(null);
   const [pill, setPill] = useState<WindowRect | null>(null);
+  // Where the panel's layer starts in the window: its corner, or further in when the overlay
+  // provider does, as inside a sheet or below a header. Everything here is worked out in the
+  // window, so the frame takes this off.
+  const layerRef = useRef<ComponentRef<typeof View>>(null);
+  const [layer, setLayer] = useState<{ x: number; y: number } | null>(null);
   const [panelSize, setPanelSize] = useState({ width: panelWidth, height: 0 });
   const screen = useWindowDimensions();
   const rtl = I18nManager.isRTL;
@@ -208,64 +213,67 @@ export function MorphSelect<T extends string>({
 
   // The morph: 0 is the pill's frame, 1 the panel's.
   const progress = useSharedValue(0);
+  /** Runs the morph to the panel or back to the pill, and says how long that takes. */
+  const morphTo = useCallback(
+    (target: 0 | 1) => {
+      const duration = overlay.reduced ? overlay.fade.duration : overlay.spring.duration;
+      progress.set(
+        overlay.reduced ? withTiming(target, { duration }) : withSpring(target, overlay.spring),
+      );
+      return duration;
+    },
+    [overlay, progress],
+  );
   const finish = useCallback(() => {
     setMounted(false);
+    setLayer(null);
     setQuery('');
   }, []);
   // The panel unmounts once the fold-back has run its course (the overlay role's own duration), so
   // it doesn't rely on an animation callback the web bridge may not deliver.
   const unmountTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(unmountTimer.current), []);
-  const settle = useCallback(
-    (target: 0 | 1, instant = false) => {
-      clearTimeout(unmountTimer.current);
-      if (instant) {
-        progress.set(target);
-        if (target === 0) finish();
-        return;
-      }
-      const duration = overlay.reduced ? overlay.fade.duration : overlay.spring.duration;
-      progress.set(
-        overlay.reduced ? withTiming(target, { duration }) : withSpring(target, overlay.spring),
-      );
-      if (target === 0) unmountTimer.current = setTimeout(finish, duration);
-    },
-    [finish, overlay, progress],
-  );
-  // The pill's place in the window. The morph starts once it's known, so it grows from the pill.
-  const measurePill = useCallback((then: () => void) => {
+  // The pill's place in the window, and the layer's: measured as the panel opens, and once more
+  // when a new layer is laid out.
+  const measurePill = useCallback(() => {
     const node = pillRef.current as unknown as {
       measureInWindow?: (callback: (x: number, y: number, w: number, h: number) => void) => void;
     } | null;
-    if (!node?.measureInWindow) {
-      then();
-      return;
-    }
-    node.measureInWindow((x, y, width, height) => {
-      setPill({ x, y, width, height });
-      then();
-    });
+    node?.measureInWindow?.((x, y, width, height) => setPill({ x, y, width, height }));
+  }, []);
+  const measureLayer = useCallback(() => {
+    layerRef.current?.measureInWindow((x, y) =>
+      setLayer((old) => (old?.x === x && old.y === y ? old : { x, y })),
+    );
   }, []);
   const show = useCallback(
     (instant = false) => {
       if (disabled) return;
+      // Reopened while it folds back, the panel stays.
+      clearTimeout(unmountTimer.current);
       setMounted(true);
       setOpen(true);
-      if (instant) settle(1, true);
-      measurePill(() => {
-        if (!instant) settle(1);
-      });
+      if (instant) progress.set(1);
+      measurePill();
+      measureLayer();
     },
-    [disabled, measurePill, settle],
+    [disabled, measureLayer, measurePill, progress],
   );
+  // The morph starts once both places are known, so it grows from the pill. Held open, the panel
+  // is at its full size from the start.
+  const placed = pill !== null && layer !== null;
+  useEffect(() => {
+    if (open && placed && !held) morphTo(1);
+  }, [held, morphTo, open, placed]);
   const close = useCallback(() => {
     setOpen(false);
     setHeld(false);
-    settle(0);
+    clearTimeout(unmountTimer.current);
+    unmountTimer.current = setTimeout(finish, morphTo(0));
     // Focus goes back to the pill on the web.
     if (Platform.OS === 'web')
       requestAnimationFrame(() => (pillRef.current as { focus?: () => void } | null)?.focus?.());
-  }, [settle]);
+  }, [finish, morphTo]);
 
   const filtered = useMemo(
     () => (searching && query.trim() ? matchOptions(query, options) : options),
@@ -372,11 +380,11 @@ export function MorphSelect<T extends string>({
   const panelGlass = useThemeSurface('menu', 'rounded-none');
   const frameStyle = useAnimatedStyle(() => {
     const p = Math.min(1, Math.max(0, progress.get()));
-    if (!pill || !rect) return { opacity: 0 };
+    if (!pill || !rect || !layer) return { opacity: 0 };
     return {
       opacity: 1,
-      left: pill.x + (rect.x - pill.x) * p,
-      top: pill.y,
+      left: pill.x + (rect.x - pill.x) * p - layer.x,
+      top: pill.y - layer.y,
       width: pill.width + (rect.width - pill.width) * p,
       height: pill.height + (rect.height - pill.height) * p,
       borderRadius: Math.min(pillRadius, pill.height / 2) * (1 - p) + 16 * p,
@@ -428,8 +436,11 @@ export function MorphSelect<T extends string>({
 
   const panel = (
     <View
+      ref={layerRef}
+      collapsable={false}
       className="absolute left-0 top-0 right-0 bottom-0"
       pointerEvents="box-none"
+      onLayout={measureLayer}
       onKeyDown={
         ((event: SelectionKeyEvent) => {
           if (keyOf(event) === 'Escape') close();
@@ -491,7 +502,8 @@ export function MorphSelect<T extends string>({
               />
             </View>
           ) : null}
-          <ScrollView showsVerticalScrollIndicator={false}
+          <ScrollView
+            showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
             scrollEventThrottle={16}
             onScroll={(event) => {
@@ -537,14 +549,15 @@ export function MorphSelect<T extends string>({
           </Pressable>
         </View>
       </GestureDetector>
-      {/* The panel's natural height, measured from a copy laid out off-screen (field pitfall 31). */}
+      {/* The panel's natural height, measured from a copy laid out off-screen (field pitfall 31).
+          It stands on the pill's bottom edge, so a web page never grows to hold it. */}
       {mounted ? (
         <View
           pointerEvents="none"
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
           className="absolute opacity-0"
-          style={{ width: rect?.width ?? panelWidth, left: -10000 }}
+          style={{ width: rect?.width ?? panelWidth, left: -10000, bottom: 0 }}
         >
           <View
             onLayout={(event) => {

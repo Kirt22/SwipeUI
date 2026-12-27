@@ -1,11 +1,23 @@
 import { fromOklab, luminance, mix, toOklab } from './color.ts';
 
-/** A palette's colours in the order its slide prints them: five, or four (a gradient or a set). */
+/**
+ * A palette's colours in the order its slide prints them: five, four (a gradient or a set), or a
+ * colour pair's two, with two shades where its slides print them.
+ */
 type Steps =
-  readonly [string, string, string, string, string] | readonly [string, string, string, string];
+  | readonly [string, string, string, string, string]
+  | readonly [string, string, string, string]
+  | readonly [string, string];
 
-/** What the tone of a palette depends on: its colours, and a colour set's main one. */
-export type PaletteColours = { readonly steps: Steps; readonly main?: string };
+/**
+ * What the tone of a palette depends on: its colours, a colour set's main one, and a colour pair's
+ * names, which mark it as a pair.
+ */
+export type PaletteColours = {
+  readonly steps: Steps;
+  readonly main?: string;
+  readonly names?: readonly [string, string];
+};
 
 /** The five steps a theme reads, darkest first (see {@link themeRamp}). */
 export type Ramp = readonly [string, string, string, string, string];
@@ -20,12 +32,52 @@ const WHITE = '#ffffff';
 
 /** Whether a palette is a gradient's four colours (from, via, via, to). */
 export function isGradient(palette: PaletteColours): boolean {
-  return palette.steps.length === 4 && palette.main === undefined;
+  return palette.steps.length === 4 && palette.main === undefined && palette.names === undefined;
 }
 
 /** Whether a palette is a colour set's: four colours in no order of lightness and its main one. */
 export function isSet(palette: PaletteColours): boolean {
   return palette.main !== undefined;
+}
+
+/** Whether a palette is a colour pair: two named colours, and the shades its slides print. */
+export function isPair(palette: PaletteColours): boolean {
+  return palette.names !== undefined;
+}
+
+/**
+ * A colour pair's colours by what its theme does with them. `light` is the lighter of its two
+ * colours: the buttons, links and active tab in dark mode, and the secondary buttons in light.
+ * `deep` is the other: the buttons, links and active tab in light mode, and the surfaces of dark
+ * mode. `pale` is light mode's screen and dark mode's text: the palest shade its slides print, or
+ * a pale tint of the light colour. `dark` is dark mode's screen and light mode's text: the deepest
+ * shade its slides print, else the deep colour itself when it is dark enough for a screen, else a
+ * deep shade of it.
+ */
+export type PairParts = {
+  readonly light: string;
+  readonly deep: string;
+  readonly pale: string;
+  readonly dark: string;
+};
+
+/** A colour's hue at another OKLab lightness, its chroma scaled. */
+function tone(colour: string, lightness: number, chroma: number): string {
+  const [, a, b] = toOklab(colour);
+  return fromOklab([lightness, a * chroma, b * chroma]);
+}
+
+/** A colour pair's colours by role (see {@link PairParts}); for any other palette, undefined. */
+export function pairParts(palette: PaletteColours): PairParts | undefined {
+  if (palette.names === undefined) return undefined;
+  const [first, second, palest, deepest] = palette.steps;
+  const [light, deep] = luminance(first) >= luminance(second) ? [first, second] : [second, first];
+  return {
+    light,
+    deep,
+    pale: palest ?? tone(light, 0.97, 0.25),
+    dark: deepest ?? (luminance(deep) <= DARK_BASE ? deep : tone(deep, 0.22, 0.6)),
+  };
 }
 
 /**
@@ -70,10 +122,13 @@ export function lightestFirst(palette: { readonly steps: Steps }): boolean {
   return steps.length === 5 && luminance(steps[0]) > luminance(steps[4]);
 }
 
-/** A palette's colours darkest first, as a new list: five steps, or a gradient's four by lightness. */
+/**
+ * A palette's colours darkest first, as a new list: five steps, or a gradient's, a set's or a
+ * pair's by lightness.
+ */
 export function darkestFirst(palette: { readonly steps: Steps }): string[] {
   const { steps } = palette;
-  if (steps.length === 4) return [...steps].sort((a, b) => luminance(a) - luminance(b));
+  if (steps.length !== 5) return [...steps].sort((a, b) => luminance(a) - luminance(b));
   return lightestFirst(palette) ? [...steps].reverse() : [...steps];
 }
 
@@ -87,8 +142,12 @@ export function darkestFirst(palette: { readonly steps: Steps }): string[] {
  */
 export type PaletteTone = 'dark' | 'light';
 
-/** Whether a palette is dark or light: see {@link PaletteTone}. */
+/**
+ * Whether a palette is dark or light: see {@link PaletteTone}. A colour pair counts as dark: its
+ * scenes are drawn on its deep colour, with its light colour shining out of them.
+ */
 export function paletteTone(palette: PaletteColours): PaletteTone {
+  if (isPair(palette)) return 'dark';
   const parts = setParts(palette);
   if (parts) return parts.pale === undefined ? 'dark' : 'light';
   const [base] = themeRamp(palette);
@@ -107,10 +166,14 @@ export function paletteTone(palette: PaletteColours): PaletteTone {
  *   cards, borders, buttons and highlights.
  *
  * A colour set's four colours give the same ramp as a gradient's, sorted by lightness, but its
- * theme reads its parts instead (see {@link setParts}).
+ * theme reads its parts instead (see {@link setParts}). So does a colour pair's: its ramp runs from
+ * its dark part to its pale one, through its deep colour, the two colours' mix and its light colour
+ * (see {@link pairParts}).
  */
-export function themeRamp(palette: { readonly steps: Steps }): Ramp {
+export function themeRamp(palette: PaletteColours): Ramp {
   const { steps } = palette;
+  const pair = pairParts(palette);
+  if (pair) return [pair.dark, pair.deep, mix(pair.deep, pair.light, 0.5), pair.light, pair.pale];
   if (steps.length === 5) {
     const [a, b, c, d, e] = lightestFirst(palette) ? [...steps].reverse() : steps;
     return [a ?? WHITE, b ?? WHITE, c ?? WHITE, d ?? WHITE, e ?? WHITE];

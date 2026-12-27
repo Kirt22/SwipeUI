@@ -1,4 +1,4 @@
-// swipeui:rating@2.0.1
+// swipeui:rating@2.1.0
 import type { ReactNode } from 'react';
 import { I18nManager, Platform, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
@@ -13,7 +13,7 @@ import type { SelectionHaptics } from '@/components/swipeui/lib/selection-core';
 import { keyOf } from '@/components/swipeui/lib/selection-core';
 import { Pressable } from '@/components/swipeui/ui/pressable';
 import { SlotText } from '@/components/swipeui/ui/slot-text';
-import { RATING_PALETTE } from '@/components/swipeui/ui/rating-palette';
+import { RATING_PALETTE, RATING_SHAPES } from '@/components/swipeui/ui/rating-palette';
 import { useRating } from '@/components/swipeui/ui/use-rating';
 export type RatingProps = {
   /** Controlled score. */ value?: number;
@@ -171,13 +171,7 @@ function RatingGlyph({
         stroke={paint}
         strokeWidth={1.6}
       >
-        <Path
-          d={
-            icon === 'heart'
-              ? 'M12 20C8 17 3 13.5 3 8.7 3 3.8 9 2 12 6.1 15 2 21 3.8 21 8.7 21 13.5 16 17 12 20Z'
-              : 'M12 2.5 15 8.6 21.7 9.6 16.8 14.3 18 21 12 17.8 6 21 7.2 14.3 2.3 9.6 9 8.6Z'
-          }
-        />
+        <Path d={RATING_SHAPES[icon]} />
       </Svg>
     );
   return (

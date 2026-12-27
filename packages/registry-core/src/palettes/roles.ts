@@ -11,8 +11,8 @@ import {
   withAlpha,
 } from './color.ts';
 import type { Palette } from './schema.ts';
-import { darkestFirst, paletteTone, setParts, themeRamp } from './tone.ts';
-import type { PaletteColours, Ramp, SetParts } from './tone.ts';
+import { darkestFirst, pairParts, paletteTone, setParts, themeRamp } from './tone.ts';
+import type { PairParts, PaletteColours, Ramp, SetParts } from './tone.ts';
 
 export type PaletteScheme = 'light' | 'dark';
 
@@ -73,11 +73,12 @@ const WHITE = '#ffffff';
 
 /**
  * The colour a palette is known by: a dark palette's accent, a light palette's vivid end, a colour
- * set's main colour. Always one of its printed colours: for a gradient, its brightest or its
- * deepest.
+ * set's main colour, a colour pair's first. Always one of its printed colours: for a gradient, its
+ * brightest or its deepest.
  */
 export function paletteAccent(palette: PaletteColours): string {
   if (palette.main !== undefined) return palette.main;
+  if (palette.names !== undefined) return palette.steps[0];
   const ramp = themeRamp(palette);
   return paletteTone(palette) === 'dark' ? ramp[3] : ramp[0];
 }
@@ -520,6 +521,156 @@ function setDarkTokens(parts: SetParts): PaletteTokens {
   };
 }
 
+/**
+ * A colour pair's five chart colours: its two colours, then its third printed colour where it has
+ * one apart from them and the screen (else their mix), a tint of the first, and the second turned a
+ * little toward the first, each deepened or lightened only as far as it takes to show on the screen.
+ */
+function pairCharts(
+  first: string,
+  second: string,
+  third: string | undefined,
+  background: string,
+): Pick<PaletteTokens, 'chart-1' | 'chart-2' | 'chart-3' | 'chart-4' | 'chart-5'> {
+  const shows = (colour: string) => ensureContrast(colour, [background], SHOWS);
+  const one = shows(first);
+  const two = shows(second);
+  const own = third !== undefined && ![first, second, background].includes(third);
+  return {
+    'chart-1': one,
+    'chart-2': two,
+    'chart-3': shows(own ? third : mix(one, two, 0.5)),
+    'chart-4': shows(mix(one, background, 0.4)),
+    'chart-5': shows(mix(two, one, 0.3)),
+  };
+}
+
+/** A colour pair's parts in lower case, as tokens are written. */
+function lowerPair(parts: PairParts): PairParts {
+  return {
+    light: parts.light.toLowerCase(),
+    deep: parts.deep.toLowerCase(),
+    pale: parts.pale.toLowerCase(),
+    dark: parts.dark.toLowerCase(),
+  };
+}
+
+/**
+ * A colour pair in light mode: its pale part as the screen, with cards a little
+ * whiter, its dark part as text, and its deep colour on buttons, links and the active tab under a
+ * white label. Its light colour, as printed, fills secondary buttons, so both colours show.
+ */
+function pairLightTokens(parts: PairParts): PaletteTokens {
+  const { light, deep, pale, dark } = lowerPair(parts);
+  const background = pale;
+  const card = mix(WHITE, background, 0.45);
+  const elevated = mix(WHITE, background, 0.25);
+  const accentFill = mix(background, deep, 0.1);
+  const glassTint = withAlpha(background, 0.6);
+  const glass = [background, card, elevated].map((under) => composite(glassTint, under));
+  const foreground = ensureContrast(dark, [background, card, elevated, ...glass], 7);
+  // Quiet text: the text eased toward the screen, as far as AA allows. A pair's deep colour can
+  // be its text as well, so easing toward it would change nothing.
+  const quiet = ensureContrast(
+    mix(foreground, background, 0.4),
+    [background, card, elevated, ...glass],
+    AA,
+  );
+  // Coloured text, links, the ring and the active tab: the deep colour, deepened where it must be.
+  const ink = ensureContrast(deep, [background, card, accentFill, ...glass], AA);
+  const label =
+    firstReadable([WHITE, background], [deep]) ?? ensureContrast(background, [deep], AA);
+  return {
+    background,
+    foreground,
+    card,
+    'card-foreground': foreground,
+    popover: elevated,
+    'popover-foreground': foreground,
+    primary: deep,
+    'primary-foreground': label,
+    secondary: light,
+    'secondary-foreground': ensureContrast(foreground, [light], AA),
+    muted: card,
+    'muted-foreground': quiet,
+    accent: accentFill,
+    'accent-foreground': ink,
+    border: mix(background, foreground, 0.12),
+    input: ensureContrast(mix(background, foreground, 0.3), [background, card], CONTROL),
+    ring: ink,
+    surface: background,
+    'surface-elevated': elevated,
+    'glass-tint': glassTint,
+    'tab-active': ink,
+    'tab-inactive': quiet,
+    ...pairCharts(deep, light, dark, background),
+  };
+}
+
+/** A dark screen lit toward a colour until it reaches a lightness (see `setDarkTokens`). */
+function litToward(background: string, toward: string, step: number, floor: number): string {
+  const [base] = toOklab(background);
+  const [end] = toOklab(toward);
+  const target = Math.max(base + step, floor);
+  return end > base
+    ? mix(background, toward, Math.min(1, (target - base) / (end - base)))
+    : background;
+}
+
+/**
+ * A colour pair in dark mode: its dark part as the screen, surfaces lit toward its
+ * deep colour (toward its pale part when the deep colour is the screen itself), its deep colour as
+ * printed on secondary buttons where it isn't the screen, its pale part as text, and its light
+ * colour on buttons, links and the active tab, with whichever label reads.
+ */
+function pairDarkTokens(parts: PairParts): PaletteTokens {
+  const { light, deep, pale, dark } = lowerPair(parts);
+  const background = dark;
+  const own = deep !== dark;
+  const lift = own ? deep : pale;
+  const card = litToward(background, lift, 0.05, 0.22);
+  const elevated = litToward(background, lift, 0.09, 0.27);
+  const secondary = own ? deep : litToward(background, lift, 0.15, 0.32);
+  const accentFill = litToward(background, light, 0.08, 0.25);
+  const glassTint = withAlpha(background, 0.8);
+  const glass = [background, card, elevated].map((under) => composite(glassTint, under));
+  const foreground = ensureContrast(pale, [background, card, elevated, ...glass], 7);
+  const quiet = ensureContrast(
+    mix(foreground, light, 0.45),
+    [background, card, elevated, ...glass],
+    AA,
+  );
+  // Coloured text, links, the ring and the active tab: the light colour, lightened where it must be.
+  const ink = ensureContrast(light, [background, card, accentFill, ...glass], AA);
+  const label =
+    firstReadable([WHITE, background], [light]) ?? ensureContrast(background, [light], AA);
+  return {
+    background,
+    foreground,
+    card,
+    'card-foreground': foreground,
+    popover: elevated,
+    'popover-foreground': foreground,
+    primary: light,
+    'primary-foreground': label,
+    secondary,
+    'secondary-foreground': ensureContrast(foreground, [secondary], AA),
+    muted: card,
+    'muted-foreground': quiet,
+    accent: accentFill,
+    'accent-foreground': ink,
+    border: litToward(background, lift, 0.12, 0.3),
+    input: ensureContrast(litToward(background, lift, 0.25, 0.45), [background, card], CONTROL),
+    ring: ink,
+    surface: background,
+    'surface-elevated': elevated,
+    'glass-tint': glassTint,
+    'tab-active': ink,
+    'tab-inactive': quiet,
+    ...pairCharts(light, deep, pale, background),
+  };
+}
+
 const cache = new WeakMap<Palette, Record<PaletteScheme, PaletteTokens>>();
 
 /**
@@ -529,13 +680,16 @@ const cache = new WeakMap<Palette, Record<PaletteScheme, PaletteTokens>>();
 export function paletteTokens(palette: Palette, scheme: PaletteScheme): PaletteTokens {
   let tokens = cache.get(palette);
   if (!tokens) {
+    const pair = pairParts(palette);
     const parts = setParts(palette);
     const ramp = themeRamp(palette);
-    tokens = parts
-      ? { light: setLightTokens(parts), dark: setDarkTokens(parts) }
-      : paletteTone(palette) === 'dark'
-        ? { light: lightTokens(ramp), dark: darkTokens(ramp) }
-        : { light: paleLightTokens(ramp), dark: paleDarkTokens(ramp) };
+    tokens = pair
+      ? { light: pairLightTokens(pair), dark: pairDarkTokens(pair) }
+      : parts
+        ? { light: setLightTokens(parts), dark: setDarkTokens(parts) }
+        : paletteTone(palette) === 'dark'
+          ? { light: lightTokens(ramp), dark: darkTokens(ramp) }
+          : { light: paleLightTokens(ramp), dark: paleDarkTokens(ramp) };
     cache.set(palette, tokens);
   }
   return tokens[scheme];
@@ -582,13 +736,16 @@ export function paletteBackdrop(
   const tokens = paletteTokens(palette, scheme);
   const ramp = themeRamp(palette).map((step) => step.toLowerCase());
   const parts = setParts(palette);
-  // A colour set's main colour and the two after it; a light palette's vivid end and the steps
-  // after it; a dark palette's accent, middle and light end.
+  const pair = pairParts(palette);
+  // A colour set's main colour and the two after it; a colour pair's two colours and their mix; a
+  // light palette's vivid end and the steps after it; a dark palette's accent, middle and light end.
   const setSources = parts
     ? [parts.main, ...parts.others, parts.pale ?? parts.main, parts.main].map((step) =>
         step.toLowerCase(),
       )
-    : undefined;
+    : pair
+      ? [pair.light, pair.deep, mix(pair.light, pair.deep, 0.5)].map((step) => step.toLowerCase())
+      : undefined;
   const sources =
     setSources ??
     (paletteTone(palette) === 'light' ? [ramp[0], ramp[1], ramp[2]] : [ramp[3], ramp[2], ramp[4]]);

@@ -29,7 +29,7 @@ src/
 └─ components/swipeui/         installed by the SwipeUI CLI; yours to edit
 ```
 
-- `components/swipeui/` sits wherever the CLI put it (`components/swipeui/` or `src/components/swipeui/`, following the project's path alias). Never move it: the CLI and `outdated` look for it there. Keep the `// swipeui:<item>@<version>` line at the top of each file.
+- `components/swipeui/` sits wherever the CLI put it (`components/swipeui/` or `src/components/swipeui/`, following the project's path alias). Never move it: the CLI looks for it there. Keep the `// swipeui:<item>@<version>` line at the top of each file.
 - A feature with one screen and no data can be one folder with two files. Add `data/`, `model/` or `hooks/` when the feature has something to put in them.
 - `src/` is optional. Without it, the same folders sit at the root.
 

@@ -522,8 +522,8 @@
         "@swipeui/cn"
       ],
       "meta": {
-        "version": "3.3.0",
-        "releasedAt": "2026-11-30",
+        "version": "3.3.1",
+        "releasedAt": "2026-12-22",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -776,8 +776,8 @@
         "@swipeui/use-controllable-state"
       ],
       "meta": {
-        "version": "2.0.0",
-        "releasedAt": "2026-11-10",
+        "version": "2.0.1",
+        "releasedAt": "2026-12-22",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -2153,6 +2153,7 @@
       "title": "Header search",
       "description": "A top bar with a centred title and a glass search button that stretches into a live field; on scroll it turns into a blur.",
       "dependencies": [
+        "@expo/ui",
         "expo-blur",
         "react-native-reanimated",
         "react-native-worklets",
@@ -2164,14 +2165,15 @@
         "@swipeui/cn",
         "@swipeui/pressable",
         "@swipeui/use-controllable-state",
+        "@swipeui/screen-core",
         "@swipeui/search-field",
         "@swipeui/text-field",
         "@swipeui/tokens",
         "@swipeui/text"
       ],
       "meta": {
-        "version": "2.4.1",
-        "releasedAt": "2026-12-19",
+        "version": "2.5.1",
+        "releasedAt": "2026-12-22",
         "pro": false,
         "family": "header",
         "variants": [
@@ -2771,8 +2773,8 @@
         "@swipeui/use-controllable-state"
       ],
       "meta": {
-        "version": "1.1.1",
-        "releasedAt": "2026-11-22",
+        "version": "1.1.2",
+        "releasedAt": "2026-12-23",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -3612,7 +3614,7 @@
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",
-      "description": "Animated star selection with accessible increment and decrement actions.",
+      "description": "Animated star selection with accessible increment and decrement actions, and a small still row of the same stars for reviews and lists.",
       "dependencies": [
         "uniwind",
         "react-native-gesture-handler",
@@ -3632,8 +3634,8 @@
         "@swipeui/use-haptics"
       ],
       "meta": {
-        "version": "2.0.1",
-        "releasedAt": "2026-11-11",
+        "version": "2.1.0",
+        "releasedAt": "2026-12-22",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -3663,6 +3665,11 @@
           "path": "registry/free/ui/rating/rating.tsx",
           "type": "registry:ui",
           "target": "components/swipeui/ui/rating.tsx"
+        },
+        {
+          "path": "registry/free/ui/rating/rating-stars.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/ui/rating-stars.tsx"
         }
       ]
     },
@@ -5031,7 +5038,7 @@
       "name": "tab-bar-core",
       "type": "registry:lib",
       "title": "Tab bar core",
-      "description": "The headless model behind every SwipeUI tab bar: routes, the active tab, badges, accessibility, haptics, hiding for the keyboard, minimise-on-scroll state and a selection indicator a finger can drag, for Expo Router and React Navigation.",
+      "description": "The headless model behind every SwipeUI tab bar: routes, the active tab, badges, accessibility, haptics, hiding for the keyboard, collapse on scroll with control from code, a selection indicator a finger can drag, a one-time centre action, fly-to-tab targets and the phone's tilt, for Expo Router and React Navigation.",
       "dependencies": [
         "react-native-reanimated",
         "react-native-worklets",
@@ -5043,8 +5050,8 @@
         "@swipeui/use-haptics"
       ],
       "meta": {
-        "version": "1.5.0",
-        "releasedAt": "2026-12-04",
+        "version": "1.7.1",
+        "releasedAt": "2026-12-21",
         "pro": false,
         "family": "tab-bar",
         "variants": [],
@@ -5070,6 +5077,21 @@
           "path": "registry/free/tab-bar/tab-bar-core/use-tab-indicator.ts",
           "type": "registry:hook",
           "target": "components/swipeui/tab-bar/use-tab-indicator.ts"
+        },
+        {
+          "path": "registry/free/tab-bar/tab-bar-core/use-tab-bar-action.ts",
+          "type": "registry:hook",
+          "target": "components/swipeui/tab-bar/use-tab-bar-action.ts"
+        },
+        {
+          "path": "registry/free/tab-bar/tab-bar-core/tab-bar-target.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/tab-bar/tab-bar-target.tsx"
+        },
+        {
+          "path": "registry/free/tab-bar/tab-bar-core/tab-bar-tilt.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/tab-bar/tab-bar-tilt.tsx"
         }
       ]
     },

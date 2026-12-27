@@ -15,7 +15,7 @@ Measure before optimising, and fix the cause rather than adding memoisation ever
 - Use a virtualised list (`FlatList`, `SectionList`, or the list library the project already has) for anything longer than a screen. Never `map` a long array inside a `ScrollView`.
 - Give every row a stable `keyExtractor` from the data's id, never the index.
 - Keep row components pure and light; move per-row logic into the row's props.
-- Give fixed-height rows `getItemLayout`.
+- With `FlatList` or `SectionList`, give fixed-height rows `getItemLayout`. FlashList 2 measures rows itself and takes no size estimates.
 - Paginate with the data library (`useInfiniteQuery`), not by growing an array in state.
 
 ## Animation

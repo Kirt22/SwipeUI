@@ -247,4 +247,68 @@ describe('createRegistryClient', () => {
     expect((await failure(client.getItem('../secrets'))).code).toBe('invalid-name');
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  const skill = (name: string, tier: string, files = [{ path: 'SKILL.md', content: '# Skill' }]) =>
+    json({ name, tier, version: '1.2.0', files });
+
+  it('reads the list of skills', async () => {
+    const skills = [
+      { name: 'swipeui-design', tier: 'free', title: 'Design', summary: 'One.', version: '1.2.0' },
+    ];
+    const { client, fetchMock } = clientWith(json({ skills }), 'swipeui_live_secret');
+    await expect(client.getSkillIndex()).resolves.toEqual({ skills });
+    const [url, init] = fetchMock.mock.calls[0] ?? [];
+    expect(url).toBe('http://localhost:4319/r/skills/index.json');
+    expect(JSON.stringify(init)).not.toContain('swipeui_live_secret');
+    const invalid = clientWith(json({ skills: [{ name: 'design' }] }));
+    expect((await failure(invalid.client.getSkillIndex())).code).toBe('invalid-response');
+  });
+
+  it('sends the key for a Pro skill and never for a free one', async () => {
+    const free = clientWith(skill('swipeui-design', 'free'), 'swipeui_live_secret');
+    await expect(free.client.getSkill('swipeui-design')).resolves.toMatchObject({ tier: 'free' });
+    const [freeUrl, freeInit] = free.fetchMock.mock.calls[0] ?? [];
+    expect(freeUrl).toBe('http://localhost:4319/r/skills/swipeui-design.json');
+    expect(JSON.stringify(freeInit)).not.toContain('swipeui_live_secret');
+
+    const pro = clientWith(skill('swipeui-select', 'pro'), 'swipeui_live_secret');
+    await expect(pro.client.getProSkill('swipeui-select')).resolves.toMatchObject({ tier: 'pro' });
+    const [proUrl, proInit] = pro.fetchMock.mock.calls[0] ?? [];
+    expect(proUrl).toBe('http://localhost:4319/api/skills/pro/swipeui-select');
+    expect(proInit?.headers).toMatchObject({ authorization: 'Bearer swipeui_live_secret' });
+
+    const keyless = clientWith(skill('swipeui-select', 'pro'));
+    expect((await failure(keyless.client.getProSkill('swipeui-select'))).code).toBe('unauthorized');
+    expect(keyless.fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['another skill', skill('swipeui-architecture', 'free')],
+    ['another tier', skill('swipeui-design', 'pro')],
+    ['no SKILL.md', skill('swipeui-design', 'free', [{ path: 'notes.md', content: '' }])],
+    [
+      'one path twice',
+      skill('swipeui-design', 'free', [
+        { path: 'SKILL.md', content: 'a' },
+        { path: 'skill.md', content: 'b' },
+      ]),
+    ],
+    [
+      'a path outside its folder',
+      skill('swipeui-design', 'free', [
+        { path: 'SKILL.md', content: 'a' },
+        { path: '../x.md', content: 'b' },
+      ]),
+    ],
+  ])('refuses a skill bundle with %s', async (_case, response) => {
+    const { client } = clientWith(response);
+    expect((await failure(client.getSkill('swipeui-design'))).code).toBe('invalid-response');
+  });
+
+  it('refuses skill names that could escape the registry path', async () => {
+    const { client, fetchMock } = clientWith(skill('swipeui-design', 'free'), 'key');
+    expect((await failure(client.getSkill('../index'))).code).toBe('invalid-name');
+    expect((await failure(client.getProSkill('swipeui-../x'))).code).toBe('invalid-name');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });

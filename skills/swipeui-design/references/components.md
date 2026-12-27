@@ -13,6 +13,8 @@ Where to look, in order of what the environment offers:
 
 Read "when not to use" before settling. It usually names the better item.
 
+Some jobs have their own chapter: the bottom bar is [tab-bars.md](tab-bars.md), the top of a screen is [header.md](header.md), and a whole screen is [blocks.md](blocks.md).
+
 ## Read the real API before writing code
 
 For every item you are about to use, read one of: its installed source file (the exported props type and its doc comments are the API), its item page, or its registry entry. Then use only what you read.

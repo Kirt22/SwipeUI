@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PRO_SKILLS } from '@repo/registry-core';
 import { describe, expect, it } from 'vitest';
 
 import { REMOTE_INSTRUCTIONS } from './core/instructions.ts';
@@ -23,7 +24,7 @@ import {
   remoteTools,
 } from './remote.ts';
 import { SERVER_VERSION, TOOLS } from './server.ts';
-import { fileSkillSource } from './tools/get-skill.ts';
+import { fileSkillSource, getSkill } from './tools/get-skill.ts';
 import { fixtureFetch } from './test/fixtures.ts';
 
 const snapshot = buildSkillSnapshot();
@@ -136,6 +137,18 @@ describe('the hosted server', () => {
     );
   });
 
+  it('answers a Pro skill over HTTP as the npm server does, without calling the registry', async () => {
+    const requests: string[] = [];
+    for (const { name } of PRO_SKILLS) {
+      const { result } = await reply(
+        await handler(requests).fetch(call(7, 'get_skill', { skill: name })),
+      );
+      expect(result?.isError).toBeUndefined();
+      expect(result?.content).toEqual(getSkill({ skill: name }).content);
+    }
+    expect(requests).toEqual([]);
+  });
+
   it('searches the catalogue through the registry it is given, and only the free registry', async () => {
     const requests: string[] = [];
     const { result } = await reply(
@@ -238,7 +251,14 @@ describe('the skills snapshot', () => {
         const input = file === undefined ? { skill } : { skill, file };
         expect(runGetSkill(input, memory)).toEqual(runGetSkill(input, disk));
       }
-    for (const bad of [{ skill: 'nope' }, { file: 5 }, null, 'motion'])
+    for (const bad of [
+      { skill: 'nope' },
+      { skill: 'select' },
+      { skill: 'swipeui-design' },
+      { file: 5 },
+      null,
+      'motion',
+    ])
       expect(runGetSkill(bad, memory)).toEqual(runGetSkill(bad, disk));
   });
 });

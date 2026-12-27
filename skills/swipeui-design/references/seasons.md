@@ -51,7 +51,7 @@ import { SeasonOverlay } from '@/components/swipeui/lib/season-overlay';
 
 It takes no touches and draws nothing with `season="none"` or under Reduce Motion. `snowfallDensity` takes 20 to 160 flakes (90 by default); prefer 40 to 70 in an app people work in.
 
-**Screen by screen.** A screen decides the snow while it is in front: wrap it in `SeasonScope` with its focus, `useIsFocused()` from `expo-router` (or `@react-navigation/native`).
+**Screen by screen.** A screen decides the snow while it is in front: wrap it in `SeasonScope` with its focus, `useIsFocused()` from `expo-router` (from `@react-navigation/native` only in an app without Expo Router).
 
 ```tsx
 const focused = useIsFocused(); // in the screen's own component

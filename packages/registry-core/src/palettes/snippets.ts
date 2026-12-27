@@ -8,8 +8,15 @@ export function paletteUrl(collection: PaletteCollection, palette: Palette): str
   return `${DEFAULT_REGISTRY_URL}/palettes/${collection.slug}/${palette.id}`;
 }
 
+/**
+ * A palette's name and its collection's, "Void · Minimal Spectrum": the palette's alone where they
+ * are the same, as a colour pair's can be.
+ */
+export const paletteLabel = (collection: PaletteCollection, palette: Palette) =>
+  palette.name === collection.title ? palette.name : `${palette.name} · ${collection.title}`;
+
 const label = (collection: PaletteCollection, palette: Palette) =>
-  `${palette.name} · ${collection.title} (${paletteUrl(collection, palette).replace('https://', '')})`;
+  `${paletteLabel(collection, palette)} (${paletteUrl(collection, palette).replace('https://', '')})`;
 
 /** `void` and other reserved words stay usable as a variable name. */
 const variableName = (palette: Palette) =>

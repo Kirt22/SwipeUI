@@ -5,9 +5,13 @@ import { evolution } from './evolution.ts';
 import { galaxyBlackHole } from './galaxy-black-hole.ts';
 import { floral } from './floral.ts';
 import { brandAligned } from './brand-aligned.ts';
+import { siliconSunset } from './silicon-sunset.ts';
+import { apricotPetrol } from './apricot-petrol.ts';
 
 /** Every palette collection, newest first. */
 export const PALETTE_COLLECTIONS: readonly PaletteCollection[] = [
+  siliconSunset,
+  apricotPetrol,
   brandAligned,
   floral,
   galaxyBlackHole,

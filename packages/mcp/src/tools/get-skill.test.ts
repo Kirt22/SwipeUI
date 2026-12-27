@@ -1,9 +1,12 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { FREE_SKILLS, PRO_SKILLS, SKILLS_INSTALL_COMMAND } from '@repo/registry-core';
 import { describe, expect, it } from 'vitest';
 
 import {
+  SKILLS,
   SKILL_FILE_NAMES,
+  SKILL_NAMES,
   defaultSkillRoot,
   defaultSkillsRoot,
   readSkillVersion,
@@ -95,5 +98,77 @@ describe('get_skill', () => {
     expect(getSkillInputSchema.safeParse({ file: 'motion' }).success).toBe(true);
     expect(getSkillInputSchema.safeParse({ file: 1 }).success).toBe(false);
     expect(getSkillInputSchema.safeParse({ file: 'x'.repeat(65) }).success).toBe(false);
+  });
+});
+
+describe('get_skill and the Pro skills', () => {
+  const lines = (input: unknown) => {
+    const result = getSkill(input, skills);
+    expect(result.isError).toBeUndefined();
+    expect(result.content).toHaveLength(1);
+    return result.content[0]?.text.split('\n') ?? [];
+  };
+
+  it.each(PRO_SKILLS.map((skill) => [skill.name, skill] as const))(
+    'answers %s with what it is and how to install it, and nothing else',
+    (name, skill) => {
+      const expected = [
+        `${name} · ${skill.title} · Pro skill`,
+        skill.summary,
+        `Install: ${SKILLS_INSTALL_COMMAND} ${name}`,
+        'The CLI needs SWIPEUI_LICENSE_KEY in the environment or .env.local. Never paste the key into a chat or commit it.',
+        'Pro skills are installed by the CLI and never served here. No licence yet: https://swipeui.app/pricing',
+      ];
+      // The whole answer is pinned, so no line of a skill's own text can be in it.
+      expect(lines({ skill: name })).toEqual(expected);
+      for (const skillName of [name.replace('swipeui-', ''), name.toUpperCase(), skill.title])
+        expect(lines({ skill: skillName })).toEqual(expected);
+      expect(lines({ skill: name, file: 'SKILL.md' })).toEqual(expected);
+    },
+  );
+
+  it('names every Pro skill in its description, by title', () => {
+    for (const skill of PRO_SKILLS) {
+      expect(GET_SKILL_DESCRIPTION).toContain(skill.title);
+      expect(GET_SKILL_DESCRIPTION).not.toContain(skill.summary);
+    }
+    expect(GET_SKILL_DESCRIPTION).toContain(`${PRO_SKILLS.length} more skills`);
+  });
+
+  it('serves exactly the free skills, by their short and full names', () => {
+    expect(SKILL_NAMES.map((skill) => SKILLS[skill].folder)).toEqual(
+      FREE_SKILLS.map((skill) => skill.name),
+    );
+    for (const skill of SKILL_NAMES)
+      expect(getSkill({ skill: SKILLS[skill].folder }, skills)).toEqual(
+        getSkill({ skill }, skills),
+      );
+  });
+
+  it.each(['other', 'swipeui-other', '../swipeui-select', 'constructor'])(
+    'answers the unknown skill %s with the ones it serves',
+    (skill) => {
+      const result = getSkill({ skill }, skills);
+      expect(result.isError).toBe(true);
+      expect(result.content[0]?.text).toBe(
+        `"${skill}" is not a SwipeUI skill. Available: design, architecture.`,
+      );
+    },
+  );
+
+  it('has no path to a Pro skill in this package: no folder, no endpoint', () => {
+    const source = path.resolve(import.meta.dirname, '../..');
+    // Built from parts, so this file passes its own check.
+    const banned = [['skills', 'pro'].join('-'), ['api', 'skills'].join('/')];
+    const files = readdirSync(source, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => path.join(entry.parentPath, entry.name))
+      .filter((file) => !/[/\\](node_modules|dist|\.turbo)[/\\]/.test(file));
+    expect(files.length).toBeGreaterThan(40);
+    for (const file of files) {
+      const content = readFileSync(file, 'utf8');
+      for (const phrase of banned)
+        expect(content.includes(phrase), `${file}: ${phrase}`).toBe(false);
+    }
   });
 });

@@ -15,6 +15,8 @@ export type Flags = {
   skipInstall: boolean;
   family: string | undefined;
   tier: 'free' | 'pro' | undefined;
+  /** `skills`: the one folder that holds the skill folders, instead of the default two. */
+  dir: string | undefined;
 };
 
 /** What every command gets: where to work, the environment and the output. */

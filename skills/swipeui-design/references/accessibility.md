@@ -5,7 +5,7 @@ The floor every screen meets, in any design system. If the user asks for somethi
 ## Every control
 
 - **A role, a name and a state.** Buttons are buttons; a switch reports checked; a selected option reports selected; busy things report busy. An icon-only control always has a label that says what it does ("Close", "Show password"), not what it looks like.
-- **44pt touch targets.** The visible shape can be smaller; the pressable area can't. Use hit slop or padding.
+- **Touch targets of at least 44pt on iOS and 48dp on Android** (48 satisfies both). The visible shape can be smaller; the pressable area can't. Use hit slop or padding.
 - **The label is the name.** A placeholder is not a label. Hints are descriptions; errors are announced.
 
 ## Text and contrast

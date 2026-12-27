@@ -35,13 +35,16 @@ describe('listing', () => {
       expect(isListed(name)).toBe(false);
       expect(isListed({ name })).toBe(false);
     }
-    expect(UNLISTED_ITEMS.size).toBe(47);
+    expect(UNLISTED_ITEMS.size).toBe(49);
   });
   it('keeps kit libraries out of browsing; buyers get them through their screens', () => {
     expect(isListed('screen-core')).toBe(false);
     expect(isListed('settings-core')).toBe(false);
     expect(isListed('chat-core')).toBe(false);
-    expect(isListed('settings-grouped')).toBe(true);
+    expect(isListed('shop-core')).toBe(false);
+    expect(isListed('water-core')).toBe(false);
+    for (const name of ['settings-grouped', 'shop-home', 'water-today'])
+      expect(isListed(name)).toBe(true);
   });
   it('unlists the Glass component group but keeps the shared surface installable', () => {
     for (const name of [

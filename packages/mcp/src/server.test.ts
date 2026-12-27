@@ -204,6 +204,19 @@ describe('the stdio server', () => {
     expect(stderr).toBe('');
   });
 
+  it('answers a Pro skill with its install command, and an unknown one with an error', async () => {
+    const { replies } = await converse([
+      ...handshake,
+      call(2, { skill: 'app-builder' }),
+      call(3, { skill: 'nope' }),
+    ]);
+    expect(tool(replies, 2)?.isError).toBeFalsy();
+    expect(tool(replies, 2)?.content[0]?.text).toContain(
+      'npx @swipeui/cli skills add swipeui-app-builder',
+    );
+    expect(tool(replies, 3)?.isError).toBe(true);
+  });
+
   it('answers traversal, internal paths and bad input with an error result, never content', async () => {
     const attempts = [
       { file: '../../package.json' },

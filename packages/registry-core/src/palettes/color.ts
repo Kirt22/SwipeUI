@@ -15,8 +15,8 @@ const HEX = /^#([0-9a-f]{6})([0-9a-f]{2})?$/i;
 export function parseHex(hex: string): Rgb {
   const digits = HEX.exec(hex)?.[1];
   if (!digits) throw new Error(`Expected a #rrggbb colour, got "${hex}".`);
-  const channel = (at: number) => Number.parseInt(digits.slice(at, at + 2), 16) / 255;
-  return [channel(0), channel(2), channel(4)];
+  const channelAt = (start: number) => Number.parseInt(digits.slice(start, start + 2), 16) / 255;
+  return [channelAt(0), channelAt(2), channelAt(4)];
 }
 
 /** The alpha of `#rrggbbaa` from 0 to 1, or 1 for `#rrggbb`. */
@@ -70,13 +70,14 @@ export function composite(top: string, under: string): string {
 /** sRGB hex to OKLab. */
 export function toOklab(hex: string): Oklab {
   const [red, green, blue] = parseHex(hex).map(toLinear) as [number, number, number];
-  const l = Math.cbrt(0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue);
-  const m = Math.cbrt(0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue);
-  const s = Math.cbrt(0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue);
+  // The eye's long, medium and short cones, cube-rooted as OKLab defines them.
+  const long = Math.cbrt(0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue);
+  const medium = Math.cbrt(0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue);
+  const short = Math.cbrt(0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue);
   return [
-    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
-    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
-    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+    0.2104542553 * long + 0.793617785 * medium - 0.0040720468 * short,
+    1.9779984951 * long - 2.428592205 * medium + 0.4505937099 * short,
+    0.0259040371 * long + 0.7827717662 * medium - 0.808675766 * short,
   ];
 }
 

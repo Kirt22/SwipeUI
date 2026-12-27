@@ -1,4 +1,4 @@
-// swipeui:chip-group@2.0.0
+// swipeui:chip-group@2.0.1
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentRef } from 'react';
 import { AccessibilityInfo, I18nManager, Platform, ScrollView, View } from 'react-native';
@@ -296,6 +296,9 @@ export function ChipGroup<T extends string>({
         <ScrollView
           ref={scrollRef}
           horizontal
+          // iOS answers a tap on the status bar only while one scroll view on screen takes it: the
+          // page's own.
+          scrollsToTop={false}
           showsHorizontalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           scrollEventThrottle={16}

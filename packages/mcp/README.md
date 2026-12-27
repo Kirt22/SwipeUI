@@ -66,7 +66,7 @@ To check it works, ask your agent which SwipeUI components it would use for a se
 
 | Tool                  | What it returns                                                                                                                                                            |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_skill`           | One file of the SwipeUI design skill (default) or the architecture skill (`skill: "architecture"`)                                                                         |
+| `get_skill`           | One file of the SwipeUI design skill (default) or the architecture skill (`skill: "architecture"`). For a Pro skill, its summary and install command                       |
 | `search_components`   | Items for a job described in words, free first, each with its install command                                                                                              |
 | `list_components`     | The catalogue by category, filtered by category, family, tier or kind                                                                                                      |
 | `get_component`       | When to use an item and when not to, examples, props, accessibility, motion and the install command. `source: true` adds a free item's files; Pro source is never returned |
@@ -82,7 +82,7 @@ To check it works, ask your agent which SwipeUI components it would use for a se
 ## Guarantees
 
 - **Read-only.** It never writes to your project. Agents make edits and install items themselves, with `npx @swipeui/cli`.
-- **Never Pro source.** Pro items get their public guide and install command; the CLI delivers the code with your licence key. The server doesn't read your `.env` files.
+- **Never Pro source.** Pro items get their public guide and install command, and Pro skills get a one-line summary and theirs; the CLI delivers both with your licence key. The server doesn't read your `.env` files.
 - **Confined.** It reads only named project files and the paths you audit, inside the project folder, and never follows a link out of it.
 - **No telemetry.** Its only network requests go to the SwipeUI registry, cached for ten minutes and timed out after eight seconds.
 - **Your compiler.** The audit uses your project's own `typescript`; the server bundles none.

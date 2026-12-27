@@ -7,10 +7,12 @@ import {
   findCollection,
   findPalette,
 } from './collections/index.ts';
+import { apricotPetrol } from './collections/apricot-petrol.ts';
 import { brandAligned } from './collections/brand-aligned.ts';
 import { evolution } from './collections/evolution.ts';
 import { liquidGlass } from './collections/liquid-glass.ts';
 import { minimalSpectrum } from './collections/minimal-spectrum.ts';
+import { siliconSunset } from './collections/silicon-sunset.ts';
 import {
   KEPT_TOKENS,
   PALETTE_TOKENS,
@@ -24,17 +26,21 @@ import {
 } from './roles.ts';
 import {
   gradientPaletteSchema,
+  pairPaletteSchema,
   paletteCollectionSchema,
   paletteSchema,
   setPaletteSchema,
 } from './schema.ts';
+import { collectionSlides, posterSlide } from './slides.ts';
 import {
   DARK_BASE,
   PALE_END,
   darkestFirst,
   isGradient,
+  isPair,
   isSet,
   lightestFirst,
+  pairParts,
   paletteTone,
   setParts,
   themeRamp,
@@ -140,8 +146,95 @@ describe('data', () => {
     expect(brandAligned.material).toBeUndefined();
   });
 
+  it('Silicon Sunset and Apricot and Petrol are colour pairs, with the post in their slides', () => {
+    expect(siliconSunset.pair?.slides.map((slide) => slide.name)).toEqual([
+      'Sunset',
+      'Computer',
+      'Bridge',
+      'Floppy',
+      'Highway',
+      'Keyboard',
+      'Campus',
+      'Satellite',
+      'Violet',
+      'Typography',
+    ]);
+    expect(apricotPetrol.pair?.slides.map((slide) => slide.name)).toEqual([
+      'Apricot',
+      'Citrus',
+      'Architecture',
+      'Glass',
+      'Coast',
+      'Balloon',
+      'Botanical',
+      'Shell',
+      'Petrol',
+      'Typography',
+    ]);
+    for (const collection of [siliconSunset, apricotPetrol]) {
+      const [palette] = collection.palettes;
+      expect(collection.palettes).toHaveLength(1);
+      expect(palette && isPair(palette)).toBe(true);
+      expect(palette && (isSet(palette) || isGradient(palette))).toBe(false);
+      // A pair's slides are shown whole, and every one opens its one palette.
+      expect(collection.slide.artHeight).toBe(collection.slide.height);
+      expect(collectionSlides(collection).map((slide) => slide.palette)).toEqual(
+        Array.from({ length: 10 }, () => palette),
+      );
+      expect(palette && posterSlide(collection, palette).id).toBe(collection.pair?.poster);
+    }
+    // Silicon Sunset's slides print its shades as exact swatches: the palest and the deepest are
+    // kept. Apricot and Petrol's are soft photographs, so only its two codes are.
+    const [sunset] = siliconSunset.palettes;
+    const [petrol] = apricotPetrol.palettes;
+    expect(sunset && pairParts(sunset)).toEqual({
+      light: '#F8A36C',
+      deep: '#534080',
+      pale: '#FFF1E4',
+      dark: '#251B40',
+    });
+    const apricot = petrol && pairParts(petrol);
+    expect(apricot?.light).toBe('#FFC486');
+    expect(apricot?.deep).toBe('#103D40');
+    // Petrol is dark enough to be dark mode's screen as printed; the pale screen is worked out.
+    expect(apricot?.dark).toBe('#103D40');
+    expect(luminance(apricot?.pale ?? '#000000')).toBeGreaterThanOrEqual(PALE_END);
+  });
+
+  it('refuses a colour pair without a post, or a post with more than the pair', () => {
+    const [pair] = siliconSunset.palettes;
+    expect(pairPaletteSchema.safeParse(pair).success).toBe(true);
+    expect(pairPaletteSchema.safeParse({ ...pair, steps: ['#F8A36C', '#F8A36C'] }).success).toBe(
+      false,
+    );
+    // Shades come after the two colours: the palest, then the deepest.
+    expect(
+      pairPaletteSchema.safeParse({ ...pair, steps: ['#F8A36C', '#534080', '#251B40', '#FFF1E4'] })
+        .success,
+    ).toBe(false);
+    const { pair: _post, ...withoutPost } = siliconSunset;
+    expect(paletteCollectionSchema.safeParse(withoutPost).success).toBe(false);
+    expect(
+      paletteCollectionSchema.safeParse({
+        ...siliconSunset,
+        palettes: [...siliconSunset.palettes, ...apricotPetrol.palettes],
+      }).success,
+    ).toBe(false);
+    expect(
+      paletteCollectionSchema.safeParse({
+        ...siliconSunset,
+        pair: { ...siliconSunset.pair, poster: 'nope' },
+      }).success,
+    ).toBe(false);
+    expect(
+      paletteCollectionSchema.safeParse({ ...minimalSpectrum, pair: siliconSunset.pair }).success,
+    ).toBe(false);
+  });
+
   it('lists the newest collection first', () => {
     expect(PALETTE_COLLECTIONS.map((collection) => collection.slug)).toEqual([
+      'silicon-sunset',
+      'apricot-petrol',
       'brand-aligned',
       'floral',
       'galaxy-black-hole',
@@ -153,7 +246,7 @@ describe('data', () => {
 
   it('has one reference per palette and finds them again', () => {
     expect(new Set(PALETTE_REFS).size).toBe(all.length);
-    expect(PALETTE_REFS[0]).toBe('brand-aligned/apple');
+    expect(PALETTE_REFS[0]).toBe('silicon-sunset/sunset-and-violet');
     expect(findPalette('minimal-spectrum/dawn')?.palette.name).toBe('Dawn');
     expect(findPalette('minimal-spectrum/nope')).toBeUndefined();
     expect(findPalette('nope/void')).toBeUndefined();
@@ -388,7 +481,24 @@ describe.each(all)('$collection.slug/$palette.id', ({ palette }) => {
     // A mid-tone gradient's screen is a deep shade of its darkest colour (see themeRamp).
     const ownBase = printed.includes(ramp[0] ?? '');
     const parts = setParts(palette);
-    if (parts) {
+    const pair = pairParts(palette);
+    if (pair) {
+      // A colour pair: its deep colour is light mode's button and its light colour dark mode's, and
+      // the other fills secondary buttons where it isn't the screen; its pale and dark parts are
+      // the screens and the text.
+      const [deep, shine] = [pair.deep.toLowerCase(), pair.light.toLowerCase()];
+      expect(shine).not.toBe(deep);
+      expect(light.primary).toBe(deep);
+      expect(light.secondary).toBe(shine);
+      expect(dark.primary).toBe(shine);
+      expect(light.background).toBe(pair.pale.toLowerCase());
+      expect(dark.foreground).toBe(pair.pale.toLowerCase());
+      expect(dark.background).toBe(pair.dark.toLowerCase());
+      expect(light.foreground).toBe(pair.dark.toLowerCase());
+      if (pair.dark !== pair.deep) expect(dark.secondary).toBe(deep);
+      expect(usage('light', deep)).toEqual(expect.arrayContaining(['primary', 'chart-1']));
+      expect(usage('dark', shine)).toEqual(expect.arrayContaining(['primary', 'chart-1']));
+    } else if (parts) {
       // A colour set: its main colour is the button in both schemes, and its own ends, where it
       // has them, are the screens and the text.
       const main = parts.main.toLowerCase();

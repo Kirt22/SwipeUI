@@ -2,6 +2,18 @@
 export const SKILL_NAME_LIST = ['design', 'architecture'] as const;
 export type SkillNameLiteral = (typeof SKILL_NAME_LIST)[number];
 
+/**
+ * The served skill a request names: `design` or its full name `swipeui-design`, in any case. No
+ * name is the design skill, the default; a skill this server doesn't serve is `undefined`.
+ */
+export function resolveSkillName(request: string): SkillNameLiteral | undefined {
+  const name = request
+    .trim()
+    .toLowerCase()
+    .replace(/^swipeui-/, '');
+  return name === '' ? 'design' : SKILL_NAME_LIST.find((skill) => skill === name);
+}
+
 /** The longest file request `get_skill` reads. */
 export const MAX_SKILL_REQUEST_LENGTH = 64;
 

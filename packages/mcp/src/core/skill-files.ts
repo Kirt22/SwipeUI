@@ -53,6 +53,16 @@ const DESIGN_FILES = {
     summary:
       'The app header: one minimal glass header on every screen, and how to build it with Header search',
   },
+  'tab-bars': {
+    path: 'references/tab-bars.md',
+    summary:
+      'The bottom bar: native tabs, plugging a bar in, the shared collapse, action and fly-to-tab behaviours, and an index of the bars',
+  },
+  'tab-bar-looks': {
+    path: 'references/tab-bar-looks.md',
+    summary:
+      "Each custom tab bar's look: when to use it, its props and defaults, its folded form and its height helper",
+  },
   palettes: {
     path: 'references/palettes.md',
     summary:

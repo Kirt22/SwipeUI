@@ -2,6 +2,22 @@
 
 What changed in each update of this repository, newest first. Every component's page on [swipeui.app](https://swipeui.app/components) has its full history.
 
+## 2026-12-27
+
+**Updated**
+
+- [Carousel](https://swipeui.app/components/carousel) 3.3.0 → 3.3.1
+- [Chip group](https://swipeui.app/components/chip-group) 2.0.0 → 2.0.1
+- [Header search](https://swipeui.app/components/header-search) 2.4.1 → 2.5.1
+- [Morph select](https://swipeui.app/components/morph-select) 1.1.1 → 1.1.2
+- [Rating](https://swipeui.app/components/rating) 2.0.1 → 2.1.0
+- [Tab bar core](https://swipeui.app/docs/components/tab-bars) 1.5.0 → 1.7.1
+
+**Tools**
+
+- `@swipeui/cli` 0.2.0 (was 0.1.1)
+- `@swipeui/mcp` 0.1.2 (was 0.1.1)
+
 ## 2026-12-19
 
 **New**

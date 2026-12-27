@@ -22,8 +22,10 @@ Requirements: Node 20.12 or later, Expo SDK 57 or 58 (or React Native 0.82+ with
 | `list`                      | Lists every item. `--family <family>` and `--tier free\|pro` filter it                                                                                                                    |
 | `theme list/add/set/remove` | Lists and manages presets in the owned theme file                                                                                                                                         |
 | `doctor`                    | Checks your setup and prints a fix for each problem                                                                                                                                       |
+| `skills list`               | Lists the agent skills, their versions and what is installed here                                                                                                                         |
+| `skills add [names…]`       | Installs agent skills into `.claude/skills/` and `.agents/skills/`; without names, every skill your key allows                                                                            |
 
-Options: `--cwd <path>`, `-y, --yes` (no prompt), `--dry-run` (show the plan, change nothing), `--overwrite` (replace files that differ from the registry), `--skip-install` (print the install command instead of running it), `--json`, `-h, --help`, `-v, --version`.
+Options: `--cwd <path>`, `-y, --yes` (no prompt), `--dry-run` (show the plan, change nothing), `--overwrite` (replace files that differ from the registry), `--dir <path>` (`skills`: use this one folder), `--skip-install` (print the install command instead of running it), `--json`, `-h, --help`, `-v, --version`.
 
 ## What it changes
 
@@ -35,6 +37,18 @@ Options: `--cwd <path>`, `-y, --yes` (no prompt), `--dry-run` (show the plan, ch
 - TypeScript learns `className` from `uniwind-types.d.ts`, which Uniwind writes when Metro starts. When that file is missing, `init` writes it with your project's Uniwind (`uniwind generate-artifacts`), so a typecheck works before Metro has run.
 
 The registry is shadcn-compatible, so `npx shadcn add @swipeui/button` also works with the `components.json` that `init` writes. shadcn removes the version line, though, so prefer this CLI.
+
+## Agent skills
+
+Skills teach a coding agent how to build with SwipeUI. The Design and Architecture skills are free and need no key; the others come with SwipeUI Pro.
+
+```sh
+npx @swipeui/cli skills list
+npx @swipeui/cli skills add                  # every skill your key allows
+npx @swipeui/cli skills add swipeui-design   # only the ones you name
+```
+
+`skills add` works in any folder, before `init` too. It writes each skill to `.claude/skills/<name>/` and `.agents/skills/<name>/`, or only to `<path>/<name>/` with `--dir <path>`. If a skill folder differs from the registry, because you edited it or a newer version is out, it is left alone until you pass `--overwrite`; that replaces the whole folder and lists any files it removes. Pro skills are licensed to you, so keep them out of public repositories.
 
 ## For agents and scripts
 
@@ -62,7 +76,7 @@ File actions are `create`, `update`, `skip` and `unchanged`. Errors look like `{
 | `SWIPEUI_REGISTRY_URL` | Use another registry, such as a local one. The default is `https://swipeui.app`                                 |
 | `SWIPEUI_LICENSE_KEY`  | Pro licence key. Keep it in `.env.local`; never use an `EXPO_PUBLIC_` name, which would ship it inside your app |
 
-Pro items need a SwipeUI Pro licence key; see [swipeui.app/pricing](https://swipeui.app/pricing). Free items install without one.
+Pro items and Pro skills need a SwipeUI Pro licence key; see [swipeui.app/pricing](https://swipeui.app/pricing). Free items and the two free skills install without one.
 
 The CLI sends no telemetry. It talks only to the registry and runs your package manager.
 

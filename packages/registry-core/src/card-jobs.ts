@@ -7,7 +7,7 @@ export const CARD_JOB_ORDER = [
   'Travel',
   'Identity',
   'Media and reading',
-  'Habits and productivity',
+  'Productivity',
   'Communication',
 ] as const;
 export type CardJob = (typeof CARD_JOB_ORDER)[number];
@@ -38,10 +38,10 @@ const jobs: Record<string, CardJob> = {
   'event-card': 'Travel',
   'ticket-card': 'Travel',
   'payment-card': 'Payments',
-  'streak-card': 'Habits and productivity',
-  'prompt-card': 'Habits and productivity',
-  'feature-tile': 'Habits and productivity',
-  'task-card': 'Habits and productivity',
+  'streak-card': 'Productivity',
+  'prompt-card': 'Productivity',
+  'feature-tile': 'Productivity',
+  'task-card': 'Productivity',
   'notification-card': 'Communication',
   'review-card': 'Communication',
 };

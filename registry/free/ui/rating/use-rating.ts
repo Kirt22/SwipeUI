@@ -1,4 +1,4 @@
-// swipeui:rating@2.0.1
+// swipeui:rating@2.1.0
 /* eslint-disable react-hooks/refs -- Stable gesture dispatchers read current only when events fire. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { I18nManager } from 'react-native';

@@ -4,6 +4,8 @@ import { catalogueItemSchema, richCatalogueItemSchema } from './schemas/catalogu
 import type { Catalogue, RichCatalogue } from './schemas/catalogue.ts';
 import { builtItemSchema, itemNameSchema } from './schemas/item.ts';
 import type { BuiltItem } from './schemas/item.ts';
+import { skillBundleSchema, skillIndexSchema, skillNameSchema } from './skills.ts';
+import type { SkillBundle, SkillEntry, SkillIndex } from './skills.ts';
 
 export type RegistryErrorCode =
   | 'invalid-url'
@@ -54,7 +56,7 @@ export function resolveRegistryUrl(env: { SWIPEUI_REGISTRY_URL?: string | undefi
 export type RegistryClientOptions = {
   /** Defaults to `resolveRegistryUrl()`'s default. */
   baseUrl?: string;
-  /** Sent only to the Pro endpoint, as `Authorization: Bearer <key>`. */
+  /** Sent only to the Pro endpoints, as `Authorization: Bearer <key>`. */
   licenseKey?: string;
   /** Injected in tests. */
   fetch?: typeof fetch;
@@ -209,6 +211,34 @@ export function createRegistryClient(options: RegistryClientOptions = {}) {
     }
   }
 
+  /** The bundle must be the skill that was asked for, with only safe, distinct file paths. */
+  function parseSkill(name: string, tier: SkillEntry['tier'], json: unknown): SkillBundle {
+    const parsed = skillBundleSchema.safeParse(json);
+    const paths = parsed.success ? parsed.data.files.map((file) => file.path.toLowerCase()) : [];
+    if (
+      !parsed.success ||
+      parsed.data.name !== name ||
+      parsed.data.tier !== tier ||
+      new Set(paths).size !== paths.length ||
+      !parsed.data.files.some((file) => file.path === 'SKILL.md')
+    ) {
+      throw new RegistryError(
+        'invalid-response',
+        `The registry's entry for "${name}" isn't a valid SwipeUI skill.`,
+      );
+    }
+    return parsed.data;
+  }
+
+  function checkSkillName(name: string) {
+    if (!skillNameSchema.safeParse(name).success) {
+      throw new RegistryError(
+        'invalid-name',
+        `"${name}" isn't a valid skill name. Names look like "swipeui-design".`,
+      );
+    }
+  }
+
   return {
     baseUrl,
 
@@ -252,6 +282,37 @@ export function createRegistryClient(options: RegistryClientOptions = {}) {
         authorization: `Bearer ${options.licenseKey}`,
       });
       return parseItem(name, json);
+    },
+
+    /** `/r/skills/index.json`: every agent skill, free and Pro, with its version and no text. */
+    async getSkillIndex(): Promise<SkillIndex> {
+      const parsed = skillIndexSchema.safeParse(
+        await getJson('/r/skills/index.json', 'The list of skills'),
+      );
+      if (!parsed.success)
+        throw new RegistryError('invalid-response', "The registry's list of skills isn't valid.");
+      return parsed.data;
+    },
+
+    /** A free skill's files from `/r/skills/{name}.json`. */
+    async getSkill(name: string): Promise<SkillBundle> {
+      checkSkillName(name);
+      return parseSkill(name, 'free', await getJson(`/r/skills/${name}.json`, `"${name}"`));
+    },
+
+    /** A Pro skill's files from `/api/skills/pro/{name}`, authorised with the licence key. */
+    async getProSkill(name: string): Promise<SkillBundle> {
+      checkSkillName(name);
+      if (!options.licenseKey) {
+        throw new RegistryError(
+          'unauthorized',
+          `"${name}" is a Pro skill and needs a SwipeUI Pro licence key (SWIPEUI_LICENSE_KEY). See ${baseUrl}/pricing.`,
+        );
+      }
+      const json = await getJson(`/api/skills/pro/${name}`, `"${name}"`, {
+        authorization: `Bearer ${options.licenseKey}`,
+      });
+      return parseSkill(name, 'pro', json);
     },
   };
 }

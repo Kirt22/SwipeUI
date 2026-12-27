@@ -57,7 +57,8 @@ describe('canonical item routes', () => {
     ).toBe('/blocks/welcome-flow');
   });
   it('routes every kit screen to /blocks and keeps kit cores on their docs page', () => {
-    // The eleven kits (decision 2026-11-23; Habit joined on 2026-12-18) plus the generic families.
+    // The thirteen kits (decision 2026-11-23; Habit joined on 2026-12-18, Shop on 2026-12-20 and
+    // Water on 2026-12-22) plus the generic families.
     expect([...BLOCK_FAMILIES].sort()).toEqual(
       [
         'assistant',
@@ -70,9 +71,11 @@ describe('canonical item routes', () => {
         'music',
         'screen',
         'settings',
+        'shop',
         'social',
         'stocks',
         'video',
+        'water',
       ].sort(),
     );
     for (const family of BLOCK_FAMILIES) {

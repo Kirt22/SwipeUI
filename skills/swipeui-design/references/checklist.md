@@ -8,21 +8,21 @@ Scale it to the work. A single badge needs a quick look in light and dark. A mul
 
 These are either true or false. Find them by reading the code or searching it; report each with file, line and fix.
 
-| Check                                         | How to find it                                                                                                |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Raw colours instead of tokens                 | Search the changed files for `#` hex values, `rgb(`, `hsl(` and named colours in styles and class names       |
-| Spacing or radii off the project's scale      | Arbitrary values such as `p-[13px]`, `rounded-[10px]`, numeric `StyleSheet` literals that aren't on the scale |
-| Corners that should use a radius role         | A fixed radius on a control, card or sheet where the project has roles for them                               |
-| Fonts outside the theme                       | A `fontFamily` that the theme file doesn't define                                                             |
-| Touch targets under 44pt                      | Pressables with fixed height or width under 44 and no hit slop                                                |
-| Unlabelled controls                           | Icon-only pressables with no accessibility label                                                              |
-| Missing safe-area handling                    | A screen root with no safe-area padding or inset handling                                                     |
-| Text without the text limit                   | A raw `Text`, `Animated.Text` or `TextInput` with no `maxFontSizeMultiplier`; `allowFontScaling={false}`      |
-| Layout sized from the raw font scale          | `fontScale` or `getFontScale()` used in a size without `textScale()`                                          |
-| Text that can outgrow its box                 | Text with no `numberOfLines` inside a fixed height (`h-11`, `size-8`, a numeric `height`)                     |
-| Literal animation values                      | Hard-coded durations or spring configs where the project's motion roles should be used                        |
-| Invented API                                  | A prop, variant or import that doesn't exist in the installed source or the item's documentation              |
-| Props or tokens the project profile rules out | Compare against `DESIGN.md` and `.swipeui/profile.json`                                                       |
+| Check                                          | How to find it                                                                                                |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Raw colours instead of tokens                  | Search the changed files for `#` hex values, `rgb(`, `hsl(` and named colours in styles and class names       |
+| Spacing or radii off the project's scale       | Arbitrary values such as `p-[13px]`, `rounded-[10px]`, numeric `StyleSheet` literals that aren't on the scale |
+| Corners that should use a radius role          | A fixed radius on a control, card or sheet where the project has roles for them                               |
+| Fonts outside the theme                        | A `fontFamily` that the theme file doesn't define                                                             |
+| Touch targets under 44pt (iOS), 48dp (Android) | Pressables with a fixed height or width under that size and no hit slop                                       |
+| Unlabelled controls                            | Icon-only pressables with no accessibility label                                                              |
+| Missing safe-area handling                     | A screen root with no safe-area padding or inset handling                                                     |
+| Text without the text limit                    | A raw `Text`, `Animated.Text` or `TextInput` with no `maxFontSizeMultiplier`; `allowFontScaling={false}`      |
+| Layout sized from the raw font scale           | `fontScale` or `getFontScale()` used in a size without `textScale()`                                          |
+| Text that can outgrow its box                  | Text with no `numberOfLines` inside a fixed height (`h-11`, `size-8`, a numeric `height`)                     |
+| Literal animation values                       | Hard-coded durations or spring configs where the project's motion roles should be used                        |
+| Invented API                                   | A prop, variant or import that doesn't exist in the installed source or the item's documentation              |
+| Props or tokens the project profile rules out  | Compare against `DESIGN.md` and `.swipeui/profile.json`                                                       |
 
 Type errors and lint failures belong here too: run the project's own typecheck and lint if they exist.
 

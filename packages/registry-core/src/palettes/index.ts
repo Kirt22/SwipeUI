@@ -50,23 +50,31 @@ export type {
 export {
   darkestFirst,
   isGradient,
+  isPair,
   isSet,
   lightestFirst,
+  pairParts,
   paletteTone,
   setParts,
   themeRamp,
 } from './tone.ts';
-export type { PaletteColours, PaletteTone, Ramp, SetParts } from './tone.ts';
+export type { PairParts, PaletteColours, PaletteTone, Ramp, SetParts } from './tone.ts';
+export { collectionSlides, posterSlide } from './slides.ts';
+export type { CollectionSlide } from './slides.ts';
 export {
   colourCode,
   isGlass,
   paletteGradient,
+  paletteLabel,
   palettePrompt,
   paletteUrl,
   themeCode,
 } from './snippets.ts';
 export type { ColourFormat, ThemeCodeTarget } from './snippets.ts';
 export type {
+  PairPalette,
+  PairPost,
+  PairSlide,
   Palette,
   PaletteCollection,
   PaletteGradient,

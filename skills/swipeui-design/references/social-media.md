@@ -2,6 +2,8 @@
 
 The Social media group holds the Pro pieces of a photo-sharing app, each one also a part of the Social kit. Use the kit for whole screens (see [blocks.md](blocks.md)) and these items when a screen needs one piece. Every behaviour is a prop of its own, and colours come from the theme: pass a brand's heart or ring colours through `tint` or `ringColors` instead of restyling.
 
+**Contents:** double-tap like, post carousel, story tray, feed post, media grid, profile grid, profile header, follow button and person row, suggested accounts, recent searches, comments sheet, share sheet, story viewer, reel player, post options.
+
 ## Double-tap like (`double-tap-like`)
 
 The liking motion for a photo post.

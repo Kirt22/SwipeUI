@@ -57,6 +57,8 @@ export const UNLISTED_ITEMS: ReadonlySet<string> = new Set([
   'settings-core',
   'habit-core',
   'stocks-core',
+  'shop-core',
+  'water-core',
 ]);
 
 /**

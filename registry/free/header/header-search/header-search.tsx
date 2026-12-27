@@ -1,8 +1,9 @@
-// swipeui:header-search@2.4.1
-import { useEffect, useRef, useState } from 'react';
+// swipeui:header-search@2.5.1
+import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Keyboard, View } from 'react-native';
+import { Keyboard, StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
+import MaskedView from '@expo/ui/community/masked-view';
 import { BlurView } from 'expo-blur';
 import Animated, {
   cancelAnimation,
@@ -22,6 +23,8 @@ import { useControllableState } from '@/components/swipeui/hooks/use-controllabl
 import { cn } from '@/components/swipeui/lib/cn';
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
+import { ScrollEdgeFade } from '@/components/swipeui/lib/scroll-edge-fade';
+import type { ScrollEdgeStop } from '@/components/swipeui/lib/scroll-edge-fade';
 import { MAX_FONT_SIZE_MULTIPLIER } from '@/components/swipeui/lib/tokens';
 import { Pressable } from '@/components/swipeui/ui/pressable';
 import { SearchIcon } from '@/components/swipeui/ui/search-field';
@@ -164,11 +167,21 @@ export type HeaderSearchProps = Pick<
   collapseDistance?: number;
   /**
    * What the header shows behind its buttons: `blur` is solid at rest and blurs the content once it
-   * scrolls under; `glass` is a translucent blur from the start; `solid` is the background. Reduce
-   * Transparency, and Android without a `blurTarget`, use the solid background.
+   * scrolls under; `glass` is a translucent blur from the start; `solid` is the background; `clear`
+   * is nothing at rest, so a photo or a tint runs up behind the bar, then a soft blur as the content
+   * scrolls: `blurIntensity` strong at the top of the screen and gone by the header's foot, with no
+   * line, under a wash of the page's background that keeps the clock easy to read. Reduce
+   * Transparency, and Android without a `blurTarget`, use the solid background (with `clear`, only
+   * once the content scrolls).
    * @default 'blur'
    */
-  backdrop?: 'blur' | 'glass' | 'solid';
+  backdrop?: 'blur' | 'glass' | 'solid' | 'clear';
+  /**
+   * With `backdrop="clear"`, the solid colour that comes in as the content scrolls where the blur
+   * isn't available, such as the tint the page opens on.
+   * @default the background token
+   */
+  backdropColor?: string;
   /**
    * Extra space above the row, usually the top safe-area inset.
    * @default 0
@@ -325,6 +338,131 @@ function Leading({
 }
 
 /**
+ * A fade down the header's height: nothing up to `from`, then growing softly to all of it at `to`.
+ * Both count up from the header's foot (0) to the top of the screen (1). It is flat at both ends, so
+ * neither end shows as a line.
+ */
+function softStops(from: number, to: number): ScrollEdgeStop[] {
+  const steps = 12;
+  const eased = Array.from({ length: steps + 1 }, (_, index) => {
+    const t = 1 - index / steps;
+    return { at: 1 - (from + (to - from) * t), opacity: t * t * t * (t * (t * 6 - 15) + 10) };
+  });
+  return [{ at: 0, opacity: 1 }, ...eased, { at: 1, opacity: 0 }];
+}
+
+/**
+ * A clear header's blur, as four thin layers: each one's part of `blurIntensity`, and where up the
+ * header it fades in. A blur lays a tint over what it blurs, so a layer that simply ended would end
+ * in a line. Each fades out through a mask instead, and overlaps the next, stronger one, so the blur
+ * deepens toward the top of the screen with no step on the way.
+ */
+const SOFT_LAYERS = [
+  { part: 0.25, stops: softStops(0, 0.3) },
+  { part: 0.4, stops: softStops(0.06, 0.46) },
+  { part: 0.6, stops: softStops(0.18, 0.64) },
+  { part: 0.9, stops: softStops(0.36, 0.86) },
+];
+/** The wash of the page's colour over the blur, growing all the way up. */
+const WASH = softStops(0, 1);
+
+/**
+ * One thin layer of a clear header's blur. It comes in by its intensity, never by opacity, which
+ * would break the effect on iOS.
+ */
+function SoftLayer({
+  collapse,
+  intensity,
+  stops,
+  height,
+  tint,
+  target,
+  id,
+}: {
+  collapse: SharedValue<number>;
+  intensity: number;
+  stops: readonly ScrollEdgeStop[];
+  height: number;
+  tint: 'light' | 'dark';
+  target: HeaderSearchProps['blurTarget'];
+  id: string;
+}) {
+  const blurProps = useAnimatedProps(() => ({ intensity: intensity * collapse.get() }));
+  return (
+    <MaskedView
+      style={StyleSheet.absoluteFill}
+      // A mask reads only how opaque the fade is, not its colour.
+      maskElement={<ScrollEdgeFade edge="top" height={height} stops={stops} id={id} />}
+    >
+      <AnimatedBlurView
+        tint={tint}
+        blurTarget={target}
+        blurMethod="dimezisBlurViewSdk31Plus"
+        animatedProps={blurProps}
+        style={StyleSheet.absoluteFill}
+      />
+    </MaskedView>
+  );
+}
+
+/**
+ * A clear header's backdrop: nothing at rest, then a blur that deepens from nothing at the header's
+ * foot to all of it at the top of the screen, under a wash of the page's colour. The blur's own tint
+ * is grey: without the wash a photo turns muddy under it and a black page turns grey. Where there is
+ * no blur a solid colour comes in instead.
+ */
+function ClearBackdrop({
+  collapse,
+  blur,
+  target,
+  intensity,
+  height,
+  color,
+}: {
+  collapse: SharedValue<number>;
+  blur: boolean;
+  target: HeaderSearchProps['blurTarget'];
+  intensity: number;
+  height: number;
+  color?: string;
+}) {
+  const { theme } = useUniwind();
+  const scheme = theme === 'dark' || String(theme).endsWith('-dark') ? 'dark' : 'light';
+  const id = `headerClear${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  // Over a blur, as much of the page's colour at the top as there is blur; without one, all of it.
+  const cover = blur ? clamp(intensity / 100) : 1;
+  const shown = useAnimatedStyle(() => ({ opacity: cover * collapse.get() }));
+  return (
+    <View pointerEvents="none" className="absolute inset-0">
+      {blur ? (
+        <>
+          {SOFT_LAYERS.map(({ part, stops }, index) => (
+            <SoftLayer
+              key={part}
+              collapse={collapse}
+              intensity={intensity * part}
+              stops={stops}
+              height={height}
+              tint={scheme}
+              target={target}
+              id={`${id}${index}`}
+            />
+          ))}
+          <Animated.View className="absolute inset-0" style={shown}>
+            <ScrollEdgeFade edge="top" height={height} stops={WASH} id={`${id}Wash`} />
+          </Animated.View>
+        </>
+      ) : (
+        <Animated.View
+          className={cn('absolute inset-0', color === undefined && 'bg-background')}
+          style={[color === undefined ? undefined : { backgroundColor: color }, shown]}
+        />
+      )}
+    </View>
+  );
+}
+
+/**
  * What sits behind the row: solid at rest and a blur of the content once it scrolls under, or with
  * `glass` a translucent blur all along (a still blur costs nothing per frame).
  */
@@ -417,6 +555,7 @@ export function HeaderSearch({
   scrollY,
   collapseDistance = 44,
   backdrop = 'blur',
+  backdropColor,
   insetTop = 0,
   haptics = true,
   messages,
@@ -525,16 +664,28 @@ export function HeaderSearch({
 
   return (
     <View
-      className={cn('overflow-hidden', className)}
+      // A clear header has no edge of its own, so its buttons' shadows run past its foot.
+      className={cn(backdrop !== 'clear' && 'overflow-hidden', className)}
       style={[{ paddingTop: insetTop }, style]}
       testID={testID}
     >
-      <Backdrop
-        collapse={collapse}
-        blur={backdrop !== 'solid' && backdropMaterial === 'blur'}
-        glass={backdrop === 'glass'}
-        intensity={blurIntensity}
-      />
+      {backdrop === 'clear' ? (
+        <ClearBackdrop
+          collapse={collapse}
+          blur={backdropMaterial === 'blur'}
+          target={blurTarget}
+          intensity={blurIntensity}
+          height={headerSearchHeight(insetTop)}
+          color={backdropColor}
+        />
+      ) : (
+        <Backdrop
+          collapse={collapse}
+          blur={backdrop !== 'solid' && backdropMaterial === 'blur'}
+          glass={backdrop === 'glass'}
+          intensity={blurIntensity}
+        />
+      )}
       <View
         className="flex-row items-center px-4"
         style={{ paddingVertical: PAD }}

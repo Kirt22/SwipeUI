@@ -2,6 +2,8 @@
 
 A Profile tab that loads the signed-in person's profile from an API and lets them rename themselves in place. It shows every layer once: model, data, store, view-model, view, routes and a test. Copy the shape, not the names. Check every API against the versions your project has; these were written against Zustand 5, TanStack Query 5, zod 4, Expo Router 58 and SwipeUI's free `list-section`, `list-row`, `inline-edit`, `skeleton` and `empty-state`.
 
+**Contents:** model, data (repository, queries), shared repositories and session, view-model, view, routes, test, what each layer did.
+
 Install the SwipeUI parts first:
 
 ```sh
@@ -246,7 +248,7 @@ import { useProfileScreen } from './use-profile-screen';
 
 const seed = { id: 'u1', name: 'Ada', email: 'ada@example' };
 
-function wrapper({ children }: { children: ReactNode }) {
+function createWrapper() {
   const client = new QueryClient({
     defaultOptions: {
       queries: { retry: false, gcTime: Infinity },
@@ -254,7 +256,7 @@ function wrapper({ children }: { children: ReactNode }) {
     },
   });
   const value = { profile: createMemoryProfileRepository(seed) };
-  return (
+  return ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={client}>
       <RepositoryProvider value={value}>{children}</RepositoryProvider>
     </QueryClientProvider>
@@ -263,7 +265,7 @@ function wrapper({ children }: { children: ReactNode }) {
 
 it('loads the profile and renames it', async () => {
   useSessionStore.setState({ userId: 'u1' });
-  const { result } = await renderHook(() => useProfileScreen(), { wrapper });
+  const { result } = await renderHook(() => useProfileScreen(), { wrapper: createWrapper() });
   await waitFor(() => expect(result.current.status).toBe('ready'));
   const ready = result.current;
   if (ready.status !== 'ready') throw new Error('The profile should have loaded.');

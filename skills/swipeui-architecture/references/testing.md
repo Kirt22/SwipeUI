@@ -16,9 +16,11 @@ Test the parts that hold logic, at the cheapest level that proves it. The MVVM s
 If the project has no test runner, ask before adding one (they're new dependencies), then:
 
 ```sh
-npx expo install jest-expo jest @testing-library/react-native @types/jest -- --save-dev
+npx expo install jest-expo jest @testing-library/react-native @types/jest --dev
 ```
 
+- React Native Testing Library 14 also needs `test-renderer`, at the minor that matches the project's React: 1.3 for React 19.3, 1.2 for 19.2, 1.1 for 19.1. Add it as a dev dependency at that version. It replaces `react-test-renderer`, which is deprecated: remove that if the project has it.
+- Keep the Jest version `expo install` picks for the project's SDK.
 - `package.json`: `"jest": { "preset": "jest-expo" }` and a `"test": "jest"` script.
 - `tsconfig.json`: `"types": ["jest"]` in `compilerOptions`. TypeScript 6 loads no global type packages unless they're listed, so without it `it` and `expect` don't typecheck.
 

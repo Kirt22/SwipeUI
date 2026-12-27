@@ -1,7 +1,9 @@
 import * as z from 'zod';
 
+import { findProSkill, proSkillAnswer, proSkillsLine } from './pro-skills.ts';
+import { failure } from './results.ts';
 import type { ToolResult } from './results.ts';
-import { SKILL_NAME_LIST } from './skill-names.ts';
+import { SKILL_NAME_LIST, echoSkillRequest, resolveSkillName } from './skill-names.ts';
 import type { SkillNameLiteral } from './skill-names.ts';
 
 export const GET_SKILL_NAME = 'get_skill';
@@ -16,6 +18,7 @@ export function getSkillDescription(
     'First call it with no arguments to get the entry point, which lists the workflows and says which reference to load for which task. Then fetch only the reference the task needs.',
     `Design files: ${files.design.join(', ')}.`,
     `Architecture files: ${files.architecture.join(', ')}.`,
+    proSkillsLine(),
     "The project's own design system and the user's direction take precedence over the house style.",
     'This tool is read-only. It never changes the project; make edits and installs yourself, with the SwipeUI CLI.',
   ].join(' ');
@@ -23,9 +26,12 @@ export function getSkillDescription(
 
 export const getSkillInputSchema = z.object({
   skill: z
-    .enum(SKILL_NAME_LIST)
+    .string()
+    .max(64)
     .optional()
-    .describe('Which skill: "design" (default) or "architecture".'),
+    .describe(
+      'Which skill: "design" (default) or "architecture". A Pro skill\'s name returns how to install it.',
+    ),
   file: z
     .string()
     .max(64)
@@ -57,7 +63,15 @@ export type SkillSource = {
  */
 export function runGetSkill(input: unknown, source: SkillSource): ToolResult {
   const parsed = getSkillInputSchema.safeParse(input ?? {});
-  const skill: SkillNameLiteral = parsed.success ? (parsed.data.skill ?? 'design') : 'design';
+  const request = parsed.success ? (parsed.data.skill ?? '') : '';
+  const skill = resolveSkillName(request);
+  if (skill === undefined) {
+    const pro = findProSkill(request);
+    if (pro) return proSkillAnswer(pro);
+    return failure(
+      `"${echoSkillRequest(request)}" is not a SwipeUI skill. Available: ${SKILL_NAME_LIST.join(', ')}.`,
+    );
+  }
   const result = parsed.success ? source.read(skill, parsed.data.file) : undefined;
   if (!result?.ok) {
     const asked = result?.requested ? `"${result.requested}"` : 'That request';

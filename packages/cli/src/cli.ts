@@ -7,6 +7,7 @@ import type { Context } from './commands/context.ts';
 import { doctor } from './commands/doctor.ts';
 import { init } from './commands/init.ts';
 import { list } from './commands/list.ts';
+import { skills } from './commands/skills.ts';
 import { theme } from './commands/theme.ts';
 import type { Env } from '@repo/project-core/env';
 import { CliError, toCliError } from '@repo/project-core/errors';
@@ -22,17 +23,20 @@ Commands
   add <items…>         Add items and the items they depend on
   list                 List every item in the registry
   theme list|add|set|remove  Manage presets in swipeui-theme.css
+  skills list          List the agent skills and what is installed here
+  skills add [names…]  Install agent skills (no names: every skill your key allows)
   doctor               Check your setup and print a fix for each problem
 
 Options
   --cwd <path>         Run in another folder (default: the current folder)
   -y, --yes            Don't ask before changing files
   --dry-run            Show what would change; write and install nothing
-  --overwrite          Replace edited component or preset values
+  --overwrite          Replace edited components, preset values or skill folders
   --skip-install       Don't install packages; print the command instead
   --theme <preset>     init: choose the base preset (default: ink)
   --family <family>    list: only this family, such as ui or tab-bar
   --tier <free|pro>    list: only free or Pro items
+  --dir <path>         skills: use this folder instead of .claude/skills and .agents/skills
   --json               Print one JSON object (for scripts and agents)
   -h, --help           Show this help
   -v, --version        Show the version
@@ -53,7 +57,7 @@ export type RunOptions = {
   fetch?: typeof fetch;
 };
 
-const COMMANDS = ['init', 'add', 'list', 'doctor', 'theme'] as const;
+const COMMANDS = ['init', 'add', 'list', 'doctor', 'theme', 'skills'] as const;
 type CommandName = (typeof COMMANDS)[number];
 
 function parse(argv: readonly string[]) {
@@ -70,6 +74,7 @@ function parse(argv: readonly string[]) {
       theme: { type: 'string' },
       family: { type: 'string' },
       tier: { type: 'string' },
+      dir: { type: 'string' },
       json: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
       version: { type: 'boolean', short: 'v', default: false },
@@ -121,6 +126,12 @@ export async function run(argv: readonly string[], options: RunOptions): Promise
         'usage',
         '--theme is an init option. Use theme set <preset> to change an existing base.',
       );
+    if (values.dir !== undefined && (name !== 'skills' || values.dir.trim() === ''))
+      throw new CliError(
+        'usage',
+        name === 'skills' ? '--dir needs a folder.' : '--dir is a skills option.',
+        'npx @swipeui/cli skills add --dir .claude/skills',
+      );
     if (values.tier !== undefined && values.tier !== 'free' && values.tier !== 'pro') {
       throw new CliError(
         'usage',
@@ -128,7 +139,7 @@ export async function run(argv: readonly string[], options: RunOptions): Promise
         'npx @swipeui/cli list --tier free',
       );
     }
-    if (name !== 'add' && name !== 'theme' && rest.length > 0) {
+    if (name !== 'add' && name !== 'theme' && name !== 'skills' && rest.length > 0) {
       throw new CliError(
         'usage',
         `${name} doesn't take arguments: ${rest.join(' ')}.`,
@@ -147,6 +158,7 @@ export async function run(argv: readonly string[], options: RunOptions): Promise
         skipInstall: values['skip-install'],
         family: values.family,
         tier: values.tier,
+        dir: values.dir,
       },
       ...(options.fetch ? { fetch: options.fetch } : {}),
     };
@@ -159,6 +171,8 @@ export async function run(argv: readonly string[], options: RunOptions): Promise
         return await list(context);
       case 'theme':
         return await theme(rest, context);
+      case 'skills':
+        return await skills(rest, context);
       case 'doctor':
         return await doctor(context);
     }
