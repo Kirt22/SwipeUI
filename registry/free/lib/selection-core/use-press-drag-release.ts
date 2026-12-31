@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.1
+// swipeui:selection-core@1.1.2
 import { useCallback, useMemo } from 'react';
 import { Gesture } from 'react-native-gesture-handler';
 import { useSharedValue } from 'react-native-reanimated';

@@ -1,4 +1,4 @@
-// swipeui:billing-toggle@2.2.0
+// swipeui:billing-toggle@2.2.1
 import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { AccessibilityInfo, I18nManager, View } from 'react-native';
@@ -281,7 +281,7 @@ export function BillingToggle({
           accessibilityLabel={messages.label}
           testID={part('plans')}
           className="flex-row items-stretch gap-3 pt-2.5"
-          onKeyDown={onKeyDown as never}
+          {...({ onKeyDown } as object)}
         >
           {/* One ring under the cards' content, mounted once in a fixed layer and moved by transforms; badges sit above it. */}
           <Animated.View

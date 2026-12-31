@@ -1,4 +1,4 @@
-// swipeui:tab-bar-core@1.7.1
+// swipeui:tab-bar-core@1.8.0
 import { createContext, useCallback, useContext, useEffect, useId, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { useDerivedValue, useSharedValue } from 'react-native-reanimated';

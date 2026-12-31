@@ -1,6 +1,12 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { FREE_SKILLS, PRO_SKILLS, SKILLS_INSTALL_COMMAND } from '@repo/registry-core';
+import {
+  FREE_SKILLS,
+  GROUP_SKILLS,
+  PRO_SKILLS,
+  SKILLS_INSTALL_COMMAND,
+  TASK_SKILLS,
+} from '@repo/registry-core';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -74,7 +80,7 @@ describe('get_skill', () => {
     const text = result.content[0]?.text ?? '';
     expect(text).toContain(`Available: ${SKILL_FILE_NAMES.join(', ')}`);
     expect(text).not.toMatch(/[/\\]{1}Users|node_modules|ENOENT/);
-    expect(text.length).toBeLessThan(600);
+    expect(text.length).toBeLessThan(700);
   });
 
   it('serves the architecture skill when asked, with its own header', () => {
@@ -127,12 +133,31 @@ describe('get_skill and the Pro skills', () => {
     },
   );
 
-  it('names every Pro skill in its description, by title', () => {
-    for (const skill of PRO_SKILLS) {
-      expect(GET_SKILL_DESCRIPTION).toContain(skill.title);
-      expect(GET_SKILL_DESCRIPTION).not.toContain(skill.summary);
-    }
-    expect(GET_SKILL_DESCRIPTION).toContain(`${PRO_SKILLS.length} more skills`);
+  it('names every Pro skill for a task in its description, and only a few component groups', () => {
+    for (const { tier, title } of TASK_SKILLS)
+      if (tier === 'pro') expect(GET_SKILL_DESCRIPTION).toContain(title);
+    for (const { summary } of PRO_SKILLS) expect(GET_SKILL_DESCRIPTION).not.toContain(summary);
+    expect(GET_SKILL_DESCRIPTION).toContain(
+      'one for each component group (Buttons, Charts, Living Island and so on)',
+    );
+  });
+
+  it.each([
+    ['charts', 'swipeui-charts'],
+    ['Island', 'swipeui-island'],
+    ['Living Island', 'swipeui-island'],
+    ['Selection and pickers', 'swipeui-pickers'],
+    ['tab bar', 'swipeui-tab-bars'],
+    ['button', 'swipeui-buttons'],
+    ['Actions', 'swipeui-buttons'],
+    ['AI', 'swipeui-ai-chat'],
+  ])('finds the component group skill for "%s"', (skill, name) => {
+    expect(lines({ skill })[0]).toMatch(new RegExp(`^${name} · `));
+  });
+
+  it("finds a component group's skill by the group's name, and never two by one", () => {
+    for (const { name, group = '' } of GROUP_SKILLS)
+      expect(lines({ skill: group })[0]).toMatch(new RegExp(`^${name} · `));
   });
 
   it('serves exactly the free skills, by their short and full names', () => {

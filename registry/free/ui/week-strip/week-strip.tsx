@@ -1,10 +1,10 @@
-// swipeui:week-strip@2.1.0
+// swipeui:week-strip@2.2.0
 import { I18nManager, Platform, View } from 'react-native';
 import type { ReactNode } from 'react';
-import type { SharedValue } from 'react-native-reanimated';
 import { usePageStyle } from '@/components/swipeui/ui/use-calendar-month';
 import type { StyleProp, ViewStyle } from 'react-native';
-import Animated from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+import type { SharedValue } from 'react-native-reanimated';
 import { GestureDetector } from 'react-native-gesture-handler';
 import { Button } from '@/components/swipeui/ui/button';
 import { Pressable } from '@/components/swipeui/ui/pressable';
@@ -14,7 +14,11 @@ import { addDays, dayKey, isSameDay } from '@/components/swipeui/lib/date-utils'
 import { cn } from '@/components/swipeui/lib/cn';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { useSelectionHighlightStyle } from '@/components/swipeui/lib/selection-core';
-import type { SelectionHaptics } from '@/components/swipeui/lib/selection-core';
+import type {
+  ItemFrame,
+  SelectionHaptics,
+  SelectionHighlightValues,
+} from '@/components/swipeui/lib/selection-core';
 import type { CalendarMarkerTone, CalendarMessages } from '@/components/swipeui/ui/calendar';
 import { useWeekStrip } from '@/components/swipeui/ui/use-week-strip';
 export type WeekStripProps = {
@@ -32,6 +36,12 @@ export type WeekStripProps = {
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 'locale';
   /** Marker dots under each date. */
   markers?: (date: Date) => readonly CalendarMarkerTone[] | undefined;
+  /**
+   * The chosen day's look: `tinted`, a soft wash of the primary colour with primary text, or
+   * `solid`, a primary box with `primary-foreground` text and dots.
+   * @default 'tinted'
+   */
+  selectedVariant?: 'tinted' | 'solid';
   /** Show Today when its week is off-screen. @default true */
   showTodayPill?: boolean;
   /**
@@ -76,7 +86,8 @@ export type WeekStripProps = {
 /** Calendar-language week choices with measured glide and paged swipe navigation. */
 export function WeekStrip(props: WeekStripProps) {
   const c = useWeekStrip(props),
-    highlight = useSelectionHighlightStyle(c.highlight.values, 'x');
+    highlight = useSelectionHighlightStyle(c.highlight.values, 'x'),
+    solid = props.selectedVariant === 'solid';
   return (
     <GestureDetector gesture={c.gesture}>
       <View className={cn('gap-4', props.className)} style={props.style} testID={props.testID}>
@@ -117,6 +128,35 @@ export function WeekStrip(props: WeekStripProps) {
           {[c.pageIndex - 1, c.pageIndex, c.pageIndex + 1].map((page) => {
             const current = page === c.pageIndex;
             const days = c.days.map((date) => addDays(date, (page - c.pageIndex) * 7));
+            const face = (date: Date, onFill = false) => (
+              <DayFace
+                weekday={c.formats.weekdayNarrow(date)}
+                day={date.getDate()}
+                selected={isSameDay(date, c.selected)}
+                today={isSameDay(date, c.today)}
+                markers={props.markers?.(date)}
+                solid={solid}
+                onFill={onFill}
+              />
+            );
+            const boxFrame = c.frames.frames[days.findIndex((d) => isSameDay(d, c.selected))];
+            // The same row in the fill's text colour, which only the solid box uncovers.
+            const onFill =
+              solid && c.width > 0 ? (
+                <View
+                  className="flex-row"
+                  style={{ width: c.width, direction: I18nManager.isRTL ? 'rtl' : 'ltr' }}
+                >
+                  {days.map((date, i) => (
+                    <View
+                      key={i}
+                      className={cn('min-w-0 flex-1', DAY, !c.allowed(date) && 'opacity-50')}
+                    >
+                      {face(date, true)}
+                    </View>
+                  ))}
+                </View>
+              ) : null;
             return (
               <WeekPage
                 key={page}
@@ -128,14 +168,12 @@ export function WeekStrip(props: WeekStripProps) {
                 <View
                   accessibilityRole="radiogroup"
                   accessibilityLabel="Week"
-                  onKeyDown={c.keys.onKeyDown as never}
+                  {...({ onKeyDown: c.keys.onKeyDown } as object)}
                   className="relative flex-1 flex-row"
                   style={{ direction: I18nManager.isRTL ? 'rtl' : 'ltr' }}
                 >
-                  {c.browse ? (
-                    <BrowseBox
-                      frame={c.frames.frames[days.findIndex((d) => isSameDay(d, c.selected))]}
-                    />
+                  {solid ? null : c.browse ? (
+                    <BrowseBox frame={boxFrame} />
                   ) : current ? (
                     <View
                       pointerEvents="none"
@@ -155,7 +193,7 @@ export function WeekStrip(props: WeekStripProps) {
                       <View
                         key={i}
                         onLayout={current ? c.frames.onItemLayout(i) : undefined}
-                        className="min-w-11 flex-1"
+                        className="min-w-0 flex-1"
                       >
                         <Pressable
                           ref={(node) => {
@@ -175,48 +213,27 @@ export function WeekStrip(props: WeekStripProps) {
                           haptics={false}
                           tabIndex={Platform.OS === 'web' ? c.keys.tabIndex(i) : undefined}
                           onPress={() => c.pick(date)}
-                          className="min-h-control-md items-center justify-center gap-1 py-2"
+                          className={cn('min-w-0', DAY)}
                           testID={
                             current && props.testID ? `${props.testID}-${dayKey(date)}` : undefined
                           }
                         >
-                          <Text className="text-caption-1 text-muted-foreground">
-                            {c.formats.weekdayNarrow(date)}
-                          </Text>
-                          <Text
-                            className={selected ? 'font-semibold text-primary' : 'text-foreground'}
-                          >
-                            {date.getDate()}
-                          </Text>
-                          <View className="h-1 flex-row gap-0.5">
-                            {today ? (
-                              <View className="size-1 rounded-full bg-muted-foreground" />
-                            ) : null}
-                            {props
-                              .markers?.(date)
-                              ?.slice(0, 3)
-                              .map((tone, j) => (
-                                <View
-                                  key={j}
-                                  className={cn(
-                                    'size-1 rounded-full',
-                                    (
-                                      {
-                                        primary: 'bg-primary',
-                                        neutral: 'bg-muted-foreground',
-                                        success: 'bg-success',
-                                        warning: 'bg-warning',
-                                        destructive: 'bg-destructive',
-                                      } as const
-                                    )[tone],
-                                  )}
-                                />
-                              ))}
-                          </View>
+                          {face(date)}
                         </Pressable>
                       </View>
                     );
                   })}
+                  {!onFill ? null : c.browse ? (
+                    <SolidBrowseBox frame={boxFrame}>{onFill}</SolidBrowseBox>
+                  ) : current ? (
+                    <SolidBox
+                      values={c.highlight.values}
+                      style={highlight}
+                      testID={props.testID ? `${props.testID}-box` : undefined}
+                    >
+                      {onFill}
+                    </SolidBox>
+                  ) : null}
                 </View>
               </WeekPage>
             );
@@ -238,12 +255,154 @@ export function WeekStrip(props: WeekStripProps) {
   );
 }
 
+/** A day's own layout, shared with its copy on the solid box so the two always line up. */
+const DAY = 'min-h-control-md items-center justify-center gap-1 py-2';
+
+const MARKER_CLASS: Record<CalendarMarkerTone, string> = {
+  primary: 'bg-primary',
+  neutral: 'bg-muted-foreground',
+  success: 'bg-success',
+  warning: 'bg-warning',
+  destructive: 'bg-destructive',
+};
+
+/** A day's weekday letter, number and dots, in the strip's colours or in the solid box's one. */
+function DayFace({
+  weekday,
+  day,
+  selected,
+  today,
+  markers,
+  solid,
+  onFill,
+}: {
+  weekday: string;
+  day: number;
+  selected: boolean;
+  today: boolean;
+  markers?: readonly CalendarMarkerTone[];
+  solid: boolean;
+  onFill: boolean;
+}) {
+  return (
+    <>
+      <Text
+        className={cn(
+          'text-caption-1',
+          onFill ? 'text-primary-foreground' : 'text-muted-foreground',
+        )}
+      >
+        {weekday}
+      </Text>
+      <Text
+        className={cn(
+          selected && 'font-semibold',
+          onFill
+            ? 'text-primary-foreground'
+            : selected && !solid
+              ? 'text-primary'
+              : 'text-foreground',
+        )}
+      >
+        {day}
+      </Text>
+      <View className="h-1 flex-row gap-0.5">
+        {today ? (
+          <View
+            className={cn(
+              'size-1 rounded-full',
+              onFill ? 'bg-primary-foreground' : 'bg-muted-foreground',
+            )}
+          />
+        ) : null}
+        {markers?.slice(0, 3).map((tone, i) => (
+          <View
+            key={i}
+            className={cn(
+              'size-1 rounded-full',
+              onFill ? 'bg-primary-foreground' : MARKER_CLASS[tone],
+            )}
+          />
+        ))}
+      </View>
+    </>
+  );
+}
+
+/**
+ * The solid box is a window onto a second copy of the week in `primary-foreground`. It lies over
+ * the days and the copy is held still while the box glides, so each number changes colour exactly
+ * where the box's edge crosses it and is readable the whole way.
+ */
+function SolidBox({
+  values,
+  style,
+  testID,
+  children,
+}: {
+  values: SelectionHighlightValues;
+  style: ReturnType<typeof useSelectionHighlightStyle>;
+  testID?: string;
+  children: ReactNode;
+}) {
+  const { x, y } = values;
+  const still = useAnimatedStyle(() => ({
+    transform: [{ translateX: -x.get() }, { translateY: -y.get() }],
+  }));
+  return (
+    <SolidLayer>
+      <Animated.View
+        className="absolute left-0 top-0 overflow-hidden rounded-control bg-primary"
+        style={style}
+        testID={testID}
+      >
+        <Animated.View className="absolute left-0 top-0" style={still}>
+          {children}
+        </Animated.View>
+      </Animated.View>
+    </SolidLayer>
+  );
+}
+
+/** A browsing strip's solid box: still within its week, like `BrowseBox`. */
+function SolidBrowseBox({ frame, children }: { frame?: ItemFrame; children: ReactNode }) {
+  if (!frame) return null;
+  return (
+    <SolidLayer>
+      <View
+        className="absolute overflow-hidden rounded-control bg-primary"
+        style={{ left: frame.x, top: frame.y, width: frame.width, height: frame.height }}
+      >
+        <View className="absolute" style={{ left: -frame.x, top: -frame.y }}>
+          {children}
+        </View>
+      </View>
+    </SolidLayer>
+  );
+}
+
+/** Lies over the days without taking their touches or being read out; frames are physical. */
+function SolidLayer({ children }: { children: ReactNode }) {
+  return (
+    <View
+      pointerEvents="none"
+      aria-hidden
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      className="absolute inset-0"
+      style={{ direction: 'ltr' }}
+    >
+      {children}
+    </View>
+  );
+}
+
 /**
  * A browsing strip's box: drawn in whichever week holds the selected day, so it slides with that
  * week and is simply absent from the others. The days share one layout, so the measured frames
  * of the week in view place it in any week.
  */
-function BrowseBox({ frame }: { frame?: { x: number; y: number; width: number; height: number } }) {
+function BrowseBox({ frame }: { frame?: ItemFrame }) {
   if (!frame) return null;
   return (
     <View pointerEvents="none" className="absolute inset-0" style={{ direction: 'ltr' }}>

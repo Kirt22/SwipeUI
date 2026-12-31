@@ -2,7 +2,7 @@
 
 ## Sizes to design for
 
-- **Small phone first.** Everything fits at 360pt wide (check 320pt for dense controls) before anything else.
+- **Small phone first.** Everything fits at 320pt wide, dense controls included, before anything else.
 - **Width decides, not the device.** Lay out from the width a container actually has: under 600pt is compact, 600 to 899pt medium, 900pt and up expanded. A component in a narrow column on a tablet is still compact.
 - **Tablets cap, they don't stretch.** Reading and form content stays in a centred column; a dial or a card doesn't grow to fill an iPad. Grids go to two or three columns only when each column keeps a comfortable minimum width.
 

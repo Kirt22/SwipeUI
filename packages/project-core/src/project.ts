@@ -232,6 +232,16 @@ export function detectProject(snapshot: ProjectSnapshot): Project {
   };
 }
 
+/** Stops `init` and `add` in NativeWind projects: the items are styled with Uniwind. */
+export function requireUniwindProject(project: Pick<Project, 'styling'>) {
+  if (project.styling !== 'nativewind') return;
+  throw new CliError(
+    'unsupported-styling',
+    'This project uses NativeWind. SwipeUI components are styled with Uniwind.',
+    'Move to Uniwind (https://docs.uniwind.dev), then run npx @swipeui/cli init.',
+  );
+}
+
 /** The project path an item file is written to: `components/swipeui/ui/button.tsx` → `src/components/swipeui/ui/button.tsx`. */
 export function destinationFor(project: Pick<Project, 'baseDir'>, target: string) {
   return project.baseDir ? `${project.baseDir}/${target}` : target;

@@ -1,10 +1,11 @@
-// swipeui:tab-bar-core@1.7.1
+// swipeui:tab-bar-core@1.8.0
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, Platform, StyleSheet } from 'react-native';
 import type { ReactNode } from 'react';
 import { useCSSVariable } from 'uniwind';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { useHaptics } from '@/components/swipeui/hooks/use-haptics';
+import { useOpenHiddenTabBar } from '@/components/swipeui/tab-bar/tab-bar-scroll';
 
 /** A route in the tab navigator's state. */
 export type TabBarRoute = { key: string; name: string; params?: object };
@@ -79,8 +80,13 @@ export type TabBarProps = TabBarCommonProps &
 
 /** One tab, ready to render. */
 export type TabBarItem = {
+  /**
+   * The route's key, for the navigator's `descriptors`. Give React the `name` as a tab's key
+   * instead: from Expo Router 58 a route gets a new key when it's opened for the first time, and
+   * the tab would be built again in the middle of its own animation.
+   */
   key: string;
-  /** The route name, for example `index` or `profile`. */
+  /** The route name, for example `index` or `profile`. It never changes. */
   name: string;
   index: number;
   /** The label as text: `tabBarLabel` when it's a string, else `title`, else the route name. */
@@ -93,10 +99,13 @@ export type TabBarItem = {
   /** False when the screen sets `tabBarShowLabel: false`. */
   showLabel: boolean;
   isFocused: boolean;
-  /** Emits `tabPress`, then navigates with a selection tick unless prevented or already focused. */
-  onPress: () => void;
+  /**
+   * Emits `tabPress`, then navigates with a selection tick unless prevented or already focused.
+   * Returns whether the tab was taken: `false` when a listener prevented it or it was open already.
+   */
+  onPress: () => boolean;
   /** Like `onPress` without the tick, for gestures that already gave their own feedback. */
-  onSelect: () => void;
+  onSelect: () => boolean;
   onLongPress: () => void;
   /** Spread on the pressable: role, selected state, label and test ID. */
   accessibility: {
@@ -175,7 +184,10 @@ export function floatingTabBarHeight(bottomInset: number, barHeight: number, gap
  * Where the bar rests among the tabs it shows: on the open one or, while a hidden tab's screen is
  * open, on the last one in the navigator's history, else the first.
  */
-function restingIndex(state: TabBarCommonProps['state'], shown: readonly TabBarRoute[]): number {
+export function restingIndex(
+  state: TabBarCommonProps['state'],
+  shown: readonly TabBarRoute[],
+): number {
   const indexOf = (key: unknown) => shown.findIndex((route) => route.key === key);
   const open = indexOf(state.routes[state.index]?.key);
   if (open >= 0) return open;
@@ -183,7 +195,8 @@ function restingIndex(state: TabBarCommonProps['state'], shown: readonly TabBarR
   return visited.filter((index) => index >= 0).at(-1) ?? 0;
 }
 
-function isDisplayNone(style: unknown): boolean {
+/** Whether a style hides its view, as `tabBarStyle` and `tabBarItemStyle` can. */
+export function isDisplayNone(style: unknown): boolean {
   // Animated values can't be flattened; a hidden bar is always a plain `display: 'none'`.
   const flat = StyleSheet.flatten(style as Parameters<typeof StyleSheet.flatten>[0]) as
     { display?: unknown } | undefined;
@@ -234,7 +247,7 @@ export function useKeyboardVisible(enabled = true): boolean {
  *   return (
  *     <View {...containerProps} style={{ paddingBottom: insets.bottom }}>
  *       {items.map((item) => (
- *         <Pressable key={item.key} {...item.accessibility} onPress={item.onPress}>
+ *         <Pressable key={item.name} {...item.accessibility} onPress={item.onPress}>
  *           <Text>{item.label}</Text>
  *         </Pressable>
  *       ))}
@@ -246,12 +259,14 @@ export function useTabBar(props: TabBarProps, options: UseTabBarOptions = {}): T
   const { state, descriptors, insets } = props;
   const feedback = useHaptics(options.haptics ?? true);
   const focusedRoute = state.routes[state.index];
+  useOpenHiddenTabBar(focusedRoute?.name);
+  // By name: a route can get a new key as it's opened.
   const pendingFeedback = useRef<string | undefined>(undefined);
   const onSelectionSettled = useCallback(() => {
-    if (pendingFeedback.current !== undefined && pendingFeedback.current === focusedRoute?.key)
+    if (pendingFeedback.current !== undefined && pendingFeedback.current === focusedRoute?.name)
       feedback.selection();
     pendingFeedback.current = undefined;
-  }, [focusedRoute?.key, feedback]);
+  }, [focusedRoute?.name, feedback]);
   const focusedOptions = focusedRoute ? descriptors[focusedRoute.key]?.options : undefined;
   const hideOnKeyboard = focusedOptions?.tabBarHideOnKeyboard ?? options.hideOnKeyboard ?? true;
   const keyboardVisible = useKeyboardVisible(hideOnKeyboard);
@@ -269,13 +284,13 @@ export function useTabBar(props: TabBarProps, options: UseTabBarOptions = {}): T
 
   const select = (route: TabBarRoute, isFocused: boolean, tick: boolean) => {
     const event = emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-    if (!isFocused && !isPrevented(event)) {
-      if (tick) {
-        if (options.deferSelectionHaptics) pendingFeedback.current = route.key;
-        else feedback.selection();
-      }
-      navigate(route);
+    if (isFocused || isPrevented(event)) return false;
+    if (tick) {
+      if (options.deferSelectionHaptics) pendingFeedback.current = route.name;
+      else feedback.selection();
     }
+    navigate(route);
+    return true;
   };
 
   // Expo Router 57 and React Navigation hand a custom bar its hidden tabs too; SDK 58 drops them.

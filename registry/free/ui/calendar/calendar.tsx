@@ -1,4 +1,4 @@
-// swipeui:calendar@2.2.1
+// swipeui:calendar@2.2.2
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentRef, ReactNode, RefObject } from 'react';
 import { AccessibilityInfo, I18nManager, View, useWindowDimensions } from 'react-native';
@@ -651,7 +651,7 @@ export function Calendar({
           <View
             collapsable={false}
             onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
-            onKeyDown={onKeyDown as never}
+            {...({ onKeyDown } as object)}
             testID={part('grid')}
           >
             {large ? (

@@ -20,9 +20,9 @@ npx expo install jest-expo jest @testing-library/react-native @types/jest --dev
 ```
 
 - React Native Testing Library 14 also needs `test-renderer`, at the minor that matches the project's React: 1.3 for React 19.3, 1.2 for 19.2, 1.1 for 19.1. Add it as a dev dependency at that version. It replaces `react-test-renderer`, which is deprecated: remove that if the project has it.
-- Keep the Jest version `expo install` picks for the project's SDK.
+- Keep the Jest version `expo install` picks for the project's SDK: Jest 30 from SDK 58. In an upgrade, move `jest`, `@types/jest` and `jest-expo` at the same time.
 - `package.json`: `"jest": { "preset": "jest-expo" }` and a `"test": "jest"` script.
-- `tsconfig.json`: `"types": ["jest"]` in `compilerOptions`. TypeScript 6 loads no global type packages unless they're listed, so without it `it` and `expect` don't typecheck.
+- `tsconfig.json`: `"jest"` in the `types` list of `compilerOptions`, beside anything already listed there. TypeScript 6 loads no global type packages unless they're listed, so without it `it` and `expect` don't typecheck.
 
 ## View-models
 

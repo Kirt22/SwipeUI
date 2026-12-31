@@ -1,8 +1,17 @@
-// swipeui:tab-bar-core@1.7.1
+// swipeui:tab-bar-core@1.8.0
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import type { ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import {
   useAnimatedScrollHandler,
@@ -19,11 +28,21 @@ const DEFAULT_THRESHOLD = 24;
 
 /** The scroll tracking a worklet keeps between events. */
 export type MinimizeState = {
+  /** Where the last scroll event left its screen, whichever screen that was. */
   lastY: number;
   /** Distance scrolled in the current direction: positive down, negative up. */
   travel: number;
   minimized: boolean;
 };
+
+/**
+ * An offset held at `maxY`, the end of the content, so the bounce past it reads as the end. Content
+ * that doesn't fill its screen has no end to hold.
+ */
+function heldOffset(rawY: number, maxY: number): number {
+  'worklet';
+  return maxY > 0 ? Math.min(rawY, maxY) : rawY;
+}
 
 /**
  * The next minimise state for a scroll offset. The bar minimises after
@@ -40,7 +59,7 @@ export function nextMinimizeState(
 ): MinimizeState {
   'worklet';
   if (rawY <= 0) return { lastY: rawY, travel: 0, minimized: false };
-  const y = maxY > 0 ? Math.min(rawY, maxY) : rawY;
+  const y = heldOffset(rawY, maxY);
   const delta = y - state.lastY;
   const sameDirection = delta === 0 || Math.sign(delta) === Math.sign(state.travel);
   const travel = sameDirection ? state.travel + delta : delta;
@@ -50,12 +69,54 @@ export function nextMinimizeState(
   return { lastY: y, travel, minimized };
 }
 
+/**
+ * The next minimise state for a scroll event of one screen among several. Each screen measures from
+ * its own `place`, where its last event or its finger left it, because the state is shared by all of
+ * them. When the state was left by another screen its travel is dropped, so a return to a tab never
+ * reads as a jump. A screen with no `place` yet only says where it is, as one that opens part of the
+ * way down does. The top of the content opens the bar in every case.
+ *
+ * The screen's next place is the `lastY` of the result.
+ */
+export function nextScreenMinimizeState(
+  state: MinimizeState,
+  place: number | undefined,
+  rawY: number,
+  threshold: number,
+  maxY = Number.POSITIVE_INFINITY,
+): MinimizeState {
+  'worklet';
+  const from = place ?? heldOffset(rawY, maxY);
+  const own = place === state.lastY ? state : { ...state, lastY: from, travel: 0 };
+  return nextMinimizeState(own, rawY, threshold, maxY);
+}
+
+/**
+ * The state when a finger starts to drag a screen, at `rawY`. The screen's place is now there, held
+ * at the end of the content, and is the `lastY` of the result. Drags in one screen still add up: the
+ * travel is kept unless the state was left by another screen.
+ */
+export function beginScreenDrag(
+  state: MinimizeState,
+  place: number | undefined,
+  rawY: number,
+  maxY = Number.POSITIVE_INFINITY,
+): MinimizeState {
+  'worklet';
+  const y = heldOffset(rawY, maxY);
+  return { ...state, lastY: y, travel: place === state.lastY ? state.travel : 0 };
+}
+
 type TabBarScrollValue = {
   /** 0 when the bar is expanded, 1 when minimised; animates between them on the UI thread. */
   progress: SharedValue<number>;
   tracking: SharedValue<MinimizeState>;
   threshold: number;
   motion?: MotionOverride;
+  /** How many bars in the `'hide'` mode are mounted. */
+  hiding: RefObject<number>;
+  /** Counts one such bar in. Returns the function that counts it out. */
+  countHiding: () => () => void;
 };
 
 const TabBarScrollContext = createContext<TabBarScrollValue | null>(null);
@@ -87,15 +148,24 @@ export function TabBarScrollProvider({
 }: TabBarScrollProviderProps) {
   const progress = useSharedValue(0);
   const tracking = useSharedValue<MinimizeState>({ lastY: 0, travel: 0, minimized: false });
+  const hiding = useRef(0);
+  const countHiding = useCallback(() => {
+    hiding.current += 1;
+    return () => {
+      hiding.current -= 1;
+    };
+  }, []);
   return (
-    <TabBarScrollContext.Provider value={{ progress, tracking, threshold, motion }}>
+    <TabBarScrollContext.Provider
+      value={{ progress, tracking, threshold, motion, hiding, countHiding }}
+    >
       {children}
     </TabBarScrollContext.Provider>
   );
 }
 
 /** Falls back to a local, never-minimised value outside a provider, so bars still render. */
-function useTabBarScrollValue(): TabBarScrollValue {
+function useTabBarScrollValue(): Omit<TabBarScrollValue, 'hiding' | 'countHiding'> {
   const context = useContext(TabBarScrollContext);
   const progress = useSharedValue(0);
   const tracking = useSharedValue<MinimizeState>({ lastY: 0, travel: 0, minimized: false });
@@ -112,9 +182,32 @@ export function useTabBarMinimizeProgress(override?: MotionOverride): SharedValu
   return useDerivedValue(() => withSpring(progress.get(), spring));
 }
 
+/** What one screen's scroll handler remembers between events. */
+type ScreenScroll = {
+  /** Where the screen was at its last event, in points. */
+  place?: number;
+};
+
+/** The parts of a scroll event the handler reads. */
+type ScrollSizes = {
+  contentSize?: { height: number };
+  layoutMeasurement?: { height: number };
+};
+
+/** The offset at the end of the content. */
+function endOfContent(event: ScrollSizes): number {
+  'worklet';
+  // Some list wrappers forward partial events; without sizes there is no bottom edge to hold.
+  return event.contentSize && event.layoutMeasurement
+    ? event.contentSize.height - event.layoutMeasurement.height
+    : Number.POSITIVE_INFINITY;
+}
+
 /**
  * A scroll handler for a screen's `Animated.ScrollView` or `Animated.FlatList`
- * that drives the bar's minimise progress on the UI thread.
+ * that drives the bar's minimise progress on the UI thread. Call it once in each
+ * screen: every handler remembers where its own screen is, so opening a tab that
+ * is already scrolled leaves the bar as it was.
  *
  * @example
  * const onScroll = useTabBarScrollHandler();
@@ -122,16 +215,27 @@ export function useTabBarMinimizeProgress(override?: MotionOverride): SharedValu
  */
 export function useTabBarScrollHandler() {
   const { progress, tracking, threshold } = useTabBarScrollValue();
-  return useAnimatedScrollHandler({
-    onScroll: (event) => {
+  return useAnimatedScrollHandler<ScreenScroll>({
+    onBeginDrag: (event, screen) => {
+      const next = beginScreenDrag(
+        tracking.get(),
+        screen.place,
+        event.contentOffset.y,
+        endOfContent(event),
+      );
+      screen.place = next.lastY;
+      tracking.set(next);
+    },
+    onScroll: (event, screen?: ScreenScroll) => {
       // get() and set() rather than .value, so the React Compiler can reason about the hook.
       const previous = tracking.get();
-      // Some list wrappers forward partial events; without sizes there is no bottom edge to hold.
-      const maxY =
-        event.contentSize && event.layoutMeasurement
-          ? event.contentSize.height - event.layoutMeasurement.height
-          : Number.POSITIVE_INFINITY;
-      const next = nextMinimizeState(previous, event.contentOffset.y, threshold, maxY);
+      const maxY = endOfContent(event);
+      const y = event.contentOffset.y;
+      // A caller that passes no memory of its own measures from the last event of any screen.
+      const next = screen
+        ? nextScreenMinimizeState(previous, screen.place, y, threshold, maxY)
+        : nextMinimizeState(previous, y, threshold, maxY);
+      if (screen) screen.place = next.lastY;
       if (next.minimized !== previous.minimized) {
         progress.set(next.minimized ? 1 : 0);
       }
@@ -189,8 +293,39 @@ export function useTabBarMinimizeControl(): TabBarMinimizeControl {
 }
 
 /**
+ * Opens a bar that hid on scroll when another tab opens, however it opened: a press, code, a link
+ * or Android's back button. The new screen may be too short to scroll, and then nothing else would
+ * bring the bar back. `useTabBar` and `TabTransition` call it with the open tab's route name.
+ *
+ * It does nothing on the first render, while no bar is in the `'hide'` mode, when the bar is open
+ * already, and outside a `TabBarScrollProvider`.
+ */
+export function useOpenHiddenTabBar(tab: string | undefined): void {
+  const context = useContext(TabBarScrollContext);
+  const last = useRef(tab);
+  useEffect(() => {
+    if (last.current === tab) return;
+    last.current = tab;
+    if (!context || context.hiding.current === 0) return;
+    const { progress, tracking } = context;
+    scheduleOnUI(() => {
+      'worklet';
+      const state = tracking.get();
+      if (!state.minimized) return;
+      tracking.set(forceMinimizeState(state, false));
+      progress.set(0);
+    });
+  }, [tab, context]);
+}
+
+/**
  * How a bar answers scrolling: `false` ignores it, `'hide'` slides the whole bar down out of view,
  * and `'fold'` changes the bar into its own collapsed form.
+ *
+ * A hidden bar comes back when the user scrolls up, at the top of the content and when another tab
+ * opens. A screen pushed inside the same tab leaves it as it was, so give `false` in an app whose
+ * pushed screens can be too short to scroll. A folded bar can still be tapped, so opening another
+ * tab leaves it folded.
  */
 export type TabBarMinimizeMode = false | 'hide' | 'fold';
 
@@ -208,7 +343,7 @@ export type TabBarMinimize = {
 };
 
 /** Whether a screen reader is running, kept current as it starts and stops. */
-function useScreenReaderRunning(): boolean {
+export function useScreenReaderRunning(): boolean {
   const [running, setRunning] = useState(false);
   useEffect(() => {
     let alive = true;
@@ -248,6 +383,10 @@ export function useTabBarMinimize(
   const sprung = useTabBarMinimizeProgress(override);
   const still = useSharedValue(0);
   const screenReader = useScreenReaderRunning();
+  const countHiding = useContext(TabBarScrollContext)?.countHiding;
+  // In a layout effect, so a bar that starts to hide as a tab opens is counted before
+  // `useOpenHiddenTabBar` looks.
+  useLayoutEffect(() => (mode === 'hide' ? countHiding?.() : undefined), [mode, countHiding]);
   // No bar collapses under a screen reader, folded or hidden (see `TabBarMinimize.mode`).
   const effective = mode !== false && screenReader ? false : mode;
   return useMemo(
@@ -271,8 +410,9 @@ export function tabBarHideOffset(progress: number, distance: number): number {
 /**
  * The animated style a bar spreads on its root for the `'hide'` mode: a downward translation and
  * nothing else, 0 in every other mode. The bar stays mounted and its tabs stay in the
- * accessibility tree; scrolling up or `useTabBarMinimizeControl().expand()` brings it back, and
- * while a screen reader runs it doesn't collapse at all (see `TabBarMinimize.mode`).
+ * accessibility tree. Scrolling up, the top of the content, opening another tab or
+ * `useTabBarMinimizeControl().expand()` brings it back; a screen pushed inside the same tab doesn't.
+ * While a screen reader runs it doesn't collapse at all (see `TabBarMinimize.mode`).
  *
  * @param minimize What `useTabBarMinimize` returned.
  * @param distance Points the bar travels to leave the screen: for a floating bar,

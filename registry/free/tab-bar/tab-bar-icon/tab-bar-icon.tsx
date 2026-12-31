@@ -1,4 +1,4 @@
-// swipeui:tab-bar-icon@1.2.0
+// swipeui:tab-bar-icon@1.2.1
 import { View } from 'react-native';
 import { Badge } from '@/components/swipeui/ui/badge';
 import type { TabBarItem } from '@/components/swipeui/tab-bar/use-tab-bar';

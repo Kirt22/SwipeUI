@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
 
+import { createRegistryAccess } from './core/registry.ts';
 import { SERVER_VERSION, createServer } from './server.ts';
 
 const HELP = `@swipeui/mcp ${SERVER_VERSION}
@@ -40,6 +41,9 @@ if (args.includes('-h') || args.includes('--help')) {
 } else if (args.includes('-v') || args.includes('--version')) {
   process.stdout.write(`${SERVER_VERSION}\n`);
 } else {
-  // stdout carries the protocol, so nothing else may be written to it.
-  await createServer().connect(new StdioServerTransport());
+  // stdout carries the protocol, so nothing else may be written to it. The client's first message
+  // decides the protocol generation, and one that asks before it chooses gets a second server:
+  // they share the registry, so its cache is kept.
+  const registry = createRegistryAccess({ env: process.env });
+  serveStdio(() => createServer({ registry }));
 }

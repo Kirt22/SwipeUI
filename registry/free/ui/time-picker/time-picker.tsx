@@ -1,7 +1,9 @@
-// swipeui:time-picker@2.0.5
+// swipeui:time-picker@2.0.7
 import { useRef, useState } from 'react';
 import type { ComponentRef } from 'react';
 import { FlatList, Platform, View, useWindowDimensions } from 'react-native';
+import type { ScrollView } from 'react-native';
+import { readsOn } from '@/components/swipeui/lib/reads-on';
 import { textScale } from '@/components/swipeui/lib/tokens';
 import NativeDateTimePicker from '@expo/ui/community/datetime-picker';
 import { useCSSVariable } from 'uniwind';
@@ -84,6 +86,15 @@ function Wheel({
     maximumFractionDigits: 0,
   });
   const row = 44 * Math.max(1, textScale(useWindowDimensions().fontScale));
+  const [foreground, accent, surface] = useCSSVariable([
+    '--color-foreground',
+    '--color-accent',
+    '--color-surface',
+  ]).map(String);
+  // The numbers scroll through the band, so a strong accent changes the band and not the text.
+  const band = readsOn(foreground ?? '', accent ?? '', 4.5, surface)
+    ? 'bg-accent'
+    : 'bg-foreground/16';
   const feedback = useHaptics(haptics);
   const index = Math.max(0, values.indexOf(value));
   const choose = (i: number) => {
@@ -116,7 +127,8 @@ function Wheel({
       <View style={{ height: row * 3 }}>
         <View
           pointerEvents="none"
-          className="absolute inset-x-0 rounded-control bg-accent"
+          testID={testID ? `${testID}-band` : undefined}
+          className={`absolute inset-x-0 rounded-control ${band}`}
           style={{ top: row, height: row }}
         />
         <FlatList
@@ -550,13 +562,14 @@ function TimeList({
     candidate < 0 ? Math.max(0, c.values.length - 1) : candidate,
   );
   const refs = useRef(new Map<number, ComponentRef<typeof View>>());
-  const list = useRef<ComponentRef<typeof SheetScrollView>>(null);
+  const list = useRef<ComponentRef<typeof ScrollView>>(null);
   const screen = useWindowDimensions();
   const row = 44 * Math.max(1, textScale(screen.fontScale));
   const viewport = Math.max(row, Math.min(row * 6, screen.height * 0.55 - 96));
   return (
-    <SheetScrollView showsVerticalScrollIndicator={false}
-      ref={list}
+    <SheetScrollView
+      showsVerticalScrollIndicator={false}
+      {...({ ref: list } as object)}
       testID={testID ? `${testID}-list` : undefined}
       style={{ height: viewport, flexGrow: 0 }}
       contentOffset={{
@@ -583,8 +596,8 @@ function TimeList({
           accessibilityState={{ checked: item === c.selected }}
           onPress={() => c.accept(item)}
           haptics={false}
-          onKeyDown={
-            ((event: {
+          {...({
+            onKeyDown: (event: {
               nativeEvent?: { key?: string };
               key?: string;
               preventDefault?: () => void;
@@ -598,8 +611,8 @@ function TimeList({
                 refs.current.get(next)?.focus();
                 list.current?.scrollTo({ y: next * row, animated: false });
               }
-            }) as never
-          }
+            },
+          } as object)}
           className={
             item === c.selected
               ? 'min-h-control-md items-center justify-center rounded-control bg-primary/12 px-4'
@@ -609,7 +622,9 @@ function TimeList({
         >
           <Text
             className={
-              item === c.selected ? 'text-center font-semibold text-primary' : 'text-center text-foreground'
+              item === c.selected
+                ? 'text-center font-semibold text-primary'
+                : 'text-center text-foreground'
             }
           >
             {c.format(item)}

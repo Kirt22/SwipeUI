@@ -9,15 +9,23 @@ const STOP_WORDS = new Set(
   ),
 );
 
-/** Lowercase words, with a plural `s` dropped so "toggles" finds "toggle". */
+/**
+ * One form for a word and its plural: "toggles" finds "toggle", and "stories" finds "story". An "ie"
+ * ending is read as "y" on both sides, so "movie" and "movies" still meet.
+ */
+function singular(word: string) {
+  const one =
+    word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word;
+  return one.length > 4 && one.endsWith('ie') ? `${one.slice(0, -2)}y` : one;
+}
+
+/** Lowercase words in one form, without the ones that say nothing about the job. */
 export function terms(text: string) {
   return text
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter((word) => word.length > 1 && !STOP_WORDS.has(word))
-    .map((word) =>
-      word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word,
-    );
+    .map(singular);
 }
 
 /** How strongly each field speaks for an item: its name most, its long notes least. */

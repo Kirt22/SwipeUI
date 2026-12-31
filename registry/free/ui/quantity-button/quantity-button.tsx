@@ -1,4 +1,4 @@
-// swipeui:quantity-button@1.2.0
+// swipeui:quantity-button@1.2.1
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { I18nManager, View } from 'react-native';
@@ -257,7 +257,7 @@ export function QuantityButton({
     tone: action.failed ? ('destructive' as const) : tone,
     size,
     shape,
-    disabled,
+    disabled: Boolean(disabled),
     disabledStyle,
   };
   const variables = buttonColorVariables(options);

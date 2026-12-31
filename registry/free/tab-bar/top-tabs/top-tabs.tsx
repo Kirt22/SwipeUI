@@ -1,4 +1,4 @@
-// swipeui:top-tabs@1.1.3
+// swipeui:top-tabs@1.1.4
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentRef, ReactNode } from 'react';
 import { I18nManager, ScrollView, View } from 'react-native';
@@ -8,11 +8,13 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
 } from 'react-native-reanimated';
+import { useCSSVariable } from 'uniwind';
 import { useControllableState } from '@/components/swipeui/hooks/use-controllable-state';
 import { useHaptics } from '@/components/swipeui/hooks/use-haptics';
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { cn } from '@/components/swipeui/lib/cn';
+import { readsOn } from '@/components/swipeui/lib/reads-on';
 import { Badge } from '@/components/swipeui/ui/badge';
 import { Pressable } from '@/components/swipeui/ui/pressable';
 import { Text } from '@/components/swipeui/ui/text';
@@ -135,6 +137,11 @@ export function TopTabs({
   const selectedValue = tabs.some((tab) => tab.value === selected) ? selected : tabs[0]?.value;
   const feedback = useHaptics(haptics);
   const colors = useTabColors();
+  const [accent, onAccent, background] = useCSSVariable([
+    '--color-accent',
+    '--color-accent-foreground',
+    '--color-background',
+  ]).map(String);
   const { reduced } = useMotion('select', motion);
   const [width, setWidth] = useState(0);
   const [revision, setRevision] = useState(0);
@@ -185,6 +192,11 @@ export function TopTabs({
     throw new RangeError('TopTabs requires unique values.');
   const pill = indicator === 'pill';
   const equal = fit === 'equal';
+  // On a strong accent the chosen icon follows its label's colour.
+  const activeIcon =
+    pill && onAccent && !readsOn(colors.active, accent ?? '', 3, background)
+      ? onAccent
+      : colors.active;
   const mark = (
     <Animated.View
       pointerEvents="none"
@@ -225,7 +237,7 @@ export function TopTabs({
           {pill ? mark : null}
           {physical.map((tab) => {
             const focused = tab.value === selectedValue;
-            const color = focused ? colors.active : colors.inactive;
+            const color = focused ? activeIcon : colors.inactive;
             return (
               <Pressable
                 key={tab.value}

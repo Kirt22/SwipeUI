@@ -1,4 +1,4 @@
-import { createRegistryClient, isListed } from '@repo/registry-core';
+import { createRegistryClient, isListedInRegistry } from '@repo/registry-core';
 import { registryUrl } from '@repo/project-core/env';
 import { CliError } from '@repo/project-core/errors';
 import type { FileChange } from '@repo/project-core/items';
@@ -7,7 +7,6 @@ import {
   extraThemeNames,
   readThemeFile,
   removePreset,
-  requirePreset,
   serializeTheme,
   shortPreset,
   themePath,
@@ -15,7 +14,7 @@ import {
 } from '@repo/project-core/theme-file';
 import { planExtraThemes } from '@repo/project-core/theme-metro';
 import { readProject } from '../io/fs.ts';
-import { applyChanges, configChange } from './context.ts';
+import { applyChanges, configChange, fetchPreset } from './context.ts';
 import type { Context } from './context.ts';
 
 /** Theme commands plan all fetches and edits before writing anything. */
@@ -44,7 +43,8 @@ export async function theme(args: readonly string[], context: Context) {
   if (action === 'list') {
     const catalogue = await client.getCatalogue();
     const presets = catalogue.items.filter(
-      (item) => (item.type === 'registry:theme' || item.family === 'theme') && isListed(item),
+      (item) =>
+        (item.type === 'registry:theme' || item.family === 'theme') && isListedInRegistry(item),
     );
     output.lines(
       presets.map(
@@ -81,11 +81,8 @@ export async function theme(args: readonly string[], context: Context) {
   const requested = names.map(shortPreset);
   if (action === 'remove') removePreset(doc, requested[0] ?? '');
   else {
-    const fetched = await Promise.all(
-      requested.map(async (name) => requirePreset(await client.getItem(`theme-${name}`))),
-    );
-    const previous =
-      action === 'set' ? requirePreset(await client.getItem(`theme-${doc.base}`)) : undefined;
+    const fetched = await Promise.all(requested.map((name) => fetchPreset(client, name)));
+    const previous = action === 'set' ? await fetchPreset(client, doc.base) : undefined;
     for (const preset of fetched) {
       if (action === 'add' && shortPreset(preset.name) === doc.base) continue;
       writePreset(doc, preset, {

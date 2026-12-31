@@ -1,5 +1,5 @@
 name: Bug report
-description: A free component, the CLI, the MCP server or the design skill doesn't work as documented.
+description: A free component, the CLI, the MCP server or an agent skill doesn't work as documented.
 labels: [bug, triage]
 body:
   - type: markdown
@@ -14,7 +14,7 @@ body:
         - A component or block
         - The CLI (@swipeui/cli)
         - The MCP server (@swipeui/mcp)
-        - The design skill
+        - An agent skill (design or architecture)
         - The docs or the website
     validations:
       required: true

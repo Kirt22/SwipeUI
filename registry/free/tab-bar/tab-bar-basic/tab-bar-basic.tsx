@@ -1,11 +1,12 @@
-// swipeui:tab-bar-basic@1.3.0
-import { View } from 'react-native';
+// swipeui:tab-bar-basic@1.4.0
+import { StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { cn } from '@/components/swipeui/lib/cn';
 import { useThemeDecoration } from '@/components/swipeui/lib/theme';
 import { TabBarTab } from '@/components/swipeui/tab-bar/tab-bar-tab';
 import { useTabBar, useTabColors } from '@/components/swipeui/tab-bar/use-tab-bar';
 import type { TabBarMessages, TabBarProps } from '@/components/swipeui/tab-bar/use-tab-bar';
+import { TabBarSlideArea, useTabBarSlide } from '@/components/swipeui/tab-bar/use-tab-bar-slide';
 
 /** Which tabs show their label under the icon. */
 export type TabBarLabelVisibility = 'always' | 'selected' | 'never';
@@ -24,7 +25,14 @@ export type TabBarBasicProps = TabBarProps & {
    */
   divider?: boolean;
   /**
-   * Plays a selection tick when the tab changes.
+   * Lets a finger slide along the bar to another tab: the colour and the filled icon go with it,
+   * with a tick for each tab it crosses, and the tab it lets go on is selected. Taps work either
+   * way.
+   * @default true
+   */
+  scrub?: boolean;
+  /**
+   * Plays a selection tick when the tab changes, and for each tab a sliding finger crosses.
    * @default true
    */
   haptics?: boolean;
@@ -62,6 +70,7 @@ export type TabBarBasicProps = TabBarProps & {
 export function TabBarBasic({
   labelVisibility = 'always',
   divider = true,
+  scrub = true,
   haptics = true,
   hideOnKeyboard = true,
   messages,
@@ -72,14 +81,37 @@ export function TabBarBasic({
   motion: motionOverride,
   ...props
 }: TabBarBasicProps) {
-  const { items, hidden, insets, containerProps } = useTabBar(props, {
+  const { items, activeIndex, hidden, insets, containerProps } = useTabBar(props, {
     haptics,
     hideOnKeyboard,
     messages,
   });
+  const slide = useTabBarSlide({
+    items,
+    activeIndex,
+    scrub,
+    haptics,
+    motion: motionOverride,
+    testID: testID && `${testID}-slide`,
+  });
   const colors = useTabColors();
   const decoration = useThemeDecoration('navigation', 'rounded-none', seasonal);
   if (hidden) return null;
+
+  const tabs = slide.items.map((item) => (
+    <TabBarTab
+      // The name: the router gives a tab a new key the first time it's opened.
+      key={item.name}
+      item={item}
+      motion={motionOverride}
+      color={item.isFocused ? colors.active : colors.inactive}
+      iconSize={ICON_SIZE}
+      showLabel={labelVisibility === 'always' || (labelVisibility === 'selected' && item.isFocused)}
+      className="min-h-12 gap-0.5 pt-1.5 pb-1"
+      labelClassName="font-medium"
+      testID={testID}
+    />
+  ));
 
   return (
     <View
@@ -92,22 +124,15 @@ export function TabBarBasic({
       ]}
       testID={testID}
     >
-      {items.map((item) => (
-        <TabBarTab
-          key={item.key}
-          item={item}
-          motion={motionOverride}
-          color={item.isFocused ? colors.active : colors.inactive}
-          iconSize={ICON_SIZE}
-          showLabel={
-            labelVisibility === 'always' || (labelVisibility === 'selected' && item.isFocused)
-          }
-          className="min-h-12 gap-0.5 pt-1.5 pb-1"
-          labelClassName="font-medium"
-          testID={testID}
-        />
-      ))}
+      <TabBarSlideArea slide={slide} style={styles.slide}>
+        {scrub ? <View className="grow flex-row">{tabs}</View> : tabs}
+      </TabBarSlideArea>
       {decoration}
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  /** The slide's area takes the bar's width inside its padding; the tabs share it equally. */
+  slide: { flex: 1 },
+});

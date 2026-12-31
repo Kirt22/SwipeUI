@@ -226,6 +226,81 @@ describe('createRegistryClient', () => {
     expect(error.message).toBe('bad key [licence key]');
   });
 
+  /** Answers each request with the next response, and records the waits between them. */
+  function clientWithEdge(answer: (request: number) => Response) {
+    const waits: number[] = [];
+    let requests = 0;
+    const client = createRegistryClient({
+      baseUrl: 'http://localhost:4319',
+      licenseKey: 'swipeui_live_secret',
+      fetch: async () => answer((requests += 1)),
+      wait: async (ms) => void waits.push(ms),
+    });
+    return { client, waits, requests: () => requests };
+  }
+  const edgePage = (retryAfter?: string) =>
+    new Response('<!DOCTYPE html><title>Rate limited</title>', {
+      status: 429,
+      headers: retryAfter ? { 'retry-after': retryAfter } : {},
+    });
+  const proItem = { ...item, meta: { ...item.meta, pro: true } };
+
+  it.each([
+    [undefined, 11_000],
+    ['10', 10_000],
+    ['30', 30_000],
+    ['0', 11_000],
+    ['3600', 11_000],
+    ['Wed, 30 Dec 2026 10:00:00 GMT', 11_000],
+  ])("waits out the edge's block when Retry-After is %s", async (retryAfter, ms) => {
+    const { client, waits } = clientWithEdge((request) =>
+      request === 1 ? edgePage(retryAfter) : json(proItem),
+    );
+    await expect(client.getProItem('cn')).resolves.toMatchObject({ name: 'cn' });
+    expect(waits).toEqual([ms]);
+  });
+
+  it.each([
+    ['HTML', () => edgePage()],
+    ['plain text', () => new Response('error code: 1015', { status: 429 })],
+    ['JSON of another shape', () => json({ title: 'Error 1015', status: 429 }, 429)],
+  ])('gives up after two more tries, in our own words, when the edge sends %s', async (_, page) => {
+    const { client, waits, requests } = clientWithEdge(page);
+    expect(await failure(client.getProItem('cn'))).toMatchObject({
+      code: 'rate-limited',
+      status: 429,
+      message: 'Too many requests. Try again later.',
+    });
+    expect([requests(), waits.length]).toEqual([3, 2]);
+  });
+
+  it("never retries our own 429, the key's allowance for the day", async () => {
+    const message = 'Too many requests for this key today. Try again tomorrow.';
+    const { client, waits, requests } = clientWithEdge(() =>
+      json({ error: 'rate-limited', message }, 429),
+    );
+    expect(await failure(client.getProItem('cn'))).toMatchObject({ code: 'rate-limited', message });
+    expect([requests(), waits.length]).toEqual([1, 0]);
+  });
+
+  it('fetches 40 names at once past a block that starts after 30', async () => {
+    const { client, waits } = clientWithEdge((request) =>
+      request > 30 && request <= 40 ? edgePage() : json(proItem),
+    );
+    const items = await Promise.all(Array.from({ length: 40 }, () => client.getProItem('cn')));
+    expect(items).toHaveLength(40);
+    expect(waits).toHaveLength(10);
+  });
+
+  it('never shows a page of HTML as the message', async () => {
+    const page = new Response('\n<html><body>Blocked</body></html>', { status: 403 });
+    const error = await failure(clientWith(page, 'swipeui_live_secret').client.getProItem('cn'));
+    expect(error).toMatchObject({
+      code: 'forbidden',
+      message: 'Your licence doesn\'t include "cn".',
+    });
+  });
+
   it('explains network failures, 404s, server errors and invalid JSON in plain words', async () => {
     expect(
       (await failure(clientWith(new TypeError('fetch failed')).client.getItem('cn'))).message,

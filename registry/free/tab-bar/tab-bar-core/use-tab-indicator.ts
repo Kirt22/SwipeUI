@@ -1,4 +1,4 @@
-// swipeui:tab-bar-core@1.7.1
+// swipeui:tab-bar-core@1.8.0
 // The drag uses Gesture Handler's builder API, which versions 2 and 3 both support.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Gesture } from 'react-native-gesture-handler';
@@ -114,7 +114,7 @@ export type TabIndicator = {
  *   <View className="flex-row">
  *     {indicator.ready ? <Animated.View style={[{ position: 'absolute', left: 0 }, indicator.indicatorStyle]} /> : null}
  *     {items.map((item) => (
- *       <TabBarTab key={item.key} item={item} focused={item.index === indicator.litIndex} onLayout={indicator.onTabLayout(item.index)} />
+ *       <TabBarTab key={item.name} item={item} focused={item.index === indicator.litIndex} onLayout={indicator.onTabLayout(item.index)} />
  *     ))}
  *   </View>
  * </GestureDetector>
@@ -308,7 +308,8 @@ export function useTabIndicator({
 
   /* eslint-disable react-hooks/refs -- onHover and onRelease read their refs only after the worklet schedules them on JS. */
   const gesture = useMemo(() => {
-    const pan = Gesture.Pan();
+    // Two fingers are read as the point between them on iOS and as the last one on Android.
+    const pan = Gesture.Pan().maxPointers(1);
     if (testID) pan.withTestId(testID);
     return pan
       .enabled(scrub && ready && known.length > 1)

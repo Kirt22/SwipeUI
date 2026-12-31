@@ -1,4 +1,4 @@
-// swipeui:copy-button@2.2.0
+// swipeui:copy-button@2.2.1
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, View } from 'react-native';
 import Animated, {
@@ -284,7 +284,7 @@ export function CopyButton({
   const errorHaptic = useHaptics(typeof haptics === 'boolean' ? haptics : (haptics.error ?? true));
   const action = useCopyButton({
     value,
-    disabled,
+    disabled: Boolean(disabled),
     minPending,
     resetAfter,
     clearClipboardAfter,
@@ -322,7 +322,7 @@ export function CopyButton({
   const controlVariant = field ? 'ghost' : variant;
   const controlTone = failed ? 'destructive' : copied ? 'success' : field ? 'neutral' : tone;
   const { ink } = useButtonGlass(
-    { variant: controlVariant, tone: controlTone, size, shape, disabled },
+    { variant: controlVariant, tone: controlTone, size, shape, disabled: Boolean(disabled) },
     !disabled,
   );
   const variables = buttonColorVariables(ink);

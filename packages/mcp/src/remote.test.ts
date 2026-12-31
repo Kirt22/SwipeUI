@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { PRO_SKILLS } from '@repo/registry-core';
 import { describe, expect, it } from 'vitest';
 
-import { REMOTE_INSTRUCTIONS } from './core/instructions.ts';
+import { SERVER_INFO } from './core/identity.ts';
+import { LOCAL_INSTRUCTIONS, REMOTE_INSTRUCTIONS } from './core/instructions.ts';
 import { createRegistryAccess } from './core/registry.ts';
 import {
   SKILL_NAMES,
@@ -23,7 +24,7 @@ import {
   createRemoteHandler,
   remoteTools,
 } from './remote.ts';
-import { SERVER_VERSION, TOOLS } from './server.ts';
+import { TOOLS } from './server.ts';
 import { fileSkillSource, getSkill } from './tools/get-skill.ts';
 import { fixtureFetch } from './test/fixtures.ts';
 
@@ -105,11 +106,13 @@ describe('the hosted server', () => {
     }
   });
 
-  it('answers initialize with its name, version and hosted instructions', async () => {
+  it('answers initialize with its identity and hosted instructions', async () => {
     const response = await handler().fetch(post(initialize));
     expect(response.status).toBe(200);
     const { result } = await reply(response);
-    expect(result?.serverInfo).toEqual({ name: 'swipeui', version: SERVER_VERSION });
+    expect(result?.serverInfo).toEqual(SERVER_INFO);
+    // No prompts here, and a tool list that is fixed for a release.
+    expect(result?.capabilities).toEqual({ tools: { listChanged: false } });
     expect(result?.instructions).toBe(REMOTE_INSTRUCTIONS);
     expect(REMOTE_INSTRUCTIONS).toMatch(/can't see the project's files/);
     expect(REMOTE_INSTRUCTIONS).toMatch(/npx -y @swipeui\/mcp/);
@@ -194,6 +197,108 @@ describe('the hosted server', () => {
       }),
     );
     expect(response.status).toBe(405);
+  });
+});
+
+/** One request on protocol revision 2026-07-28, with the headers that revision requires. */
+function modern(
+  method: string,
+  params: Record<string, unknown> = {},
+  headers: Record<string, string> = {},
+  version = '2026-07-28',
+) {
+  return post(
+    {
+      jsonrpc: '2.0',
+      id: 1,
+      method,
+      params: {
+        ...params,
+        _meta: {
+          'io.modelcontextprotocol/protocolVersion': version,
+          'io.modelcontextprotocol/clientInfo': { name: 'remote-test', version: '0.0.0' },
+          'io.modelcontextprotocol/clientCapabilities': {},
+        },
+      },
+    },
+    {
+      'mcp-protocol-version': version,
+      'mcp-method': method,
+      ...(typeof params.name === 'string' ? { 'mcp-name': params.name } : {}),
+      ...headers,
+    },
+  );
+}
+
+describe('the hosted server on protocol revision 2026-07-28', () => {
+  it('discovers, lists and calls without a handshake or a session', async () => {
+    const discovery = await handler().fetch(modern('server/discover'));
+    expect(discovery.status).toBe(200);
+    expect(discovery.headers.get('content-type')).toMatch(/^application\/json/);
+    expect(discovery.headers.get('mcp-session-id')).toBeNull();
+    const discovered = (await reply(discovery)).result;
+    expect(discovered).toMatchObject({
+      resultType: 'complete',
+      supportedVersions: ['2026-07-28'],
+      capabilities: { tools: { listChanged: false } },
+      instructions: REMOTE_INSTRUCTIONS,
+      _meta: { 'io.modelcontextprotocol/serverInfo': SERVER_INFO },
+    });
+
+    const listed = (await reply(await handler().fetch(modern('tools/list')))).result;
+    expect(listed?.tools).toHaveLength(remoteTools(snapshot).length);
+    // The same for everyone and fixed for a release: a client may keep them for an hour.
+    for (const result of [discovered, listed])
+      expect(result).toMatchObject({ ttlMs: 3_600_000, cacheScope: 'public' });
+
+    const searched = await reply(
+      await handler().fetch(
+        modern('tools/call', { name: 'search_components', arguments: { query: 'toggle switch' } }),
+      ),
+    );
+    expect(searched.result?.isError).toBeUndefined();
+    expect(searched.result?.content?.[0]?.text).toMatch(/switch/);
+  });
+
+  it('refuses what the revision says to refuse, with its status and code', async () => {
+    const cases: [string, Request, number, number][] = [
+      ['an unknown revision', modern('tools/list', {}, {}, '2099-01-01'), 400, -32022],
+      ['a header that disagrees', modern('tools/list', {}, { 'mcp-method': 'ping' }), 400, -32020],
+      ['a removed method', modern('ping'), 404, -32601],
+      ['an unknown tool', modern('tools/call', { name: 'write_file', arguments: {} }), 200, -32602],
+    ];
+    for (const [label, request, status, code] of cases) {
+      const response = await handler().fetch(request);
+      expect(response.status, label).toBe(status);
+      expect((await reply(response)).error?.code, label).toBe(code);
+    }
+  });
+
+  it('ends a request for change notifications at once, so no stream stays open', async () => {
+    const response = await handler().fetch(
+      modern('subscriptions/listen', { notifications: { toolsListChanged: true } }),
+    );
+    // Reading to the end only finishes because the server closes the stream itself.
+    const events = (await response.text())
+      .split('\n')
+      .filter((line) => line.startsWith('data:'))
+      .map(
+        (line) => JSON.parse(line.slice('data:'.length)) as { method?: string; params?: object },
+      );
+    expect(events[0]).toMatchObject({
+      method: 'notifications/subscriptions/acknowledged',
+      params: { notifications: {} },
+    });
+    expect(events.at(-1)).toMatchObject({ id: 1, result: { resultType: 'complete' } });
+  });
+});
+
+describe('the connect-time texts', () => {
+  it('fit the 2,048 characters some clients keep: the instructions and every description', () => {
+    for (const instructions of [LOCAL_INSTRUCTIONS, REMOTE_INSTRUCTIONS])
+      expect(instructions.length).toBeLessThanOrEqual(2048);
+    for (const { name, description } of TOOLS)
+      expect(description.length, name).toBeLessThanOrEqual(2048);
   });
 });
 

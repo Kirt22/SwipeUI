@@ -1,4 +1,4 @@
-// swipeui:chart-core@4.2.1
+// swipeui:chart-core@4.2.3
 import type { ChartPoint, ChartSeries, ChartSlice, ChartXY } from '@/components/swipeui/lib/chart-types';
 
 /** Clamp a number without allocating. Safe in worklets. */
@@ -452,11 +452,31 @@ export type ChartAxisLabel = {
   readonly left: number;
   readonly width: number;
 };
+/** The text an x-axis label draws: a weekday's name shortens to its first letter. */
+export function chartAxisText(label: string): string {
+  return /^(sun(day)?|mon(day)?|tue(s(day)?)?|wed(nesday)?|thu(r(sday)?)?|fri(day)?|sat(urday)?)$/i.test(
+    label,
+  )
+    ? label.slice(0, 1)
+    : label;
+}
+/**
+ * Roughly how wide a label draws at the largest text size a chart allows: 10 points a character,
+ * 15 for the full-width ones of Chinese, Japanese and Korean. Never under the narrowest box, 20.
+ */
+function axisTextWidth(label: string): number {
+  return Math.max(
+    20,
+    [...chartAxisText(label)].reduce((sum, c) => sum + (c >= '\u2e80' ? 15 : 10), 0),
+  );
+}
 /**
  * Places x-axis labels so their boxes never overlap. Labels stay inside the plot, leaving
  * `gutterStart`/`gutterEnd` only where a y-axis is drawn. Candidates are every `every`-th label
  * (or about `max` evenly spaced ones); a label whose box would touch the last kept one is skipped,
  * and the final label replaces its neighbour when they collide, so both ends stay readable.
+ * When `every` asks for labels closer together than a full box, and all of them are short enough,
+ * the boxes narrow to the room between two labels so that none is skipped.
  */
 export function chartAxisLabels(
   labels: readonly { at: number; label: string }[],
@@ -483,7 +503,14 @@ export function chartAxisLabels(
             ).includes(i),
           );
   const room = Math.max(0, width - gutterStart - gutterEnd);
-  const box = Math.min(44, Math.max(20, room / Math.max(1, Math.min(max, picked.length))));
+  const wide = Math.min(44, Math.max(20, room / Math.max(1, Math.min(max, picked.length))));
+  // The room of each asked-for label: the closest two, less the space between them. In whole points,
+  // so that rounding never makes two boxes touch.
+  const slot = every
+    ? Math.min(...picked.slice(1).map((t, i) => Math.abs(t.at - (picked[i]?.at ?? 0)))) - spacing
+    : wide;
+  const narrow = Math.floor(slot);
+  const box = slot < wide && picked.every((t) => axisTextWidth(t.label) <= narrow) ? narrow : wide;
   // A start-aligned label runs from just after its guide to the next guide (or the plot's end).
   const placed = picked.map((t, i) => {
     if (align === 'start') {

@@ -1,4 +1,4 @@
-// swipeui:icon-morph@2.0.2
+// swipeui:icon-morph@3.0.0
 import { defineIconMorph } from '@/components/swipeui/ui/icon-morph-geometry';
 import type { IconMorphFrame, IconMorphPrimitive } from '@/components/swipeui/ui/icon-morph-geometry';
 

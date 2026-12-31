@@ -113,7 +113,19 @@ export type FileChange = {
   detail?: string;
   /** What to write, for `create` and `update`. */
   content?: string;
+  /** For `skip`: the installed file is from an older version of its item than the registry's. */
+  outdated?: { name: string; installed: string; latest: string };
 };
+
+/** Whether version `a` comes before `b`; both are `major.minor.patch`. */
+export function isOlderVersion(a: string, b: string) {
+  const [left, right] = [a, b].map((version) => version.split('.').map(Number));
+  for (let part = 0; part < 3; part += 1) {
+    const difference = (left?.[part] ?? 0) - (right?.[part] ?? 0);
+    if (difference !== 0) return difference < 0;
+  }
+  return false;
+}
 
 /** Every file the items install, with what `add` would do to each. */
 export function planItemFiles(
@@ -141,6 +153,9 @@ export function planItemFiles(
         detail: local
           ? `differs from ${label} (local ${local.name}@${local.version}); --overwrite replaces it`
           : `exists; --overwrite replaces it with ${label}`,
+        ...(local && stamp && isOlderVersion(local.version, stamp.version)
+          ? { outdated: { name: stamp.name, installed: local.version, latest: stamp.version } }
+          : {}),
       };
     }),
   );
@@ -168,21 +183,54 @@ export function planDependencies(
   };
 }
 
+/**
+ * What to say about files `add` left alone. An item that was just added is written for the
+ * current versions of the items it shares, so older ones are named with the command that
+ * updates them.
+ */
+export function skippedNotes(changes: readonly FileChange[]) {
+  const skipped = changes.filter((change) => change.action === 'skip');
+  if (skipped.length === 0) return [];
+  const one = skipped.length === 1;
+  const notes = [
+    `${skipped.length} file${one ? ' was' : 's were'} left as ${one ? 'it was' : 'they were'} because ${one ? 'it differs' : 'they differ'} from the registry. Use --overwrite to replace ${one ? 'it' : 'them'}.`,
+  ];
+  const outdated = new Map(
+    skipped.flatMap(({ outdated: old }) => (old ? [[old.name, old] as const] : [])),
+  );
+  if (outdated.size > 0) {
+    const items = [...outdated.values()];
+    notes.push(
+      `Older versions here: ${items.map((old) => `${old.name} ${old.installed} (${old.latest} is out)`).join(', ')}. What you add may need the newer ones. To update, which replaces any edits: npx @swipeui/cli add ${items.map((old) => old.name).join(' ')} --overwrite`,
+    );
+  }
+  return notes;
+}
+
 /** Packages that ship native code, by naming convention (Expo modules and React Native libraries). */
 export function looksNative(name: string) {
   return /^(?:expo-|react-native-|@react-native-|@expo\/)/.test(name);
 }
 
 /**
- * Post-install notes: items that can't run in Expo Go (`meta.needsDevBuild`),
- * and newly installed native packages, which need a rebuilt app.
+ * Post-install notes: items made for a newer Expo SDK (`meta.minExpoSdk`), items that can't run
+ * in Expo Go (`meta.needsDevBuild`), newly installed native packages, which need a rebuilt app,
+ * and what those need in a bare app.
  */
 export function itemNotes(
   items: readonly BuiltItem[],
   plan: DependencyPlan,
-  kind: Project['kind'],
+  { kind, dependencies, expoSdk }: Pick<Project, 'kind' | 'dependencies' | 'expoSdk'>,
+  babelHasWorklets: boolean,
 ) {
   const notes: string[] = [];
+  const tooNew = items.filter((item) => expoSdk !== undefined && item.meta.minExpoSdk > expoSdk);
+  for (const sdk of new Set(tooNew.map((item) => item.meta.minExpoSdk))) {
+    const names = tooNew.filter((item) => item.meta.minExpoSdk === sdk).map((item) => item.name);
+    notes.push(
+      `${names.join(', ')} ${names.length === 1 ? 'needs' : 'need'} Expo SDK ${sdk} or later, and this project is on SDK ${expoSdk}. Upgrade Expo first: ${names.length === 1 ? 'it wasn’t' : 'they weren’t'} made for SDK ${expoSdk}.`,
+    );
+  }
   const devBuild = items.filter((item) => item.meta.needsDevBuild).map((item) => item.name);
   if (devBuild.length > 0 && kind === 'expo') {
     notes.push(
@@ -197,6 +245,17 @@ export function itemNotes(
           ? 'if you use a development build, rebuild it (npx expo run:ios, npx expo run:android).'
           : 'run pod install in ios/, then rebuild the app.'
       }`,
+    );
+  }
+  if (native.includes('react-native-reanimated') && !babelHasWorklets) {
+    notes.push(
+      "Reanimated 4 needs the worklets Babel plugin: add 'react-native-worklets/plugin' as the last entry in plugins in your Babel config.",
+    );
+  }
+  const expoPackages = native.filter((name) => name.startsWith('expo-'));
+  if (expoPackages.length > 0 && !('expo' in dependencies)) {
+    notes.push(
+      `${expoPackages.join(', ')} ${expoPackages.length === 1 ? 'needs' : 'need'} Expo modules, which this app doesn't have: npx install-expo-modules@latest`,
     );
   }
   return notes;

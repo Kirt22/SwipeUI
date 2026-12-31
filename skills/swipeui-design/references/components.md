@@ -13,7 +13,7 @@ Where to look, in order of what the environment offers:
 
 Read "when not to use" before settling. It usually names the better item.
 
-Some jobs have their own chapter: the bottom bar is [tab-bars.md](tab-bars.md), the top of a screen is [header.md](header.md), and a whole screen is [blocks.md](blocks.md).
+Some jobs have their own chapter: the bottom bar and an effect between tabs ([tab-bars.md](tab-bars.md)), the top of a screen ([header.md](header.md)), a whole screen ([blocks.md](blocks.md)), one piece of a photo app ([social-media.md](social-media.md)), a like, save, follow, send or download button whose icon performs ([icon-effects.md](icon-effects.md)), a celebration ([effects.md](effects.md)), the iPhone's island ([island.md](island.md)) and a holiday look ([seasons.md](seasons.md)).
 
 ## Read the real API before writing code
 
@@ -60,8 +60,8 @@ Never wrap a component in a new one just to rename or preset its props, and neve
 
 ## Theme and feel
 
-Components read tokens from the project's theme file (`swipeui-theme.css`, imported from `global.css`) and motion from the theme provider's feel. Changing how the whole app looks is a theme change (`npx @swipeui/cli theme list|add|set`), not a per-component override. See [house-style.md](house-style.md) for the presets and [motion.md](motion.md) for feels.
+Components read tokens from the project's theme file (`swipeui-theme.css`, imported from `global.css`) and motion from the theme provider's feel. Changing how the whole app looks is a theme change (`npx @swipeui/cli theme list|add|set|remove`), not a per-component override. See [house-style.md](house-style.md) for the presets and [motion.md](motion.md) for feels.
 
 ## Overlays
 
-Choose Bottom Sheet for a short task on the current screen, Menu for a set of actions, iOS Native Modal for a separate screen, Dialog for a decision, and Popover for details or a short hint. See [Sheets and modals](https://swipeui.app/docs/guides/sheets-and-modals) for installable recipes and Spotlight Tour setup.
+Choose Bottom Sheet (`sheet`) for a short task on the current screen, Menu (`menu`) for a set of actions, iOS Native Modal (`modal-presets`) for a separate screen, Dialog (`dialog`) for a decision, and Popover (`popover`) for details or a short hint. See [Sheets and modals](https://swipeui.app/docs/guides/sheets-and-modals) for installable recipes and Spotlight Tour setup.

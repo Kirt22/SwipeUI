@@ -1,4 +1,4 @@
-// swipeui:fab@2.1.0
+// swipeui:fab@2.1.1
 import { useState } from 'react';
 import { I18nManager, View, useWindowDimensions } from 'react-native';
 import { textScale } from '@/components/swipeui/lib/tokens';
@@ -139,7 +139,7 @@ export function Fab({
   const colors = buttonColorVariables({
     variant,
     tone,
-    disabled: props.disabled,
+    disabled: Boolean(props.disabled),
     disabledStyle: props.disabledStyle,
   });
   const color = String(useCSSVariable(colors.label) ?? 'currentColor');

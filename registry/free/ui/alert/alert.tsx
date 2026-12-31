@@ -1,4 +1,4 @@
-// swipeui:alert@3.2.2
+// swipeui:alert@3.2.3
 import { useThemeSurface } from '@/components/swipeui/lib/theme';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -216,7 +216,8 @@ export function Alert({
         style={
           contentWidth === undefined
             ? undefined
-            : { width: contentWidth, flexGrow: 0, flexBasis: 'auto' }
+            : // `flex: 0` undoes the class's `flex: 1`, which on a phone would leave no width at all.
+              { width: contentWidth, flex: 0, flexGrow: 0, flexBasis: 'auto' }
         }
         accessibilityLiveRegion={tone === 'error' ? 'assertive' : 'polite'}
       >

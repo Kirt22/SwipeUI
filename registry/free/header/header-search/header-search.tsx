@@ -1,4 +1,4 @@
-// swipeui:header-search@2.5.1
+// swipeui:header-search@2.5.2
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
@@ -661,6 +661,7 @@ export function HeaderSearch({
     searchProps ?? {};
   const name = label ?? messages?.searchLabel ?? 'Search';
   const part = (suffix: string) => (testID ? `${testID}-${suffix}` : undefined);
+  const titleAlone = title !== undefined && leading === undefined && trailing === undefined;
 
   return (
     <View
@@ -838,6 +839,8 @@ export function HeaderSearch({
           <View
             pointerEvents="box-none"
             className="min-w-0 flex-1 flex-row items-center justify-end"
+            // The title lies over the row, so on its own it needs the height a button would give.
+            style={titleAlone ? { minHeight: BAR } : undefined}
           >
             {trailing !== undefined ? (
               <View className="flex-row items-center ps-2">{trailing}</View>

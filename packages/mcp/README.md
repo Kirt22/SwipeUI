@@ -94,7 +94,7 @@ To check it works, ask your agent which SwipeUI components it would use for a se
 | `SWIPEUI_PROJECT_ROOT` | Your app folder (default: the folder the client starts the server in) |
 | `SWIPEUI_REGISTRY_URL` | Another registry's address (default `https://swipeui.app`)            |
 
-The server speaks MCP protocol revision 2025-11-25, and the earlier revisions its SDK supports.
+The server speaks MCP protocol revision 2026-07-28, and the earlier revisions back to 2024-11-05. Your client picks the one it knows; there is nothing to set.
 
 ## Developing
 

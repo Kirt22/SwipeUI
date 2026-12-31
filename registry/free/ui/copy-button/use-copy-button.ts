@@ -1,4 +1,4 @@
-// swipeui:copy-button@2.2.0
+// swipeui:copy-button@2.2.1
 import { useCallback, useEffect, useRef, useState } from 'react';
 import * as Clipboard from 'expo-clipboard';
 import { useAsyncAction } from '@/components/swipeui/hooks/use-async-action';

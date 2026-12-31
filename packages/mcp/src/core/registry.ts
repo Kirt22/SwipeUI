@@ -2,7 +2,7 @@ import {
   DEFAULT_REGISTRY_URL,
   RegistryError,
   createRegistryClient,
-  isListed,
+  isListedInRegistry,
   resolveRegistryUrl,
 } from '@repo/registry-core';
 import type { BuiltItem, RegistryClient, RichCatalogueItem } from '@repo/registry-core';
@@ -103,7 +103,7 @@ export function createRegistryAccess(options: RegistryAccessOptions = {}): Regis
     baseUrl,
     items: all,
     async listed() {
-      return (await all()).filter((item) => isListed(item));
+      return (await all()).filter((item) => isListedInRegistry(item));
     },
     async find(name) {
       return (await all()).find((item) => item.name === name);

@@ -11,7 +11,6 @@ import {
   planMetro,
 } from '@repo/project-core/config-files';
 import { registryUrl } from '@repo/project-core/env';
-import { CliError } from '@repo/project-core/errors';
 import { installCommands } from '@repo/project-core/install';
 import { planDependencies, planItemFiles, resolveItems } from '@repo/project-core/items';
 import type { FileChange } from '@repo/project-core/items';
@@ -21,17 +20,17 @@ import {
   destinationFor,
   detectProject,
   projectSummary,
+  requireUniwindProject,
 } from '@repo/project-core/project';
 import { describeTheme } from '@repo/project-core/theme';
 import {
   planThemeFile,
   readThemeFile,
-  requirePreset,
   shortPreset,
   themePath,
 } from '@repo/project-core/theme-file';
 import { readFiles, readProject } from '../io/fs.ts';
-import { applyChanges, configChange, dependencyLines } from './context.ts';
+import { applyChanges, configChange, dependencyLines, fetchPreset } from './context.ts';
 import type { Context } from './context.ts';
 import { planUniwindTypes, writeUniwindTypes } from './uniwind-types.ts';
 
@@ -41,13 +40,7 @@ export async function init(context: Context) {
   const snapshot = await readProject(context.cwd);
   const { files } = snapshot;
   const project = detectProject(snapshot);
-  if (project.styling === 'nativewind') {
-    throw new CliError(
-      'unsupported-styling',
-      'This project uses NativeWind. SwipeUI components are styled with Uniwind.',
-      'Move to Uniwind (https://docs.uniwind.dev), then run npx @swipeui/cli init again.',
-    );
-  }
+  requireUniwindProject(project);
   output.intro('swipeui init');
   output.step(describeProject(project));
 
@@ -68,11 +61,8 @@ export async function init(context: Context) {
   const currentTheme = files.get(themeFile);
   const previousName = currentTheme ? readThemeFile(currentTheme).base : 'ink';
   const chosen = shortPreset(flags.theme ?? previousName);
-  const preset = requirePreset(await client.getItem(`theme-${chosen}`));
-  const previous =
-    previousName !== chosen
-      ? requirePreset(await client.getItem(`theme-${previousName}`))
-      : undefined;
+  const preset = await fetchPreset(client, chosen);
+  const previous = previousName !== chosen ? await fetchPreset(client, previousName) : undefined;
   const theme = planThemeFile(
     css,
     currentTheme,
@@ -116,7 +106,10 @@ export async function init(context: Context) {
           path: themeFile,
           action: currentTheme === undefined ? 'create' : 'update',
           content: theme.themeCss,
-          detail: `${chosen} preset; edited values preserved`,
+          detail:
+            currentTheme === undefined
+              ? `${chosen} preset`
+              : `${chosen} preset; edited values preserved`,
         },
   );
 

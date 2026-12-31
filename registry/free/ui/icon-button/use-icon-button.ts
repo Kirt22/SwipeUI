@@ -1,4 +1,4 @@
-// swipeui:icon-button@2.1.0
+// swipeui:icon-button@2.2.0
 import { useControllableState } from '@/components/swipeui/hooks/use-controllable-state';
 import { useHaptics } from '@/components/swipeui/hooks/use-haptics';
 /** Shared selection intent; controlled owners remain authoritative. */

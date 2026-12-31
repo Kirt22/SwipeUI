@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.1
+// swipeui:selection-core@1.1.2
 import type { SelectionOption } from '@/components/swipeui/lib/selection-types';
 
 /**

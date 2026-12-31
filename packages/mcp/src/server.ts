@@ -1,6 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/server';
 
-import { SERVER_NAME, SERVER_VERSION } from './core/identity.ts';
+import { CACHE_HINTS, FIXED_LIST, SERVER_INFO } from './core/identity.ts';
 import { LOCAL_INSTRUCTIONS } from './core/instructions.ts';
 import { loadProjectTypeScript } from './core/project.ts';
 import { createRegistryAccess } from './core/registry.ts';
@@ -64,10 +64,11 @@ export function createServer(options: ServerOptions = {}): McpServer {
     skillsRoot: options.skillsRoot ?? defaultSkillsRoot(),
     loadTypeScript: options.loadTypeScript ?? loadProjectTypeScript,
   };
-  const server = new McpServer(
-    { name: SERVER_NAME, version: SERVER_VERSION },
-    { instructions: SERVER_INSTRUCTIONS },
-  );
+  const server = new McpServer(SERVER_INFO, {
+    instructions: SERVER_INSTRUCTIONS,
+    capabilities: { tools: FIXED_LIST, prompts: FIXED_LIST },
+    cacheHints: CACHE_HINTS,
+  });
   registerTools(server, TOOLS, context);
   registerPrompts(server, PROMPTS);
   return server;

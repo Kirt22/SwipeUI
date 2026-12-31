@@ -1,4 +1,4 @@
-// swipeui:radio-group@2.0.1
+// swipeui:radio-group@2.0.2
 import { I18nManager, Platform, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -74,7 +74,7 @@ function RadioRows<T extends string>(props: RadioGroupProps<T>) {
         accessibilityRole="radiogroup"
         accessibilityLabel={accessibilityLabel}
         testID={testID}
-        onKeyDown={control.onKeyDown as never}
+        {...({ onKeyDown: control.onKeyDown } as object)}
         className={cn(
           'relative',
           orientation === 'horizontal' && 'flex-row flex-wrap',

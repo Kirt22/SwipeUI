@@ -1,6 +1,6 @@
 {
   "name": "@swipeui/mcp",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "license": "MIT",
   "description": "Read-only MCP server for SwipeUI: the catalogue, install commands, your project's theme, an audit, and the design and architecture skills.",
   "mcpName": "app.swipeui/mcp",
@@ -46,7 +46,7 @@
     "test:live": "SWIPEUI_MCP_LIVE=1 vitest run src/live.test.ts"
   },
   "devDependencies": {
-    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "@repo/config": "workspace:*",
     "@repo/project-core": "workspace:*",
     "@repo/registry-core": "workspace:*",

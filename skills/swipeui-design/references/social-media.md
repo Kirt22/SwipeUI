@@ -14,7 +14,8 @@ The liking motion for a photo post.
 - A double-tap pops a heart under the finger that flies onto `LikeHeart` and fills it. A press likes with a hop (`hopHeight`, a quarter more than `size`) or unlikes. A double-tap never unlikes.
 - Turn single behaviours off with `heartBurst`, `landOnButton` and `hop`; match the app's heart with `tint` and `renderHeart`.
 - `useDoubleTapLike()` lets another part, such as a carousel with its own double-tap, like the post.
-- For a like button with a rolling count and particles, use `like-button`.
+- Pass `effect`, such as `gulp`, for a heart that performs; `hop` and `renderHeart` are then unused. See [icon-effects.md](icon-effects.md).
+- For a like button with a rolling count, use `like-button`.
 
 ## Post carousel (`post-carousel`)
 
@@ -44,7 +45,7 @@ One post in a photo feed, built from the three items above.
 - Open screens from `onComments`, `onShare`, `onOptions`, `onOpenProfile` and `onOpenStory`.
 - Turn parts off with `likeAction`, `comments`, `reposts`, `sharing`, `saving`, `likedBy`, `menu` and `followButton`.
 - A video post sets `video` and draws its clip in `renderVideo`, passing the double-tap through.
-- Wrap the list once in `PinchZoomHost`. For articles, use `article-card`.
+- Wrap the list once in `PinchZoomHost`.
 
 ## Media grid (`media-grid`)
 
@@ -108,4 +109,4 @@ The top of a profile: photo with story ring, counts, bio, Follow or Edit, highli
 
 ## Post options (a recipe, no item)
 
-- `FeedPost`'s `onOptions` opens the free `sheet`'s `GroupedSheet`: Save and Copy link; then Edit, Turn off commenting and Delete on your own post, or Unfollow, Not interested and Report on others'. Close first with `useSheetCloseThen`; confirm Delete in an alert.
+- `FeedPost`'s `onOptions` opens the free `sheet`'s `GroupedSheet`: Save and Copy link; then Edit, Turn off commenting and Delete on your own post, or Unfollow, Not interested and Report on others'. Close first with `useSheetCloseThen`; let Delete ask first in that same sheet.

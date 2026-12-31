@@ -1,4 +1,4 @@
-// swipeui:rating@2.1.0
+// swipeui:rating@2.1.1
 import { I18nManager, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';

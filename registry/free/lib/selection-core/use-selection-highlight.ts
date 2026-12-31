@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.1
+// swipeui:selection-core@1.1.2
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import {

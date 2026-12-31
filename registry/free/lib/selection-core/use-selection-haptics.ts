@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.1
+// swipeui:selection-core@1.1.2
 import { useMemo } from 'react';
 import { useHaptics } from '@/components/swipeui/hooks/use-haptics';
 import type { HapticsApi } from '@/components/swipeui/hooks/use-haptics';

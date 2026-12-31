@@ -1,4 +1,5 @@
 import { createRegistryClient } from '@repo/registry-core';
+import { babelHasWorklets, hasSwipeuiRegistry } from '@repo/project-core/config-files';
 import { licenseKey, registryUrl } from '@repo/project-core/env';
 import { CliError } from '@repo/project-core/errors';
 import { installCommands } from '@repo/project-core/install';
@@ -8,12 +9,14 @@ import {
   planDependencies,
   planItemFiles,
   resolveItems,
+  skippedNotes,
 } from '@repo/project-core/items';
 import {
   describeProject,
   destinationFor,
   detectProject,
   projectSummary,
+  requireUniwindProject,
 } from '@repo/project-core/project';
 import { readFiles, readProject } from '../io/fs.ts';
 import { applyChanges, dependencyLines } from './context.ts';
@@ -28,7 +31,9 @@ export async function add(argumentsList: readonly string[], context: Context) {
   const names = [...new Set(argumentsList.map(parseItemArgument))];
   const snapshot = await readProject(context.cwd);
   const project = detectProject(snapshot);
-  if (!snapshot.files.has('components.json')) {
+  requireUniwindProject(project);
+  // Projects set up for shadcn have a components.json too: only `init` adds our registry to it.
+  if (!hasSwipeuiRegistry(snapshot.files.get('components.json'))) {
     throw new CliError(
       'not-initialised',
       "This project isn't set up for SwipeUI yet.",
@@ -72,16 +77,15 @@ export async function add(argumentsList: readonly string[], context: Context) {
   const changes = planItemFiles(items, project, existing, { overwrite: flags.overwrite });
   const plan = planDependencies(items, project.dependencies);
   const commands = installCommands(project, plan);
+  const babelReady = babelHasWorklets(
+    project.babelConfig ? snapshot.files.get(project.babelConfig) : undefined,
+    project.kind,
+  );
   output.files(changes);
   output.lines(dependencyLines(commands));
 
   const { command, nextSteps } = await applyChanges(context, changes, commands);
-  const notes = itemNotes(items, plan, project.kind);
-  const skipped = changes.filter((change) => change.action === 'skip').length;
-  if (skipped > 0)
-    notes.unshift(
-      `${skipped} file${skipped === 1 ? ' was' : 's were'} left as ${skipped === 1 ? 'it was' : 'they were'} because ${skipped === 1 ? 'it differs' : 'they differ'} from the registry. Use --overwrite to replace ${skipped === 1 ? 'it' : 'them'}.`,
-    );
+  const notes = [...skippedNotes(changes), ...itemNotes(items, plan, project, babelReady)];
   output.done(
     {
       command: 'add',

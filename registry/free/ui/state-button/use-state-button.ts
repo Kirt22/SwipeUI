@@ -1,4 +1,4 @@
-// swipeui:state-button@1.1.1
+// swipeui:state-button@1.1.2
 import { useEffect, useRef, useState } from 'react';
 import { useAsyncAction } from '@/components/swipeui/hooks/use-async-action';
 import { useControllableState } from '@/components/swipeui/hooks/use-controllable-state';

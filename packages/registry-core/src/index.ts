@@ -53,19 +53,36 @@ export {
 } from './item-routes.ts';
 export type { BlockFamily, RoutableItem } from './item-routes.ts';
 export { CARD_JOB_ORDER, cardJob } from './card-jobs.ts';
-export { RETIRED_PRESETS, UNLISTED_ITEMS, isListed } from './listing.ts';
+export {
+  HELD_ITEMS,
+  RETIRED_PRESETS,
+  UNLISTED_ITEMS,
+  isHeld,
+  isListed,
+  isListedInRegistry,
+} from './listing.ts';
+export { RELEASE_VARIABLE, isReleaseBuild } from './release.ts';
 export type { CardJob } from './card-jobs.ts';
 
 export { SUCCESS_BASE, SUCCESS_COLORS } from './success-palette.ts';
 export {
   FREE_SKILLS,
+  GROUP_SKILLS,
   PRO_SKILLS,
   SKILLS_INSTALL_COMMAND,
   SKILL_CATALOGUE,
+  TASK_SKILLS,
   findSkill,
   skillBundleSchema,
   skillFilePathSchema,
   skillIndexSchema,
   skillNameSchema,
 } from './skills.ts';
-export type { SkillBundle, SkillEntry, SkillIndex, SkillName } from './skills.ts';
+export type {
+  GroupSkillName,
+  SkillBundle,
+  SkillEntry,
+  SkillIndex,
+  SkillName,
+  TaskSkillName,
+} from './skills.ts';

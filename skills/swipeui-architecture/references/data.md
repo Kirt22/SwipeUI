@@ -98,6 +98,7 @@ Most features need no service: the view-model calls queries and mutations, which
 
 - **Expected failures are values.** A service or repository that can fail in a known way (a taken username, a declined card, a not-found) returns a typed result: `{ ok: true, value } | { ok: false, error: 'name-taken' }`. Screens show a message for each case.
 - **Unexpected failures throw:** a network outage, a 500 or a schema mismatch. The query or mutation catches them, and the screen shows its error state with a retry.
+- **Leave no promise unwatched.** React Native warns about an unhandled rejection only while you develop; a released app carries on as if nothing happened. Await the call, or give it a `catch` that tells someone.
 - **Where the user sees an error:** in the control that caused it, or as a short toast (the design skill covers which). Never a raw message or status code.
 - **Never put** tokens, keys or personal data in thrown messages, logs or analytics.
 

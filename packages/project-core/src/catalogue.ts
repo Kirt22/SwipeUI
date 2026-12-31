@@ -1,4 +1,4 @@
-import { isListed } from '@repo/registry-core';
+import { isListedInRegistry } from '@repo/registry-core';
 import type { Catalogue, CatalogueItem } from '@repo/registry-core';
 
 export type ListFilter = { family?: string | undefined; tier?: 'free' | 'pro' | undefined };
@@ -7,7 +7,7 @@ export type ListFilter = { family?: string | undefined; tier?: 'free' | 'pro' | 
 export function filterCatalogue(catalogue: Catalogue, filter: ListFilter) {
   return catalogue.items.filter(
     (item) =>
-      isListed(item) &&
+      isListedInRegistry(item) &&
       (!filter.family || item.family === filter.family) &&
       (!filter.tier || item.tier === filter.tier),
   );

@@ -1,4 +1,4 @@
-// swipeui:radio-cards@2.2.1
+// swipeui:radio-cards@2.2.2
 import type { ReactNode } from 'react';
 import { I18nManager, Platform, ScrollView, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
@@ -203,7 +203,7 @@ export function RadioCards<T extends string>(props: RadioCardsProps<T>) {
       testID={testID}
       className={className}
       style={style}
-      onKeyDown={control.onKeyDown as never}
+      {...({ onKeyDown: control.onKeyDown } as object)}
       onLayout={(event) => control.setWidth(event.nativeEvent.layout.width)}
     >
       {layout === 'carousel' ? (

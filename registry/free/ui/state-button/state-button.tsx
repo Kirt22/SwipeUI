@@ -1,4 +1,4 @@
-// swipeui:state-button@1.1.1
+// swipeui:state-button@1.1.2
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AccessibilityInfo, I18nManager, View } from 'react-native';
@@ -327,7 +327,7 @@ export function StateButton({
     size,
     shape,
     block,
-    disabled,
+    disabled: Boolean(disabled),
     disabledStyle,
   };
   const folded = pending && pendingStyle === 'fold' && !morph.reduced;

@@ -1,4 +1,4 @@
-// swipeui:segmented-control@2.4.0
+// swipeui:segmented-control@2.4.1
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentRef } from 'react';
 import { I18nManager } from 'react-native';

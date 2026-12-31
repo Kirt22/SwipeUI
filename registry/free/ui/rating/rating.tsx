@@ -1,4 +1,4 @@
-// swipeui:rating@2.1.0
+// swipeui:rating@2.1.1
 import type { ReactNode } from 'react';
 import { I18nManager, Platform, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
@@ -81,11 +81,15 @@ export function Rating(props: RatingProps) {
             c.choose(c.selected + (e.nativeEvent.actionName === 'increment' ? step : -step))
           }
           tabIndex={Platform.OS === 'web' && !readOnly ? 0 : undefined}
-          onKeyDown={
-            ((e: { nativeEvent?: { key?: string }; key?: string; preventDefault?: () => void }) => {
+          {...({
+            onKeyDown: (e: {
+              nativeEvent?: { key?: string };
+              key?: string;
+              preventDefault?: () => void;
+            }) => {
               if (c.key(keyOf(e))) e.preventDefault?.();
-            }) as never
-          }
+            },
+          } as object)}
           onLayout={(e) => c.setWidth(e.nativeEvent.layout.width)}
           className="flex-row"
           testID={testID}

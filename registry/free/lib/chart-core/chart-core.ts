@@ -1,4 +1,4 @@
-// swipeui:chart-core@4.2.1
+// swipeui:chart-core@4.2.3
 /** SwipeUI's chart language: readonly data, measured geometry, motion, text and accessible selection. */
 export * from '@/components/swipeui/lib/chart-types';
 export * from '@/components/swipeui/lib/chart-math';

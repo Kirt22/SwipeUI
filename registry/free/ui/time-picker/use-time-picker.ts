@@ -1,4 +1,4 @@
-// swipeui:time-picker@2.0.5
+// swipeui:time-picker@2.0.7
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { ComponentRef } from 'react';
 import type { View } from 'react-native';

@@ -60,25 +60,56 @@ export type RegistryClientOptions = {
   licenseKey?: string;
   /** Injected in tests. */
   fetch?: typeof fetch;
+  /** Waits this many milliseconds. Injected in tests, so they don't sleep. */
+  wait?: (ms: number) => Promise<void>;
 };
+
+/** The edge blocks an address for 10 seconds after 30 `/api/` requests in 10 seconds. */
+const EDGE_BLOCK_MS = 11_000;
+const EDGE_RETRIES = 2;
+const MAX_RETRY_AFTER_SECONDS = 30;
 
 const serverMessageSchema = z.union([
   z.object({ message: z.string().min(1) }),
   z.object({ error: z.string().min(1) }),
 ]);
 
+/** The message in our API's own JSON: none for any other JSON, `undefined` for other text. */
+function jsonMessage(text: string): string | undefined {
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+  const parsed = serverMessageSchema.safeParse(json);
+  if (!parsed.success) return '';
+  return 'message' in parsed.data ? parsed.data.message : parsed.data.error;
+}
+
+/** A 429 without our own JSON: the edge answered, before the request reached us. */
+async function isEdgeLimit(response: Response) {
+  if (response.status !== 429) return false;
+  const text = await response
+    .clone()
+    .text()
+    .catch(() => '');
+  return !jsonMessage(text);
+}
+
+/** How long to wait after an edge 429: what it asks for when that is short, or its whole block. */
+function edgeDelay(response: Response) {
+  const header = response.headers.get('retry-after')?.trim() ?? '';
+  const seconds = /^\d+$/.test(header) ? Number(header) : 0;
+  return seconds >= 1 && seconds <= MAX_RETRY_AFTER_SECONDS ? seconds * 1000 : EDGE_BLOCK_MS;
+}
+
 /** The server's own words for 401, 403 and 429, with the key scrubbed just in case. */
 async function serverMessage(response: Response, licenseKey: string | undefined) {
+  if (await isEdgeLimit(response)) return '';
   const text = (await response.text().catch(() => '')).trim();
-  let message = text;
-  try {
-    const parsed = serverMessageSchema.safeParse(JSON.parse(text));
-    if (parsed.success)
-      message = 'message' in parsed.data ? parsed.data.message : parsed.data.error;
-  } catch {
-    // Plain text bodies are used as they are.
-  }
-  message = message.slice(0, 500);
+  // Plain text is used as it is; a page of HTML is no message.
+  const message = (jsonMessage(text) ?? (text.startsWith('<') ? '' : text)).slice(0, 500);
   return licenseKey ? message.split(licenseKey).join('[licence key]') : message;
 }
 
@@ -144,11 +175,12 @@ function readCatalogue<T>(schema: z.ZodType<T>, json: unknown, file: string) {
 export function createRegistryClient(options: RegistryClientOptions = {}) {
   const baseUrl = (options.baseUrl ?? resolveRegistryUrl()).replace(/\/+$/, '');
   const doFetch = options.fetch ?? fetch;
+  const wait =
+    options.wait ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
 
-  async function getJson(path: string, label: string, headers: Record<string, string> = {}) {
-    let response: Response;
+  async function send(path: string, headers: Record<string, string>) {
     try {
-      response = await doFetch(`${baseUrl}${path}`, {
+      return await doFetch(`${baseUrl}${path}`, {
         headers: { accept: 'application/json', ...headers },
       });
     } catch {
@@ -156,6 +188,16 @@ export function createRegistryClient(options: RegistryClientOptions = {}) {
         'network',
         `Couldn't reach the registry at ${baseUrl}. Check your connection, or set SWIPEUI_REGISTRY_URL.`,
       );
+    }
+  }
+
+  async function getJson(path: string, label: string, headers: Record<string, string> = {}) {
+    let response = await send(path, headers);
+    // Only `/api/` is guarded, and the MCP server, which reads the public files, must not hang.
+    const retries = path.startsWith('/api/') ? EDGE_RETRIES : 0;
+    for (let retry = 0; retry < retries && (await isEdgeLimit(response)); retry += 1) {
+      await wait(edgeDelay(response));
+      response = await send(path, headers);
     }
     if (response.ok) {
       try {

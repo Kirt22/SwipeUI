@@ -1,4 +1,4 @@
-// swipeui:chart-core@4.2.1
+// swipeui:chart-core@4.2.3
 import {
   createContext,
   useCallback,
@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import type { ReactNode, ComponentProps, ComponentRef } from 'react';
+import type { ReactNode, ComponentRef, Ref } from 'react';
 import { View } from 'react-native';
 import Animated, {
   useAnimatedProps,
@@ -38,6 +38,7 @@ import { cn } from '@/components/swipeui/lib/cn';
 import {
   blendChartShape,
   chartAxisLabels,
+  chartAxisText,
   chartClamp,
   chartPath,
   resampleChartShape,
@@ -326,7 +327,7 @@ export function ChartFrame({
   above?: ReactNode;
   overlay?: ReactNode;
   plotHeight?: number;
-  hostRef?: ComponentProps<typeof View>['ref'];
+  hostRef?: Ref<ComponentRef<typeof View>>;
   hitTest?: (x: number, y: number) => number;
   /** Reserve ordinary drags for a surrounding scroll view; hold then scrub. */
   scrubAfterHold?: boolean;
@@ -648,12 +649,6 @@ export function ChartAxes({
             every: xLabelEvery,
             align: xLabelAlign,
           }).map((t, i) => {
-            const label =
-              /^(sun(day)?|mon(day)?|tue(s(day)?)?|wed(nesday)?|thu(r(sday)?)?|fri(day)?|sat(urday)?)$/i.test(
-                t.label,
-              )
-                ? t.label.slice(0, 1)
-                : t.label;
             return (
               <Text
                 key={`${t.at}-${i}`}
@@ -670,7 +665,7 @@ export function ChartAxes({
                 adjustsFontSizeToFit
                 minimumFontScale={0.75}
               >
-                {label}
+                {chartAxisText(t.label)}
               </Text>
             );
           })

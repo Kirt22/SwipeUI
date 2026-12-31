@@ -1,4 +1,4 @@
-// swipeui:quantity-button@1.2.0
+// swipeui:quantity-button@1.2.1
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, AppState, Platform } from 'react-native';
 import { useAsyncAction } from '@/components/swipeui/hooks/use-async-action';

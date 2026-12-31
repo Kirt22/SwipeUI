@@ -1,4 +1,4 @@
-// swipeui:tab-bar-icon@1.2.0
+// swipeui:tab-bar-icon@1.2.1
 import type { ReactNode } from 'react';
 import { cn } from '@/components/swipeui/lib/cn';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
@@ -55,7 +55,7 @@ export type TabBarTabProps = {
  *
  * @example
  * {items.map((item) => (
- *   <TabBarTab key={item.key} item={item} color={item.isFocused ? colors.active : colors.inactive} />
+ *   <TabBarTab key={item.name} item={item} color={item.isFocused ? colors.active : colors.inactive} />
  * ))}
  */
 export function TabBarTab({

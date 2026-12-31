@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { SERVER_INFO } from './core/identity.ts';
 import { SERVER_VERSION } from './server.ts';
 
 type ServerJson = {
@@ -8,6 +9,7 @@ type ServerJson = {
   title?: string;
   description: string;
   websiteUrl?: string;
+  icons?: { src: string; mimeType?: string; sizes?: string[] }[];
   repository?: { url: string; source: string; subfolder?: string };
   version: string;
   packages: {
@@ -46,6 +48,13 @@ describe('release files', () => {
 
   it('the server reports the package version', () => {
     expect(SERVER_VERSION).toBe(pkg.version);
+  });
+
+  it('the server introduces itself as the MCP Registry lists it', () => {
+    const { title, description, websiteUrl, icons } = server;
+    expect(SERVER_INFO).toMatchObject({ title, description, websiteUrl, icons });
+    // Clients may refuse an icon that isn't HTTPS on the server's own site.
+    for (const { src } of icons ?? []) expect(new URL(src).origin).toBe('https://swipeui.app');
   });
 
   it('keeps within the registry schema limits', () => {

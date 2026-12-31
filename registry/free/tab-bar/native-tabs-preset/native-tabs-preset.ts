@@ -1,7 +1,9 @@
-// swipeui:native-tabs-preset@1.3.0
+// swipeui:native-tabs-preset@1.4.1
+import { Platform } from 'react-native';
 import type { ColorValue, StyleProp, TextStyle } from 'react-native';
 import type { AndroidSymbol, SFSymbol } from 'expo-symbols';
 import { useCSSVariable } from 'uniwind';
+import { readsOn } from '@/components/swipeui/lib/reads-on';
 
 /** An icon for `NativeTabs.Trigger.Icon`: SF Symbols on iOS, Material Symbols on Android. */
 export type NativeTabIcon = {
@@ -71,6 +73,8 @@ export type NativeTabsColors = {
   inactive: string;
   surface: string;
   accent: string;
+  /** Text and icons on `accent`. Android's selected icon takes it when `active` is too faint there. */
+  onAccent?: string;
   badge: string;
   badgeText: string;
 };
@@ -82,13 +86,20 @@ const VARIABLES = [
   '--color-accent',
   '--color-destructive',
   '--color-destructive-foreground',
+  '--color-accent-foreground',
 ] as const;
+
+/** Android draws the selected icon on the `accent` pill, where a bright accent can hide `active`. */
+function selectedIcon({ active, accent, onAccent, surface }: NativeTabsColors) {
+  const swap = Platform.OS === 'android' && onAccent && !readsOn(active, accent, 3, surface);
+  return swap ? onAccent : active;
+}
 
 /** Builds the `NativeTabs` props from token colours. */
 export function nativeTabsTheme(colors: NativeTabsColors): NativeTabsTheme {
   return {
     tintColor: colors.active,
-    iconColor: { default: colors.inactive, selected: colors.active },
+    iconColor: { default: colors.inactive, selected: selectedIcon(colors) },
     labelStyle: {
       default: { color: colors.inactive },
       selected: { color: colors.active, fontWeight: '600' },
@@ -106,7 +117,8 @@ export function nativeTabsTheme(colors: NativeTabsColors): NativeTabsTheme {
 /**
  * SwipeUI's tokens as `NativeTabs` props: `tab-active` and `tab-inactive`
  * for icons and labels, `destructive` badges, `surface` behind the bar and
- * an `accent` indicator on Android. It follows the theme, so light and dark
+ * an `accent` indicator on Android, whose icon turns to `accent-foreground`
+ * when `tab-active` is under 3:1 on it. It follows the theme, so light and dark
  * both match the rest of the app.
  *
  * @example
@@ -121,13 +133,16 @@ export function nativeTabsTheme(colors: NativeTabsColors): NativeTabsTheme {
  * </NativeTabs>
  */
 export function useNativeTabsTheme(): NativeTabsTheme {
-  const [active, inactive, surface, accent, badge, badgeText] = useCSSVariable([...VARIABLES]);
+  const [active, inactive, surface, accent, badge, badgeText, onAccent] = useCSSVariable([
+    ...VARIABLES,
+  ]);
   const value = (color: string | number | undefined) => String(color ?? '');
   return nativeTabsTheme({
     active: value(active),
     inactive: value(inactive),
     surface: value(surface),
     accent: value(accent),
+    onAccent: value(onAccent),
     badge: value(badge),
     badgeText: value(badgeText),
   });

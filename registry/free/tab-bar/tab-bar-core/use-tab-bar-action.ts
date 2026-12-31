@@ -1,4 +1,4 @@
-// swipeui:tab-bar-core@1.7.1
+// swipeui:tab-bar-core@1.8.0
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { useHaptics } from '@/components/swipeui/hooks/use-haptics';

@@ -215,6 +215,12 @@ export function planComponentsJson(
   return { action: 'update', content: `${JSON.stringify(next, null, 2)}\n` };
 }
 
+/** Whether components.json has the `@swipeui` registry `init` adds. Throws when it can't be read. */
+export function hasSwipeuiRegistry(content: string | undefined) {
+  if (content === undefined) return false;
+  return FREE_REGISTRY_KEY in (parseComponentsJson(content).registries ?? {});
+}
+
 /** The registry base URL in components.json's `@swipeui` entry, if it has one. */
 export function registryUrlFromComponentsJson(content: string | undefined) {
   if (content === undefined) return undefined;

@@ -1,4 +1,4 @@
-// swipeui:selection-core@1.1.1
+// swipeui:selection-core@1.1.2
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentRef, ReactNode, RefObject } from 'react';
 import { Platform, View } from 'react-native';
@@ -258,7 +258,7 @@ export function OptionList<T extends string>({
         onLayout?.(event);
       }}
       // Typed as React Native's key event; on the web it receives the DOM event.
-      onKeyDown={keyboard ? (onKeyDown as never) : undefined}
+      {...({ onKeyDown: keyboard ? onKeyDown : undefined } as object)}
       testID={testID}
     >
       {highlight === 'glide' ? (

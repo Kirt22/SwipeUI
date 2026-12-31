@@ -1,4 +1,4 @@
-// swipeui:icon-morph@2.0.2
+// swipeui:icon-morph@3.0.0
 import { I18nManager } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Svg, { G, Path } from 'react-native-svg';
@@ -41,7 +41,7 @@ export type IconMorphProps = {
   color?: string;
   /** Colour of the optional fill layer. @default color */
   fillColor?: string;
-  /** Heart/star burst, bell ring and check draw-on, once per state change. @default true */
+  /** The filled heart and star land, the bell rings and the check draws itself, once per state change. @default true */
   effects?: boolean;
   /** Shared motion feel or a local override. @default the app's feel (`smooth` without a provider) */
   motion?: MotionOverride;
@@ -51,7 +51,7 @@ export type IconMorphProps = {
   className?: string;
   /** Native frame style escape hatch. @default undefined */
   style?: StyleProp<ViewStyle>;
-  /** Root identifier; parts append -path, -fill, -outgoing and -burst. @default undefined */
+  /** Root identifier; parts append -path, -fill and -outgoing. @default undefined */
   testID?: string;
 };
 
@@ -81,7 +81,7 @@ export function IconMorph({
     typeof selected !== 'string'
       ? undefined
       : selected === 'heart-filled' || selected === 'star-filled'
-        ? 'burst'
+        ? 'land'
         : selected === 'bell-off'
           ? 'ring'
           : selected.endsWith('-check')
@@ -93,6 +93,7 @@ export function IconMorph({
     progress,
     effects,
     effect,
+    size,
     motion,
   });
   const stroke = color ?? String(foreground);
@@ -100,7 +101,7 @@ export function IconMorph({
   return (
     <Animated.View
       className={className}
-      style={[{ width: size, height: size }, animation.ringStyle, style]}
+      style={[{ width: size, height: size }, animation.frameStyle, style]}
       accessible={Boolean(accessibilityLabel)}
       accessibilityRole={accessibilityLabel ? 'image' : undefined}
       accessibilityLabel={accessibilityLabel}
@@ -148,15 +149,6 @@ export function IconMorph({
             strokeLinecap="round"
             strokeLinejoin="round"
             testID={part('path')}
-          />
-
-          <AnimatedPath
-            animatedProps={animation.burst}
-            fill="none"
-            stroke={fillColor ?? stroke}
-            strokeWidth={strokeWidth}
-            strokeLinecap="round"
-            testID={part('burst')}
           />
         </G>
       </Svg>

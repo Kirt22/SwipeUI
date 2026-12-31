@@ -1,4 +1,4 @@
-// swipeui:dropdown@3.1.2
+// swipeui:dropdown@3.1.3
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { I18nManager } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';

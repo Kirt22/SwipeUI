@@ -17,11 +17,21 @@ The defaults the SwipeUI library is built to. Use them when the project has no o
 - **Concentric corners.** Inner corners follow the outer one; a fill matches its outline exactly. Corners follow semantic theme roles for controls, demo actions, fields, cards and sheets.
 - **Steady geometry.** Labels stay on one line, changing values get reserved width and tabular digits. A control doesn't jump when its state changes, unless the size change is the feedback.
 
+## The numbers
+
+What SwipeUI's own screens keep to. [foundations.md](foundations.md) says how to use them.
+
+- Side margin 16; one line for every block. Cards 12 apart, 8 when dense. A heading 16 below cards, 24 in lists, and 8 above its content.
+- Inside a card 16, 12 when dense, 20 in a hero. List rows 12 above and below, 16 at the sides.
+- Main number 34, title 28 or 22, section heading 20 or 17, row 17, supporting 15, small 13. Four or five on one screen.
+- Header buttons 48 with 22 icons, a bottom button 52, other controls 36, 44 or 52.
+- Pale ground, cards by a fill or a soft shadow, one bright colour spent once ([type-and-colour.md](type-and-colour.md)).
+
 ## Feedback and motion
 
 - **Feedback happens in the component.** A button that pays shows paying and paid on the button. No status text elsewhere reporting what a control did.
 - **Motion explains a change.** A label morphs into its next state, a number rolls to its new value, a highlight glides to the new selection.
-- **Finished looks finished.** Success and failure agree in icon, word and tint: a green tick with "Paid" on a tinted surface; a red cross with "Retry".
+- **Finished looks finished.** Success and failure agree in icon, word and tint: a green tick with "Paid" on a tinted surface; a red cross with "Try again".
 - **Expressive effects are deliberate.** Glow, shimmer, a rainbow sweep or sparkles mark a moment such as completion. One effect per moment, each one switchable, none of them ambient decoration.
 - **Reduced motion keeps the meaning.** Travel becomes a cross-fade, loops hold a still frame, feedback stays.
 
@@ -30,7 +40,7 @@ The defaults the SwipeUI library is built to. Use them when the project has no o
 - **Real icons,** drawn as icons. Never a text character standing in for one.
 - **Relevant imagery** where a real product would have it: a product photo in a cart row, a portrait in an avatar. The app supplies images; components take them as props.
 - **Distinct demo variants.** Each board demonstrates a distinct capability, interaction contract or meaningful layout. Changed data, imagery or initial shared-control values belong as options on one board; do not add repetitive variants. Buyer-facing appearance/state props remain available.
-- **Demo placement and controls.** Center bounded demos vertically and let tall content scroll from the top. Keep screen-edge components anchored. Use the active preset’s demo action radius and keep touch targets of 44pt on iOS and 48dp on Android. Default uses pills and Cinema uses compact rectangular corners.
+- **Demo placement and controls.** Center bounded demos vertically and let tall content scroll from the top. Keep screen-edge components anchored. Use the active preset’s demo action radius and keep touch targets of 44pt on iOS and 48dp on Android.
 - **Glass material.** Apply it to a component-owned surface that benefits from it. Keep artwork, semantic status treatments and OS chrome intact. Keep the authored label and icon colors in every state. Place Glass over the original fill on paired surfaces and use palette-owned tints for dedicated fills, quiet washes and edges. Keep the same status treatment in the solid accessibility fallback.
 - **Real examples.** Demo and placeholder content describes a believable job (an offline notice, a resend-code timer, a pricing choice), not "Lorem ipsum" or "Item 1".
 - **Ready-made presets** for the common cases (for example offline, maintenance and load-failed notices), each open to override.

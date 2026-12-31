@@ -50,6 +50,7 @@ export const categorySchema = z.enum([
   'Feedback',
   'Text and motion',
   'Effects',
+  'Island',
   'Cards',
   'Listings',
   'Lists and data display',

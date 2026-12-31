@@ -1,4 +1,4 @@
-// swipeui:billing-toggle@2.2.0
+// swipeui:billing-toggle@2.2.1
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { I18nManager } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';

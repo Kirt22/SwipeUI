@@ -1,4 +1,4 @@
-// swipeui:segmented-control@2.4.0
+// swipeui:segmented-control@2.4.1
 /* eslint-disable react-hooks/refs -- Hook bundles carry refs; current is read only by event callbacks, never while rendering. */
 import { I18nManager, Platform, ScrollView, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
@@ -76,7 +76,7 @@ export function SegmentedControl<T extends string>(props: SegmentedControlProps<
         control.cycle(event.nativeEvent.actionName === 'increment' ? 1 : -1)
       }
       onLayout={(event) => control.setWidth(event.nativeEvent.layout.width)}
-      onKeyDown={control.onKeyDown as never}
+      {...({ onKeyDown: control.onKeyDown } as object)}
       className={cn(
         'relative rounded-control p-0.5',
         !glass && 'bg-foreground/8',

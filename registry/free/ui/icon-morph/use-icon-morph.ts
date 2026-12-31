@@ -1,4 +1,4 @@
-// swipeui:icon-morph@2.0.2
+// swipeui:icon-morph@3.0.0
 import { useEffect, useRef } from 'react';
 import {
   cancelAnimation,
@@ -7,6 +7,7 @@ import {
   useAnimatedStyle,
   useAnimatedReaction,
   useSharedValue,
+  withSequence,
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
@@ -16,7 +17,14 @@ import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { iconMorphGeometry, iconMorphPath, iconMorphState } from '@/components/swipeui/ui/icon-morph-geometry';
 import type { IconMorphDefinition } from '@/components/swipeui/ui/icon-morph-geometry';
 
-export type IconMorphEffect = 'burst' | 'ring' | 'draw' | undefined;
+export type IconMorphEffect = 'land' | 'ring' | 'draw' | undefined;
+
+/** How flat the landing presses a filled icon, and how tall it springs back, as heights. */
+const LAND = { flat: 0.84, tall: 1.06 };
+/** The shares of the morph's time that the press and the spring back up take. */
+const LAND_TIME = { flat: 0.3, tall: 0.35 };
+/** How far under the middle the filled icons stand, in 24ths of the size. */
+const FOOT = 8;
 
 /** UI-thread geometry, fill and one-shots. JavaScript never reads a shared value it just wrote. */
 export function useIconMorph({
@@ -25,6 +33,7 @@ export function useIconMorph({
   progress,
   effect,
   effects,
+  size,
   motion,
 }: {
   definition: IconMorphDefinition;
@@ -32,6 +41,7 @@ export function useIconMorph({
   progress?: SharedValue<number>;
   effect: IconMorphEffect;
   effects: boolean;
+  size: number;
   motion?: MotionOverride;
 }) {
   const morph = useMotion('morph', motion);
@@ -44,6 +54,7 @@ export function useIconMorph({
   const position = useSharedValue(target);
   const fill = useSharedValue(target / (count - 1));
   const shot = useSharedValue(1);
+  const height = useSharedValue(1);
   const blend = useSharedValue(1);
   const previousFrame = useSharedValue(target);
   const last = useRef({ target, definition });
@@ -54,19 +65,46 @@ export function useIconMorph({
     fill.set(
       morph.reduced ? target / (count - 1) : withTiming(target / (count - 1), toggle.timing),
     );
+    const plays = changed && effects && !morph.reduced && !progress;
+    const { timing, spring } = morph;
     cancelAnimation(shot);
     if (
-      changed &&
-      effects &&
-      !morph.reduced &&
-      !progress &&
-      effect &&
-      (effect === 'ring' ? target === 0 : target === count - 1)
+      plays &&
+      (effect === 'ring' ? target === 0 : effect === 'draw' ? target === count - 1 : false)
     ) {
       shot.set(0);
-      shot.set(withTiming(1, morph.timing));
+      shot.set(withTiming(1, timing));
     } else shot.set(1);
-  }, [count, definition, effect, effects, fill, morph, position, progress, shot, target, toggle]);
+    // Both ways start from the height it has, so a tap in the middle of a landing never jumps.
+    if (plays && effect === 'land') {
+      const settle = withSpring(1, spring);
+      height.set(
+        target === count - 1
+          ? withSequence(
+              withTiming(LAND.flat, { ...timing, duration: timing.duration * LAND_TIME.flat }),
+              withTiming(LAND.tall, { ...timing, duration: timing.duration * LAND_TIME.tall }),
+              settle,
+            )
+          : settle,
+      );
+    } else if (!effects || morph.reduced || progress) {
+      cancelAnimation(height);
+      height.set(1);
+    }
+  }, [
+    count,
+    definition,
+    effect,
+    effects,
+    fill,
+    height,
+    morph,
+    position,
+    progress,
+    shot,
+    target,
+    toggle,
+  ]);
 
   // Quantize external scrubbing too under Reduce Motion. Only opacity changes between endpoints.
   // The explicit Never applies to the short fade only; geometry/effects still respect reduction.
@@ -85,9 +123,10 @@ export function useIconMorph({
       cancelAnimation(position);
       cancelAnimation(fill);
       cancelAnimation(shot);
+      cancelAnimation(height);
       cancelAnimation(blend);
     },
-    [blend, fill, position, shot],
+    [blend, fill, height, position, shot],
   );
 
   const path = useAnimatedProps(() => {
@@ -103,11 +142,22 @@ export function useIconMorph({
       strokeDashoffset: effects && !reduced && effect === 'draw' ? (1 - time) * length : 0,
     };
   });
-  const ringStyle = useAnimatedStyle(() => {
+  const frameStyle = useAnimatedStyle(() => {
     const time = shot.get();
+    const tall = height.get();
     const angle =
       effect === 'ring' && effects && !reduced ? Math.sin(time * Math.PI * 6) * (1 - time) * 16 : 0;
-    return { transform: [{ rotate: `${angle}deg` }] };
+    const rotate = { rotate: `${angle}deg` };
+    if (tall === 1) return { transform: [rotate] };
+    // It is pressed onto its foot, and as much wider as it is lower.
+    return {
+      transform: [
+        rotate,
+        { translateY: (FOOT / 24) * size * (1 - tall) },
+        { scaleX: 1 / tall },
+        { scaleY: tall },
+      ],
+    };
   });
   const outgoing = useAnimatedProps(() => ({
     d: iconMorphPath(definition, previousFrame.get()),
@@ -128,22 +178,5 @@ export function useIconMorph({
       opacity: definition.fill ? (reduced ? Math.round(value) * blend.get() : value) : 0,
     };
   });
-  const burst = useAnimatedProps(() => {
-    const time = shot.get();
-    let d = '';
-    for (let i = 0; i < 8; i += 1) {
-      const angle = (i * Math.PI) / 4;
-      const radius = 7 + 6 * time;
-      const length = 3 * Math.sin(Math.PI * time);
-      d += `M${12 + radius * Math.cos(angle)},${12 + radius * Math.sin(angle)}l${length * Math.cos(angle)},${length * Math.sin(angle)}`;
-    }
-    return {
-      d,
-      opacity:
-        effects && !reduced && effect === 'burst' && time > 0 && time < 1
-          ? Math.sin(Math.PI * time)
-          : 0,
-    };
-  });
-  return { path, outgoing, filled, burst, ringStyle, reduced: reduced };
+  return { path, outgoing, filled, frameStyle, reduced };
 }

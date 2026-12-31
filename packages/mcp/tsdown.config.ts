@@ -22,6 +22,8 @@ export default defineConfig({
     onlyBundle: [
       '@modelcontextprotocol/server',
       '@modelcontextprotocol/core',
+      // The SDK imports this interface for its own tracing option, which this server leaves off.
+      '@opentelemetry/api',
       'zod',
       'postcss',
       'nanoid',

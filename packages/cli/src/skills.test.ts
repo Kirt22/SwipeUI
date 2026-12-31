@@ -3,12 +3,17 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { PassThrough } from 'node:stream';
 import { afterEach, describe, expect, it } from 'vitest';
-import { SKILL_CATALOGUE } from '@repo/registry-core';
+import { PRO_SKILLS, SKILL_CATALOGUE } from '@repo/registry-core';
+import type { SkillEntry } from '@repo/registry-core';
 import { run } from './cli.ts';
 import { replaceSkillFolder, skillFile, skillVersion } from './io/skill-folders.ts';
 
 const KEY = 'test-licence-key';
 const DESIGN = '.claude/skills/swipeui-design';
+/** How the note begins: the first three Pro skills of the list, whatever they are. */
+const FIRST_THREE = PRO_SKILLS.slice(0, 3)
+  .map(({ title }) => title)
+  .join(', ');
 
 const dirs: string[] = [];
 afterEach(async () => {
@@ -28,6 +33,8 @@ async function project(files: Record<string, string> = {}) {
 type BundleFile = { path: string; content: string };
 type Registry = {
   version?: string;
+  /** The skills the registry lists: all of them unless a test needs fewer. */
+  listed?: readonly SkillEntry[];
   /** Extra files, by skill name. */
   extra?: Record<string, BundleFile[]>;
   /** What the Pro endpoint answers instead of a skill. */
@@ -38,7 +45,10 @@ const skillMd = (name: string, version: string) =>
   `---\nname: ${name}\nmetadata:\n  version: '${version}'\n---\n\n# ${name}\n`;
 
 /** The skills part of a registry. The Pro endpoint checks the key, like the real one. */
-function skillsFetch({ version = '1.1.0', extra = {}, refusal }: Registry, requests: string[]) {
+function skillsFetch(
+  { version = '1.1.0', listed = SKILL_CATALOGUE, extra = {}, refusal }: Registry,
+  requests: string[],
+) {
   const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
   const bundle = (name: string, tier: string) => ({
     name,
@@ -55,7 +65,7 @@ function skillsFetch({ version = '1.1.0', extra = {}, refusal }: Registry, reque
     requests.push(pathname);
     const authorization = new Headers(init?.headers).get('authorization');
     if (pathname === '/r/skills/index.json')
-      return json({ skills: SKILL_CATALOGUE.map((skill) => ({ ...skill, version })) });
+      return json({ skills: listed.map((skill) => ({ ...skill, version })) });
     const [, area, name] =
       /^\/(r\/skills|api\/skills\/pro)\/([a-z-]+?)(?:\.json)?$/.exec(pathname) ?? [];
     const tier = area === 'r/skills' ? 'free' : 'pro';
@@ -135,14 +145,31 @@ describe('skills list', () => {
       updateAvailable: true,
     });
     expect(items[1]).toMatchObject({ updateAvailable: false, installed: [{ version: '1.1.0' }] });
-    expect(items[2]).toMatchObject({ updateAvailable: false, installed: [{ version: null }] });
-    expect(items[3]).toMatchObject({ tier: 'pro', installed: [], updateAvailable: false });
+    const item = (name: string) => items.find((entry) => entry.name === name);
+    expect(item('swipeui-select')).toMatchObject({
+      updateAvailable: false,
+      installed: [{ version: null }],
+    });
+    expect(item('swipeui-guide')).toMatchObject({
+      tier: 'pro',
+      installed: [],
+      updateAvailable: false,
+    });
     expect(nextSteps).toEqual(['Update: npx @swipeui/cli skills add swipeui-design --overwrite']);
 
     const { out } = await cli(dir, ['skills', 'list']);
     expect(out).toMatch(/swipeui-design +1\.1\.0 +Free +update available \(1\.0\.9 installed\)/);
     expect(out).toMatch(/swipeui-architecture +1\.1\.0 +Free +installed/);
     expect(out).toMatch(/swipeui-migrate +1\.1\.0 +Pro +not installed/);
+  });
+
+  it('says how to install when none is here yet', async () => {
+    const dir = await project({});
+    expect((await cli(dir, ['skills', 'list', '--json'])).json().nextSteps).toEqual([
+      'Install: npx @swipeui/cli skills add',
+    ]);
+    await cli(dir, ['skills', 'add']);
+    expect((await cli(dir, ['skills', 'list', '--json'])).json().nextSteps).toEqual([]);
   });
 });
 
@@ -177,9 +204,18 @@ describe('skills add', () => {
     expect(result.json().files).toContainEqual({ path: `${DESIGN}/SKILL.md`, action: 'create' });
     const notes = result.json().notes as string[];
     expect(notes).toHaveLength(1);
-    for (const skill of SKILL_CATALOGUE.filter((entry) => entry.tier === 'pro'))
-      expect(notes[0]).toContain(skill.title);
-    expect(notes[0]).toContain('https://swipeui.app/pricing');
+    expect(notes[0]).toContain(
+      `${PRO_SKILLS.length} more skills come with SwipeUI Pro: ${FIRST_THREE} and ${PRO_SKILLS.length - 3} others. See https://swipeui.app/pricing`,
+    );
+  });
+
+  it.each([
+    [3, `${FIRST_THREE}. See`],
+    [4, `${FIRST_THREE} and 1 other. See`],
+  ])('names the Pro skills in the note when there are %i', async (amount, titles) => {
+    const listed = SKILL_CATALOGUE.slice(0, 2 + amount);
+    const result = await cli(await project(), ['skills', 'add', '--json'], { listed });
+    expect((result.json().notes as string[])[0]).toContain(titles);
   });
 
   it('installs every skill with a key, and says once that Pro skills stay private', async () => {
@@ -190,10 +226,13 @@ describe('skills add', () => {
     expect(await readdir(path.join(dir, '.agents/skills'))).toEqual([...names()].sort());
     expect(result.out.match(/keep them out of public repositories/g)).toHaveLength(1);
     expect(result.out).not.toContain('/pricing');
+    expect(result.out).toContain('Ask your agent "where do I start?"');
+    expect(result.out).toContain('.claude/skills/swipeui-guide/INSTRUCTIONS.md');
 
     const again = await cli(dir, ['skills', 'add'], { key: KEY });
     expect(again.out).toContain('up to date');
     expect(again.out).not.toContain('public repositories');
+    expect(again.out).not.toContain('where do I start?');
   });
 
   it('reads the key from .env.local', async () => {
@@ -201,6 +240,8 @@ describe('skills add', () => {
     const result = await cli(dir, ['skills', 'add', 'swipeui-select', '--json']);
     expect(result.code).toBe(0);
     expect(await read(dir, '.claude/skills/swipeui-select/SKILL.md')).toContain('swipeui-select');
+    // The guide wasn't asked for, so nothing sends the reader to it.
+    expect(result.json().nextSteps).toEqual([]);
   });
 
   it('explains a Pro skill without a key, and installs nothing', async () => {

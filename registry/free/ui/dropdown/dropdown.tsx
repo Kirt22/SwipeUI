@@ -1,4 +1,4 @@
-// swipeui:dropdown@3.1.2
+// swipeui:dropdown@3.1.3
 import {
   createContext,
   useCallback,
@@ -683,8 +683,9 @@ function DropdownField<T extends string>({
               testID={part('search')}
             />
           ) : null}
-          <SheetScrollView showsVerticalScrollIndicator={false}
-            ref={scrollRef}
+          <SheetScrollView
+            showsVerticalScrollIndicator={false}
+            {...({ ref: scrollRef } as object)}
             keyboardShouldPersistTaps="handled"
             style={{ maxHeight: Math.max(maxListHeight, screen.height * 0.6) }}
           >
@@ -723,7 +724,7 @@ function DropdownTrigger() {
   );
   return (
     <View
-      onKeyDown={state.onKeyDown as never}
+      {...({ onKeyDown: state.onKeyDown } as object)}
       testID={state.testID ? `${state.testID}-keys` : undefined}
     >
       <FieldTrigger
@@ -870,7 +871,8 @@ export function SelectList<T extends string>({
           autoCapitalize="none"
         />
       ) : null}
-      <FlatList showsVerticalScrollIndicator={false}
+      <FlatList
+        showsVerticalScrollIndicator={false}
         data={filtered}
         keyExtractor={(option) => option.value}
         style={{ maxHeight: 360 }}

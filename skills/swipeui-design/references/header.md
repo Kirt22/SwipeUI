@@ -8,11 +8,11 @@ Like every house default, it gives way to the project: an app that already has a
 
 ## The three places
 
-| Place  | Holds                                                                                                        |
-| ------ | ------------------------------------------------------------------------------------------------------------ |
-| Start  | One glass circle: back on a pushed page, close on the first screen of a flow, nothing on a root with no exit |
-| Centre | The screen's name in one or two words. It may be pressable, such as "Today" that returns to today            |
-| End    | One glass circle: the screen's one top action (settings, add, share), or search, which opens into a field    |
+| Place  | Holds                                                                                                                 |
+| ------ | --------------------------------------------------------------------------------------------------------------------- |
+| Start  | One glass circle: back on a pushed page, close on the first screen of a flow, nothing or the person's photo on a root |
+| Centre | The screen's name in one or two words. It may be pressable, such as "Today" that returns to today                     |
+| End    | One glass circle: the screen's one top action (settings, add, share), or search, which opens into a field             |
 
 ## Keep it minimal
 
@@ -25,15 +25,15 @@ Like every house default, it gives way to the project: an app that already has a
 
 ## Building it
 
-Install the free Header search (`npx @swipeui/cli add header-search`). Float it over the content and pad the content by its height, so the blur has something to show:
+Install the free Header search, and Collapsing header for its `useHeaderScroll` (`npx @swipeui/cli add header-search header-collapsing`). Float the bar over the content and pad the content by its height, so the blur has something to show:
 
 ```tsx
 const insets = useSafeAreaInsets();
-const header = useHeaderScroll();
+const header = useHeaderScroll(); // from header-collapsing
 
 <Animated.ScrollView
   onScroll={header.onScroll}
-  contentContainerStyle={{ paddingTop: headerSearchHeight(insets.top) }}
+  contentContainerStyle={{ paddingTop: headerSearchHeight(insets.top) + 4 }}
 >
   {content}
 </Animated.ScrollView>
@@ -62,7 +62,7 @@ Use `HeaderSearchButton` for both buttons so they match the search button: every
 
 ## When the screen is a kit's
 
-Kit screens already wear this header. Give your own screens beside them the same one, with the same icons for the same actions. Where a kit screen has a `header` prop, `header="none"` lets it sit under a native header: use one or the other, never both ([blocks.md](blocks.md)).
+Most kit screens already wear this header; AI assistant, Social and Music draw their own. Give your own screens beside them the same one, with the same icons for the same actions. Where a kit screen has a `header` prop, `header="none"` lets it sit under a native header: use one or the other, never both ([blocks.md](blocks.md)).
 
 ## Check
 

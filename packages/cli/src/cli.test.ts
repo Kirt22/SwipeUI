@@ -1,12 +1,14 @@
-import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { access, glob, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { PassThrough } from 'node:stream';
+import { addStamp } from '@repo/registry-core';
 import { afterEach, describe, expect, it } from 'vitest';
 import { run } from './cli.ts';
 import {
   aliasTsconfig,
   barePackage,
+  catalogue,
   expoPackage,
   registryFetch,
 } from '@repo/project-core/test/fixtures';
@@ -28,7 +30,12 @@ async function project(files: Record<string, string>) {
   return dir;
 }
 
-async function cli(cwd: string, argv: string[], requests: string[] = []) {
+async function cli(
+  cwd: string,
+  argv: string[],
+  requests: string[] = [],
+  fetch = registryFetch(requests),
+) {
   const stdout = new PassThrough();
   const stderr = new PassThrough();
   let out = '';
@@ -41,10 +48,15 @@ async function cli(cwd: string, argv: string[], requests: string[] = []) {
     stdin: new PassThrough(),
     stdout,
     stderr,
-    fetch: registryFetch(requests),
+    fetch,
   });
   return { code, out, err, json: () => JSON.parse(out) as Record<string, unknown> };
 }
+
+/** A components.json with our registry, as `init` writes it. */
+const components = JSON.stringify({
+  registries: { '@swipeui': 'http://registry.test/r/{name}.json' },
+});
 
 const read = (dir: string, file: string) => readFile(path.join(dir, file), 'utf8');
 
@@ -246,8 +258,49 @@ describe('dry runs, errors, list and doctor', () => {
     });
   });
 
+  it.each([
+    ['set up for shadcn only', '{ "aliases": {} }', expoPackage, 'not-initialised'],
+    ['with a broken components.json', '{', expoPackage, 'invalid-config'],
+    [
+      'on NativeWind, whatever its components.json holds',
+      components,
+      expoPackage.replace('"uniwind"', '"nativewind"'),
+      'unsupported-styling',
+    ],
+  ])('add writes nothing in a project %s', async (_, config, manifest, code) => {
+    const dir = await project({ 'package.json': manifest, 'components.json': config });
+    const result = await cli(dir, ['add', 'button', '--skip-install', '--json']);
+    expect(result.code).toBe(1);
+    expect(result.json()).toMatchObject({ error: { code, fix: expect.any(String) as string } });
+    await expect(read(dir, 'components/swipeui/ui/button.tsx')).rejects.toThrow();
+    await expect(read(dir, 'src/components/swipeui/ui/button.tsx')).rejects.toThrow();
+  });
+
+  it.each([
+    ['init', ['init', '--theme', 'neon']],
+    ['theme add', ['theme', 'add', 'neon']],
+  ])('%s points an unknown preset at the presets, not the items', async (_, argv) => {
+    const dir = await project({ 'package.json': expoPackage });
+    if (argv[0] === 'theme') await cli(dir, ['init', '--yes', '--skip-install']);
+    expect((await cli(dir, [...argv, '--json'])).json()).toMatchObject({
+      error: {
+        code: 'not-found',
+        message: '"neon" isn\'t a theme preset.',
+        fix: 'Run `npx @swipeui/cli theme list` to see every preset.',
+      },
+    });
+  });
+
+  it('names the families when --family matches none', async () => {
+    const dir = await project({});
+    const result = await cli(dir, ['list', '--family', 'Components', '--json']);
+    expect(result.json()).toMatchObject({ ok: true, items: [] });
+    expect((result.json().nextSteps as string[])[0]).toMatch(/^Families: .*\bui\b/);
+    expect((await cli(dir, ['list', '--family', 'ui', '--json'])).json().nextSteps).toEqual([]);
+  });
+
   it('reports unknown items and bad flags', async () => {
-    const dir = await project({ 'package.json': expoPackage, 'components.json': '{}' });
+    const dir = await project({ 'package.json': expoPackage, 'components.json': components });
     expect((await cli(dir, ['add', 'butto', '--json'])).json()).toMatchObject({
       error: { code: 'not-found' },
     });
@@ -263,6 +316,23 @@ describe('dry runs, errors, list and doctor', () => {
     expect((result.json().items as { name: string }[]).map((item) => item.name)).toEqual([
       'text',
       'button',
+    ]);
+  });
+
+  it('lists an item that was held back when this release was packed, and no unlisted one', async () => {
+    const dir = await project({});
+    const served = registryFetch([]);
+    const later: typeof fetch = async (input, init) => {
+      const response = await served(input, init);
+      const index = (await response.json()) as { items: { name: string; family: string }[] };
+      const button = index.items.find((item) => item.name === 'button');
+      const items = ['button', 'island-toast', 'shop-core'].map((name) => ({ ...button, name }));
+      return Response.json({ ...index, items });
+    };
+    const result = await cli(dir, ['list', '--json'], [], later);
+    expect((result.json().items as { name: string }[]).map((item) => item.name)).toEqual([
+      'button',
+      'island-toast',
     ]);
   });
 
@@ -325,5 +395,92 @@ describe('theme commands', () => {
     );
     await expect(read(app, 'global.css')).rejects.toThrow();
     await expect(read(app, 'swipeui-theme.css')).rejects.toThrow();
+  });
+});
+
+/**
+ * The free items of this repository, with imports between items written as the registry serves them.
+ * They come from each item's own `item.json`, or from one `registry.json` where there are none.
+ */
+async function sourceRegistry(): Promise<typeof fetch> {
+  const root = path.resolve(import.meta.dirname, '../../..');
+  type Source = {
+    name: string;
+    files?: { path: string; target: string; content?: string }[];
+    meta: { version: string };
+  };
+  const items = new Map<string, Source>();
+  const targets = new Map<string, string>();
+  const bare = (file: string) => file.replace(/\.tsx?$/, '');
+  const sources: Source[] = [];
+  for await (const file of glob('registry/free/**/item.json', { cwd: root })) {
+    sources.push(JSON.parse(await readFile(path.join(root, file), 'utf8')) as Source);
+  }
+  if (sources.length === 0) {
+    const whole = await readFile(path.join(root, 'registry.json'), 'utf8');
+    sources.push(...(JSON.parse(whole) as { items: Source[] }).items);
+  }
+  for (const item of sources) {
+    items.set(item.name, item);
+    for (const { path: from, target } of item.files ?? []) targets.set(bare(from), bare(target));
+  }
+  return async (input) => {
+    const name = path.basename(new URL(String(input)).pathname, '.json');
+    if (name === 'index') {
+      const entries = [...items.values()].map((item) => ({
+        ...catalogue.items[0],
+        name: item.name,
+        version: item.meta.version,
+      }));
+      return Response.json({ ...catalogue, items: entries });
+    }
+    const item = items.get(name);
+    if (!item) return new Response('{}', { status: 404 });
+    const files = (item.files ?? []).map(async (file) => {
+      const source = await readFile(path.join(root, file.path), 'utf8');
+      const content = source.replace(/(from ')(\.[^']+)'/g, (whole, from: string, to: string) => {
+        const target = targets.get(path.posix.join(path.posix.dirname(file.path), to));
+        return target ? `${from}@/${target}'` : whole;
+      });
+      return { ...file, content: addStamp(content, { name, version: item.meta.version }) };
+    });
+    return Response.json({ ...item, files: await Promise.all(files) });
+  };
+}
+
+describe('a new file in an item the project already has', () => {
+  it('is added beside the older file, so the part that imports it resolves', async () => {
+    const tokensPath = 'src/components/swipeui/lib/tokens.ts';
+    const tokens = addStamp(
+      await readFile(
+        path.resolve(import.meta.dirname, '../../../registry/free/lib/tokens/tokens.ts'),
+        'utf8',
+      ),
+      { name: 'tokens', version: '1.3.0' },
+    );
+    const dir = await project({
+      'package.json': expoPackage,
+      'tsconfig.json': aliasTsconfig,
+      'components.json': components,
+      [tokensPath]: tokens,
+    });
+    const argv = ['add', 'theme-switch', '--skip-install', '--json'];
+    const add = await cli(dir, argv, [], await sourceRegistry());
+    expect(add.code, add.out).toBe(0);
+    const files = add.json().files as { path: string; action: string }[];
+    expect(files).toContainEqual(expect.objectContaining({ path: tokensPath, action: 'skip' }));
+    expect(files).toContainEqual({
+      path: 'src/components/swipeui/lib/reads-on.ts',
+      action: 'create',
+    });
+    expect(await read(dir, tokensPath)).toBe(tokens);
+
+    const part = await read(dir, 'src/components/swipeui/ui/theme-switch.tsx');
+    const imports = [...part.matchAll(/from '@\/([^']+)'/g)].map((match) => match[1] ?? '');
+    expect(imports).toContain('components/swipeui/lib/reads-on');
+    for (const target of imports) {
+      const found = ['ts', 'tsx'].map((end) => access(path.join(dir, `src/${target}.${end}`)));
+      await expect(Promise.any(found), target).resolves.toBeUndefined();
+    }
   });
 });

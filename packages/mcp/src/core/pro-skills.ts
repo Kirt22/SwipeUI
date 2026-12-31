@@ -1,4 +1,4 @@
-import { PRO_SKILLS, SKILLS_INSTALL_COMMAND } from '@repo/registry-core';
+import { PRO_SKILLS, SKILLS_INSTALL_COMMAND, TASK_SKILLS } from '@repo/registry-core';
 import type { SkillEntry } from '@repo/registry-core';
 
 import { text } from './results.ts';
@@ -13,19 +13,26 @@ const slug = (name: string) =>
     .toLowerCase()
     .replace(/[\s_]+/g, '-');
 
-/** The Pro skill a request names: its full name, the name without `swipeui-`, or its title. */
+/** The same form without `swipeui-` or a last `s`, so that `tab bar` finds `swipeui-tab-bars`. */
+const key = (name: string) =>
+  slug(name)
+    .replace(/^swipeui-/, '')
+    .replace(/s$/, '');
+
+/** The Pro skill a request names: its name, with or without `swipeui-`, its title or its group. */
 export function findProSkill(request: string): SkillEntry | undefined {
-  const asked = slug(request);
-  return PRO_SKILLS.find(
-    (skill) =>
-      asked === skill.name || `swipeui-${asked}` === skill.name || asked === slug(skill.title),
+  const asked = key(request);
+  return PRO_SKILLS.find(({ name, title, group = title }) =>
+    [name, title, group].some((known) => key(known) === asked),
   );
 }
 
 /** One sentence for a tool description: which skills come with Pro and how they are installed. */
 export function proSkillsLine(): string {
-  const titles = PRO_SKILLS.map((skill) => skill.title).join(', ');
-  return `${PRO_SKILLS.length} more skills come with SwipeUI Pro and are installed by the CLI, not served here: ${titles}. Pass one as skill for its install command.`;
+  const titles = TASK_SKILLS.filter(({ tier }) => tier === 'pro')
+    .map(({ title }) => title)
+    .join(', ');
+  return `More skills come with SwipeUI Pro and are installed by the CLI, not served here: ${titles}, and one for each component group (Buttons, Charts, Living Island and so on), which says where its components normally go in an app. Pass one as skill for its install command.`;
 }
 
 /**

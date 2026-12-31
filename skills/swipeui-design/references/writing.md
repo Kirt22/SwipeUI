@@ -17,7 +17,7 @@ The words on a screen are part of its design. Each one helps someone understand 
 
 ## When something fails or is empty
 
-- An error says what happened and what to do next, in plain words: "Couldn't send. Check your connection and try again", with Retry beside it. No apologies, no blame, no bare error codes, no "Oops".
+- An error says what happened and what to do next, in plain words: "Couldn't send. Check your connection and try again", with Try again beside it. No apologies, no blame, no bare error codes, no "Oops".
 - A field's error says how to fix the value: "Use at least 8 characters", not "Invalid password".
 - An empty state says what will appear and how to add the first one, in one short line, with the action when there is one: "No saved places yet" and "Add a place". No jokes or shrugs such as "Nothing to see here!".
 - Ask for a permission when it's needed, and say what the person gets before the system prompt appears: "Turn on notifications to hear when your order ships."

@@ -3,6 +3,7 @@ import { DEFAULT_REGISTRY_URL, RegistryError, createRegistryClient } from '@repo
 import type { SkillBundle, SkillIndex } from '@repo/registry-core';
 import { licenseKey, registryUrl } from '@repo/project-core/env';
 import { CliError } from '@repo/project-core/errors';
+import { isOlderVersion } from '@repo/project-core/items';
 import type { FileAction } from '@repo/project-core/items';
 import { ENV_FILES } from '@repo/project-core/project';
 import { readFiles } from '../io/fs.ts';
@@ -21,6 +22,9 @@ const SKILL_FOLDERS = ['.claude/skills', '.agents/skills'];
 
 type IndexEntry = SkillIndex['skills'][number];
 
+/** The skill that says which of the others to use. */
+const GUIDE = 'swipeui-guide';
+
 /** What `skills add` does to one skill in one place. */
 type FolderPlan = {
   skill: SkillBundle;
@@ -33,6 +37,12 @@ type FolderPlan = {
 };
 
 const count = (amount: number, noun: string) => `${amount} ${noun}${amount === 1 ? '' : 's'}`;
+
+/** Up to three titles in full; past that, the first three and how many more there are. */
+function titleList(titles: readonly string[]) {
+  if (titles.length <= 3) return titles.join(', ');
+  return `${titles.slice(0, 3).join(', ')} and ${count(titles.length - 3, 'other')}`;
+}
 
 /** `skills list` shows what there is and what is installed; `skills add` installs it. */
 export async function skills(args: readonly string[], context: Context) {
@@ -100,15 +110,6 @@ function shown(cwd: string, target: string) {
   return (outside || path.isAbsolute(relative) ? target : relative).split(path.sep).join('/');
 }
 
-function isOlder(installed: string, latest: string) {
-  const [a, b] = [installed, latest].map((version) => version.split('.').map(Number));
-  for (let part = 0; part < 3; part += 1) {
-    const difference = (a?.[part] ?? 0) - (b?.[part] ?? 0);
-    if (difference !== 0) return difference < 0;
-  }
-  return false;
-}
-
 async function listSkills(context: Context) {
   const { output, flags, cwd } = context;
   const { client } = await connect(context);
@@ -124,7 +125,7 @@ async function listSkills(context: Context) {
           installed.push({ path: shown(cwd, folder), version: found.version ?? null });
       }
       const outdated = installed.flatMap(({ version }) =>
-        version !== null && isOlder(version, skill.version) ? [version] : [],
+        version !== null && isOlderVersion(version, skill.version) ? [version] : [],
       );
       return { ...skill, installed, updateAvailable: outdated.length > 0, outdated };
     }),
@@ -155,7 +156,9 @@ async function listSkills(context: Context) {
       nextSteps:
         updates.length > 0
           ? [`Update: npx @swipeui/cli skills add ${updates.join(' ')} --overwrite${dir}`]
-          : [],
+          : items.every((item) => item.installed.length === 0)
+            ? [`Install: npx @swipeui/cli skills add${dir}`]
+            : [],
       items: items.map(({ name, title, summary, tier, version, installed, updateAvailable }) => ({
         name,
         title,
@@ -226,7 +229,7 @@ async function planFolder(
       folder,
       action: 'skip',
       detail:
-        current.version && isOlder(current.version, skill.version)
+        current.version && isOlderVersion(current.version, skill.version)
           ? `${current.version} here, ${skill.version} available`
           : 'differs from the registry',
       files: files.map((file) =>
@@ -244,6 +247,15 @@ async function planFolder(
     removed: current.foreign ? [] : extra,
   };
 }
+
+/**
+ * What to do once the guide is there. The lines are the buyer's to paste: the CLI never edits the
+ * rules a project gives its agents.
+ */
+const guideSteps = (folder: string) => [
+  `Not sure which skill to use? Ask your agent "where do I start?" and it opens ${GUIDE}.`,
+  `To make your agent open the right skill by itself, copy the three lines in ${folder}/INSTRUCTIONS.md into your AGENTS.md or CLAUDE.md.`,
+];
 
 async function addSkills(names: readonly string[], context: Context) {
   const { output, flags, cwd } = context;
@@ -302,9 +314,10 @@ async function addSkills(names: readonly string[], context: Context) {
   const pro = index.skills.filter((skill) => skill.tier === 'pro');
   if (names.length === 0 && !hasKey && pro.length > 0)
     notes.push(
-      `${count(pro.length, 'more skill')} ${pro.length === 1 ? 'comes' : 'come'} with SwipeUI Pro: ${pro.map((skill) => skill.title).join(', ')}. See ${DEFAULT_REGISTRY_URL}/pricing, then set SWIPEUI_LICENSE_KEY.`,
+      `${count(pro.length, 'more skill')} ${pro.length === 1 ? 'comes' : 'come'} with SwipeUI Pro: ${titleList(pro.map((skill) => skill.title))}. See ${DEFAULT_REGISTRY_URL}/pricing, then set SWIPEUI_LICENSE_KEY.`,
     );
 
+  const guide = writes.find(({ skill }) => skill.name === GUIDE);
   output.done(
     {
       command: 'skills add',
@@ -318,7 +331,7 @@ async function addSkills(names: readonly string[], context: Context) {
       ),
       dependencies: { installed: [], command: null },
       notes,
-      nextSteps: [],
+      nextSteps: !flags.dryRun && guide ? guideSteps(shown(cwd, guide.folder)) : [],
       items: bundles.map(({ name, tier, version }) => ({ name, tier, version })),
       removed,
     },

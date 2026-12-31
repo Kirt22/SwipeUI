@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
+import { itemLine } from '../core/catalogue.ts';
 import { createRegistryAccess } from '../core/registry.ts';
 import type { ToolResult } from '../core/results.ts';
 import { defaultSkillsRoot } from '../core/skill-files.ts';
@@ -59,6 +60,38 @@ describe('search_components', () => {
   it('says plainly when nothing matches', async () => {
     const result = await run(searchComponents, { query: 'zzqx' });
     expect(result.text).toMatch(/No SwipeUI item matches/);
+  });
+});
+
+describe('an item that was held back when this release was packed', () => {
+  // The registry has it, so it has been released since. `shop-core` is unlisted for good.
+  const [sample] = richCatalogue.items.filter((item) => item.name === 'switch');
+  if (!sample) throw new Error('The fixture catalogue has no switch.');
+  const later = {
+    ...richCatalogue,
+    items: ['switch', 'island-toast', 'shop-core'].map((name) => ({ ...sample, name })),
+  };
+  const newer = () => ({
+    ...context(),
+    registry: createRegistryAccess({
+      env: { SWIPEUI_REGISTRY_URL: SITE },
+      fetch: async () => new Response(JSON.stringify(later)),
+    }),
+  });
+
+  it('is found by a search and in the list, and an unlisted item is not', async () => {
+    for (const result of [
+      await run(searchComponents, { query: 'toggle a setting on or off' }, newer()),
+      await run(listComponents, {}, newer()),
+    ]) {
+      expect(result.text).toContain('island-toast');
+      expect(result.text).not.toContain('shop-core');
+    }
+  });
+
+  it('is not called unlisted', () => {
+    expect(itemLine({ ...sample, name: 'island-toast' })).not.toContain('unlisted');
+    expect(itemLine({ ...sample, name: 'shop-core' })).toContain('unlisted');
   });
 });
 

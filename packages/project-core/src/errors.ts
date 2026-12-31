@@ -1,4 +1,4 @@
-import { RegistryError } from '@repo/registry-core';
+import { DEFAULT_REGISTRY_URL, RegistryError } from '@repo/registry-core';
 
 export type CliErrorCode =
   | 'usage'
@@ -29,7 +29,7 @@ const REGISTRY_FIXES: Partial<Record<RegistryError['code'], string>> = {
   network: 'Check your connection. To use another registry, set SWIPEUI_REGISTRY_URL.',
   'not-found': 'Run `npx @swipeui/cli list` to see every item.',
   'invalid-name': 'Run `npx @swipeui/cli list` to see every item.',
-  unauthorized: 'Set SWIPEUI_LICENSE_KEY in .env.local (Pro items only).',
+  unauthorized: `Put SWIPEUI_LICENSE_KEY=<your key> in .env.local. Your key is at ${DEFAULT_REGISTRY_URL}/account; get Pro at ${DEFAULT_REGISTRY_URL}/pricing.`,
   'rate-limited': 'Wait a minute, then run the command again.',
   server: 'Wait a minute, then run the command again.',
 };

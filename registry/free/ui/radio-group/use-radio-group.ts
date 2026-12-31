@@ -1,4 +1,4 @@
-// swipeui:radio-group@2.0.1
+// swipeui:radio-group@2.0.2
 import { useCallback, useEffect, useRef } from 'react';
 import type { ComponentRef } from 'react';
 import type { View } from 'react-native';

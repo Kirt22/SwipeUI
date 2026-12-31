@@ -25,6 +25,11 @@ export async function list(context: Context) {
         `${group.name.padEnd(14)}${group.items.map((item) => `${item.name} ${item.version}${item.tier === 'pro' ? ' (Pro)' : ''}`).join(' · ')}`,
     ),
   );
+  // A family nobody has is most likely a typo, so name the real ones.
+  const families =
+    flags.family && items.length === 0
+      ? [...new Set(filterCatalogue(catalogue, {}).map((item) => item.family))].sort()
+      : [];
   const free = items.filter((item) => item.tier === 'free').length;
   output.done(
     {
@@ -34,7 +39,7 @@ export async function list(context: Context) {
       files: [],
       dependencies: { installed: [], command: null },
       notes: [],
-      nextSteps: [],
+      nextSteps: families.length > 0 ? [`Families: ${families.join(', ')}`] : [],
       items: items.map(({ name, title, family, tier, version, docs }) => ({
         name,
         title,

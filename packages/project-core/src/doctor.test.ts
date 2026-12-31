@@ -89,6 +89,19 @@ describe('runChecks', () => {
     expect(check(checks, 'tokens')?.status).toBe('problem');
   });
 
+  it('warns about an SDK newer than the tested ones, and never says to go back to an older one', () => {
+    const pkg = expoPackage.replace('~58.0.16', '~59.0.7');
+    const snap = snapshot({ ...healthy, 'package.json': pkg });
+    const checks = runChecks(snap, detectProject(snap), new Map(), {});
+    expect(check(checks, 'expo-sdk')).toEqual({
+      id: 'expo-sdk',
+      status: 'warn',
+      message: 'Expo SDK 59 is newer than the SDKs this CLI was tested with (57 and 58).',
+      fix: expect.stringContaining('npx @swipeui/cli@latest doctor') as string,
+    });
+    expect(check(checks, 'expo-sdk')?.fix).not.toContain('expo install');
+  });
+
   it('never prints the licence key and catches EXPO_PUBLIC_ keys', () => {
     const secret = 'test-licence-key-not-real';
     const set = snapshot({ ...healthy, '.env.local': `SWIPEUI_LICENSE_KEY=${secret}\n` });
@@ -154,8 +167,30 @@ describe('theme doctor', () => {
       });
     const snap = snapshot({ ...healthy, 'swipeui-theme.css': serializeTheme(doc) });
     expect(
-      check(runChecks(snap, detectProject(snap), new Map(), {}), 'theme-variants')?.status,
-    ).toBe('problem');
+      check(runChecks(snap, detectProject(snap), new Map(), {}), 'theme-variants'),
+    ).toMatchObject({
+      status: 'problem',
+      message: 'Theme variants have incomplete variable sets: dark.',
+      fix: 'npx @swipeui/cli init',
+    });
+  });
+
+  it('completes an extra preset with theme add, because init only completes the base', () => {
+    const doc = readThemeFile(themeFixture.themeCss);
+    writePreset(doc, presetFixture('ride'), { extra: true });
+    for (const name of ['ride-light', 'ride-dark'])
+      variantNodes(doc.root)
+        .get(name)
+        ?.walkDecls('--radius-control', (node) => {
+          node.remove();
+        });
+    const snap = snapshot({ ...healthy, 'swipeui-theme.css': serializeTheme(doc) });
+    expect(
+      check(runChecks(snap, detectProject(snap), new Map(), {}), 'theme-variants'),
+    ).toMatchObject({
+      message: 'Theme variants have incomplete variable sets: ride-light, ride-dark.',
+      fix: 'npx @swipeui/cli theme add ride',
+    });
   });
 
   it('finds unregistered extra themes', () => {

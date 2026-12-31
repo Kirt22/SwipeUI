@@ -1,4 +1,4 @@
-// swipeui:tokens@1.3.0
+// swipeui:tokens@1.4.0
 /**
  * SwipeUI's design tokens as TypeScript values, for the places a class name
  * can't reach: Reanimated styles, native props and layout maths. The colours

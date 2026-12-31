@@ -1,4 +1,4 @@
-// swipeui:week-strip@2.1.0
+// swipeui:week-strip@2.2.0
 import { useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import type { AccessibilityActionEvent } from 'react-native';

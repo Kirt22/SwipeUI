@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.2
+
+- When the registry's network limit stops a download, as when `skills add` runs twice in a row, the CLI waits for it to pass and tries again, up to two more times. It used to stop at once.
+- An error never prints a web page. When the answer isn't the registry's own message, the CLI says what happened in its own words.
+- Without a licence key, `skills add` names three of the Pro skills and says how many more there are, instead of listing every one.
+- After `skills add` installs `swipeui-guide`, the skill that says which of the others to use, it says how to ask for it, and where the three lines are that make an agent open the right skill by itself.
+
+## 0.2.1
+
+- `doctor` no longer tells an app on a newer Expo SDK to go back to an older one. It warns that the SDK is newer than the ones this CLI was tested with.
+- When an extra preset lacks variables, `doctor` names it and says to run `theme add <preset>`. It used to say `init`, which completes the base preset only.
+- `add` stops with the fix when `components.json` is broken or has no SwipeUI registry, as in a project set up for shadcn only, and in NativeWind projects. It used to add files that couldn't work there.
+- `add` names the items in your project that are an older version than what you add may need, with the command that updates them.
+- `add` says when an item needs a newer Expo SDK than your project has.
+- In a bare React Native app, `add` says when the packages it installs need the worklets Babel plugin or Expo modules.
+- Clearer next steps: where your licence key is, the presets when `--theme` or `theme add` gets an unknown one, the families when `list --family` matches none, and how to install when `skills list` finds no skill.
+- The supporting items that `list` leaves out follow the current catalogue.
+
 ## 0.2.0
 
 - New `skills list` and `skills add [names…]`: agent skills for Claude Code and other coding agents that read `SKILL.md` files. The Design and Architecture skills install without a key; the others come with SwipeUI Pro and use the same `SWIPEUI_LICENSE_KEY` as Pro items.

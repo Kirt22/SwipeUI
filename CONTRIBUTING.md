@@ -1,6 +1,6 @@
 # Contributing to SwipeUI
 
-Thanks for helping make SwipeUI better. Bug reports, fixes, accessibility improvements and component ideas are all welcome, and so are fixes to the CLI, the MCP server and the design skill.
+Thanks for helping make SwipeUI better. Bug reports, fixes, accessibility improvements and component ideas are all welcome, and so are fixes to the CLI, the MCP server and the agent skills.
 
 ## How this repository works
 
@@ -42,7 +42,7 @@ What's where:
 
 - `registry/free/` holds the components as the CLI installs them. Imports use `@/components/swipeui/…`, and each file starts with its version line; keep it.
 - `packages/cli` and `packages/mcp` are the CLI and the MCP server. They share `packages/registry-core` (the registry schemas and client) and `packages/project-core` (reading an app's project and theme, and the audit rules). `packages/config` holds the shared TypeScript, ESLint and Prettier settings.
-- `skills/swipeui-design` is the design skill for coding agents.
+- `skills/swipeui-design` and `skills/swipeui-architecture` are the design and architecture skills for coding agents.
 
 ### Guidelines
 

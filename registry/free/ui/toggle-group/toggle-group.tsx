@@ -1,4 +1,4 @@
-// swipeui:toggle-group@1.0.1
+// swipeui:toggle-group@1.0.2
 import { I18nManager, Platform, ScrollView, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -47,7 +47,7 @@ export function ToggleGroup<T extends string>(props: ToggleGroupProps<T>) {
       <View
         accessibilityRole={props.type === 'multiple' ? 'toolbar' : 'radiogroup'}
         accessibilityLabel={props.accessibilityLabel}
-        onKeyDown={c.onKeyDown as never}
+        {...({ onKeyDown: c.onKeyDown } as object)}
         className={cn('relative flex-row self-start', props.wrap && 'flex-wrap')}
         style={{ direction: I18nManager.isRTL ? 'rtl' : 'ltr' }}
       >

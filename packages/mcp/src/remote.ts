@@ -1,7 +1,7 @@
 import { McpServer, createMcpHandler } from '@modelcontextprotocol/server';
 import type { McpHttpHandler } from '@modelcontextprotocol/server';
 
-import { SERVER_NAME, SERVER_VERSION } from './core/identity.ts';
+import { CACHE_HINTS, FIXED_LIST, SERVER_INFO } from './core/identity.ts';
 import { REMOTE_INSTRUCTIONS } from './core/instructions.ts';
 import type { RegistryAccess } from './core/registry.ts';
 import { registerTools } from './core/register.ts';
@@ -75,10 +75,11 @@ export function createRemoteServer({ registry, skills }: RemoteServerOptions): M
     skillsRoot: '',
     loadTypeScript: () => undefined,
   };
-  const server = new McpServer(
-    { name: SERVER_NAME, version: SERVER_VERSION },
-    { instructions: REMOTE_INSTRUCTIONS },
-  );
+  const server = new McpServer(SERVER_INFO, {
+    instructions: REMOTE_INSTRUCTIONS,
+    capabilities: { tools: FIXED_LIST },
+    cacheHints: CACHE_HINTS,
+  });
   registerTools(server, remoteTools(skills), context);
   return server;
 }
@@ -96,7 +97,8 @@ export type RemoteHandlerOptions = {
 
 /**
  * A web-standard handler (`fetch(request)` resolves with the response) for the hosted server:
- * stateless, a fresh server for each request, JSON answers and a small body limit.
+ * stateless, a fresh server for each request and a small body limit. It serves protocol revision
+ * 2026-07-28 with JSON answers, and the revisions before it from the same server.
  */
 export function createRemoteHandler({
   registry,

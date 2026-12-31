@@ -1,8 +1,8 @@
 # Seasons: a seasonal look over the app's own theme
 
-A season is a layer the app wears over its theme for a while. It is not a preset. The preset, colours, type, corners and layout stay exactly as they are; components that support seasons add one small decoration in their own shape. The first season is Christmas.
+A season is a layer the app wears over its theme for a while. It is not a preset. Colours, type, corners and layout stay as they are; components that support seasons add one small decoration in their own shape. The first is Christmas.
 
-Use a season when the user asks for a holiday or seasonal look ("make it Christmassy", "add snow for December", "a winter theme"). Never fake one by restyling components, adding emoji to labels or turning the theme red and green: it would not follow the theme or turn off cleanly.
+Use one when the user asks for a holiday or seasonal look ("make it Christmassy", "add snow for December", "a winter theme"). Never fake one by restyling components, adding emoji to labels or turning the theme red and green: it would not follow the theme or turn off cleanly.
 
 ## Turning it on
 
@@ -19,7 +19,7 @@ import { SeasonProvider } from '@/components/swipeui/lib/season';
 ```
 
 - Mount **one** `SeasonProvider`, inside `ThemeProvider` and **above the overlay host and the toast host**, so toasts and anything in a sheet wear the season too.
-- `season` is `'none'` (the default) or `'christmas'`. With `'none'` nothing is drawn, so the provider is safe to leave mounted all year.
+- `season` is `'none'` (the default) or `'christmas'`. With `'none'` nothing is drawn, so it can stay mounted all year.
 - Drive it from the app's own state: a date range, a remote flag or a setting.
 
 A switch in the app's settings:
@@ -76,7 +76,7 @@ const focused = useIsFocused(); // in the screen's own component
 | Toast                                   | Snow along the top edge and a small bell                        |
 | Basic tab bar                           | Snow along the bar's top edge                                   |
 
-Everything else stays plain. Never draw snow on a component outside this table: a few things wearing the season among calm ones is the intended look.
+Never draw snow on a component outside this table: a few things wearing the season among calm ones is the intended look.
 
 The snow covers the whole top edge and turns both top corners at any radius by itself: never pad, wrap or add a second cap to make it reach.
 
@@ -84,7 +84,7 @@ The decorations sit on edges, never cover a label or change its colour, take no 
 
 ## Holding it back
 
-Three controls, from narrowest to widest:
+From narrowest to widest:
 
 1. **One component:** `seasonal={false}` on any component in the table. Use it for a destructive button, a control in a dense toolbar or a count badge in a tight row.
 2. **One screen or region:** wrap it in `SeasonScope season="none"`; around a whole screen, add its `focused` so the snow stops too. Keep these plain: payment and checkout, sign-in, error and recovery screens, long forms, dense data (tables, charts, dashboards), media players, cameras and anything full-bleed.
@@ -119,11 +119,11 @@ The season brings its own small palette in a light and a dark set, chosen by the
 <SeasonProvider season="christmas" palette={{ caneRed: brandRed, berry: brandRed }}>
 ```
 
-Do not recolour the snow to a brand colour, and do not change theme tokens for the season.
+Never recolour the snow to a brand colour or change theme tokens for the season.
 
 ## The sleigh
 
-`SeasonSleigh` is a flat silhouette of a sleigh, its driver and three reindeer in the foreground colour; `accent` colours the car and the driver's coat. It is sized by `width` alone (a 3:1 box). Use it once, as an illustration (an empty state, a banner or a greeting), with the words on the element around it. `galloping` swings the reindeer's legs, and stands them still under Reduce Motion. For a trail, `SeasonStars` draws four-point sparkle stars; never round dots, which read as snow. To change season with a show, the Pro Season transition flies it across and covers the screen in snow: `transition.run(() => setSeason(next))`.
+`SeasonSleigh` is a flat silhouette of a sleigh, its driver and three reindeer in the foreground colour; `accent` colours the car and the driver's coat. It is sized by `width` alone (a 3:1 box). Use it once, as an illustration (an empty state, a banner or a greeting), with the words on the element around it. `galloping` swings the reindeer's legs, and stands them still under Reduce Motion. For a trail, `SeasonStars` draws four-point sparkle stars; never round dots, which read as snow. To change season with a show, the Pro Season transition flies it across and covers the screen in snow: `transition.run(() => setSeason(next))`. For the new year, the Pro New Year transition makes the change under a night of fireworks.
 
 ```tsx
 import { SeasonSleigh } from '@/components/swipeui/lib/season';

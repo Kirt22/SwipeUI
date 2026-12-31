@@ -68,8 +68,8 @@
         "@swipeui/pressable"
       ],
       "meta": {
-        "version": "3.2.2",
-        "releasedAt": "2026-12-07",
+        "version": "3.2.3",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -245,8 +245,8 @@
         "@swipeui/use-controllable-state"
       ],
       "meta": {
-        "version": "2.2.0",
-        "releasedAt": "2026-11-21",
+        "version": "2.2.1",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -417,8 +417,8 @@
         "@swipeui/tokens"
       ],
       "meta": {
-        "version": "2.2.1",
-        "releasedAt": "2026-12-07",
+        "version": "2.2.2",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -575,8 +575,8 @@
         "@swipeui/skeleton"
       ],
       "meta": {
-        "version": "4.2.1",
-        "releasedAt": "2026-12-07",
+        "version": "4.2.3",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "lib",
         "variants": [
@@ -998,8 +998,8 @@
         "@swipeui/motion"
       ],
       "meta": {
-        "version": "2.2.0",
-        "releasedAt": "2026-11-20",
+        "version": "2.2.1",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -1336,8 +1336,8 @@
         "@swipeui/use-haptics"
       ],
       "meta": {
-        "version": "3.1.2",
-        "releasedAt": "2026-11-22",
+        "version": "3.1.3",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -1683,8 +1683,8 @@
         "@swipeui/tokens"
       ],
       "meta": {
-        "version": "2.1.0",
-        "releasedAt": "2026-12-18",
+        "version": "2.1.1",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -2172,8 +2172,8 @@
         "@swipeui/text"
       ],
       "meta": {
-        "version": "2.5.1",
-        "releasedAt": "2026-12-22",
+        "version": "2.5.2",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "header",
         "variants": [
@@ -2247,7 +2247,7 @@
       "name": "icon-button",
       "type": "registry:ui",
       "title": "Icon button",
-      "description": "The Button palette in an icon target with selection morphs, badge counts and three shapes.",
+      "description": "The Button palette in an icon target with selection morphs, icons that perform, badge counts and three shapes.",
       "dependencies": [
         "react-native-reanimated",
         "uniwind"
@@ -2264,14 +2264,15 @@
         "@swipeui/slot-text"
       ],
       "meta": {
-        "version": "2.1.0",
-        "releasedAt": "2026-11-20",
+        "version": "2.2.0",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
           "styles",
           "toggles",
-          "badges"
+          "badges",
+          "effects"
         ],
         "platforms": [
           "ios",
@@ -2294,6 +2295,107 @@
       ]
     },
     {
+      "name": "icon-effect",
+      "type": "registry:ui",
+      "title": "Icon effect",
+      "description": "An icon that performs when it is tapped: a heart that swallows a drop, a bell that swings and rings. Use the two that come with it, or write your own.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-svg",
+        "react-native-worklets",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/cn",
+        "@swipeui/motion",
+        "@swipeui/theme",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "releasedAt": "2026-12-31",
+        "pro": false,
+        "family": "effects",
+        "variants": [
+          "gulp",
+          "ring"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/effects/icon-effect/icon-effect.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/icon-effect.tsx"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/icon-effect-types.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/icon-effect-types.ts"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/icon-effect-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/icon-effect-parts.tsx"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/icon-effect-math.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/icon-effect-math.ts"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/icon-effect-paths.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/icon-effect-paths.ts"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/icon-effect-palette.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/icon-effect-palette.ts"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/icon-shapes.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/icon-shapes.ts"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/icon-effect-canvas.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/icon-effect-canvas.tsx"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/icon-effect-machine.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/icon-effect-machine.ts"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/use-icon-effect.ts",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/use-icon-effect.ts"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/icon-effect-player.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/icon-effect-player.tsx"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/gulp.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/gulp.tsx"
+        },
+        {
+          "path": "registry/free/effects/icon-effect/ring.tsx",
+          "type": "registry:ui",
+          "target": "components/swipeui/effects/ring.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-morph",
       "type": "registry:ui",
       "title": "Icon morph",
@@ -2307,8 +2409,8 @@
         "@swipeui/motion"
       ],
       "meta": {
-        "version": "2.0.2",
-        "releasedAt": "2026-12-04",
+        "version": "3.0.0",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -2431,6 +2533,271 @@
           "path": "registry/free/ui/inline-edit/inline-edit.tsx",
           "type": "registry:ui",
           "target": "components/swipeui/ui/inline-edit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "island-core",
+      "type": "registry:lib",
+      "title": "Island core",
+      "description": "Shows your own content on the iPhone's Dynamic Island: its place on each phone, one black layer above every screen, and one owner at a time.",
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-safe-area-context",
+        "react-native-screens",
+        "react-native-svg",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "@swipeui/motion",
+        "@swipeui/text",
+        "@swipeui/theme",
+        "@swipeui/tokens",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "releasedAt": "2026-12-31",
+        "pro": false,
+        "family": "lib",
+        "variants": [],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/lib/island-core/island-provider.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-provider.tsx"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-shell.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-shell.tsx"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-line.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-line.tsx"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-send.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-send.tsx"
+        },
+        {
+          "path": "registry/free/lib/island-core/use-island-send.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-island-send.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-send-path.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-send-path.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-stage.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-stage.tsx"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-over-sheets.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-over-sheets.tsx"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-fade.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-fade.tsx"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-touch.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-touch.tsx"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-status-bar.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-status-bar.tsx"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-bar.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-bar.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-context.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-context.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-scope.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-scope.tsx"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-store.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-store.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-queue.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-queue.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-move.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-move.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-motion.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-motion.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-frame.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-frame.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-alert.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-alert.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-stand-in.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-stand-in.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-expo.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-expo.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-shape.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-shape.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-neck.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-neck.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-travel.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-travel.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-palette.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-palette.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/use-island-pull.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-island-pull.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/use-island-aim.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-island-aim.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/use-island-news.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-island-news.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-digits.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-digits.tsx"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-digits-rows.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-digits-rows.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/use-island-tint.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/use-island-tint.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-glyph.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-glyph.ts"
+        },
+        {
+          "path": "registry/free/lib/island-core/island-type.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/island-type.ts"
+        }
+      ]
+    },
+    {
+      "name": "island-progress",
+      "type": "registry:block",
+      "title": "Island progress",
+      "description": "Upload or download progress on the Dynamic Island: a ring, a line or steps, with a retry.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-worklets",
+        "react-native-svg",
+        "uniwind"
+      ],
+      "registryDependencies": [
+        "@swipeui/island-core",
+        "@swipeui/feedback-core",
+        "@swipeui/motion",
+        "@swipeui/theme",
+        "@swipeui/tokens",
+        "@swipeui/use-haptics"
+      ],
+      "meta": {
+        "version": "1.0.0",
+        "releasedAt": "2026-12-31",
+        "pro": false,
+        "family": "island",
+        "variants": [
+          "ring",
+          "line",
+          "steps"
+        ],
+        "platforms": [
+          "ios",
+          "android"
+        ],
+        "minExpoSdk": 57,
+        "needsDevBuild": false
+      },
+      "files": [
+        {
+          "path": "registry/free/island/island-progress/island-progress.tsx",
+          "type": "registry:component",
+          "target": "components/swipeui/island/island-progress.tsx"
+        },
+        {
+          "path": "registry/free/island/island-progress/use-island-progress.ts",
+          "type": "registry:component",
+          "target": "components/swipeui/island/use-island-progress.ts"
+        },
+        {
+          "path": "registry/free/island/island-progress/island-progress-geometry.ts",
+          "type": "registry:component",
+          "target": "components/swipeui/island/island-progress-geometry.ts"
+        },
+        {
+          "path": "registry/free/island/island-progress/island-progress-palette.ts",
+          "type": "registry:component",
+          "target": "components/swipeui/island/island-progress-palette.ts"
         }
       ]
     },
@@ -2581,11 +2948,12 @@
         "@swipeui/text",
         "@swipeui/sheet",
         "@swipeui/pressable",
-        "@swipeui/icon-morph"
+        "@swipeui/icon-morph",
+        "@swipeui/tokens"
       ],
       "meta": {
-        "version": "1.8.1",
-        "releasedAt": "2026-12-07",
+        "version": "1.8.2",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "overlay",
         "variants": [
@@ -2773,8 +3141,8 @@
         "@swipeui/use-controllable-state"
       ],
       "meta": {
-        "version": "1.1.2",
-        "releasedAt": "2026-12-23",
+        "version": "1.1.3",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -2915,9 +3283,12 @@
         "expo-symbols",
         "uniwind"
       ],
+      "registryDependencies": [
+        "@swipeui/tokens"
+      ],
       "meta": {
-        "version": "1.3.0",
-        "releasedAt": "2026-11-17",
+        "version": "1.4.1",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "tab-bar",
         "variants": [
@@ -3354,14 +3725,15 @@
         "@swipeui/use-ambient-motion"
       ],
       "meta": {
-        "version": "3.1.0",
-        "releasedAt": "2026-12-18",
+        "version": "3.2.0",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
           "linear",
           "circular",
-          "segmented"
+          "segmented",
+          "goal"
         ],
         "platforms": [
           "ios",
@@ -3398,8 +3770,8 @@
         "@swipeui/use-async-action"
       ],
       "meta": {
-        "version": "1.2.0",
-        "releasedAt": "2026-11-05",
+        "version": "1.2.1",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -3483,8 +3855,8 @@
         "@swipeui/use-controllable-state"
       ],
       "meta": {
-        "version": "2.2.1",
-        "releasedAt": "2026-12-07",
+        "version": "2.2.2",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -3534,8 +3906,8 @@
         "@swipeui/use-controllable-state"
       ],
       "meta": {
-        "version": "2.0.1",
-        "releasedAt": "2026-12-07",
+        "version": "2.0.2",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -3634,8 +4006,8 @@
         "@swipeui/use-haptics"
       ],
       "meta": {
-        "version": "2.1.0",
-        "releasedAt": "2026-12-22",
+        "version": "2.1.1",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -3971,8 +4343,8 @@
         "@swipeui/use-haptics"
       ],
       "meta": {
-        "version": "2.4.0",
-        "releasedAt": "2026-12-18",
+        "version": "2.4.1",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -4026,8 +4398,8 @@
         "@swipeui/use-haptics"
       ],
       "meta": {
-        "version": "1.1.1",
-        "releasedAt": "2026-12-07",
+        "version": "1.1.2",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "lib",
         "variants": [],
@@ -4818,8 +5190,8 @@
         "@swipeui/use-async-action"
       ],
       "meta": {
-        "version": "1.1.1",
-        "releasedAt": "2026-11-21",
+        "version": "1.1.2",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -5010,8 +5382,8 @@
         "@swipeui/tokens"
       ],
       "meta": {
-        "version": "1.3.0",
-        "releasedAt": "2026-12-18",
+        "version": "1.4.0",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "tab-bar",
         "variants": [
@@ -5038,7 +5410,7 @@
       "name": "tab-bar-core",
       "type": "registry:lib",
       "title": "Tab bar core",
-      "description": "The headless model behind every SwipeUI tab bar: routes, the active tab, badges, accessibility, haptics, hiding for the keyboard, collapse on scroll with control from code, a selection indicator a finger can drag, a one-time centre action, fly-to-tab targets and the phone's tilt, for Expo Router and React Navigation.",
+      "description": "The headless model behind every SwipeUI tab bar: routes, the active tab, badges, accessibility, haptics, hiding for the keyboard, collapse on scroll with control from code, a selection indicator a finger can drag, a slide along any bar, a one-time centre action, fly-to-tab targets, the phone's tilt and full-screen effects between two tabs, for Expo Router and React Navigation.",
       "dependencies": [
         "react-native-reanimated",
         "react-native-worklets",
@@ -5050,8 +5422,8 @@
         "@swipeui/use-haptics"
       ],
       "meta": {
-        "version": "1.7.1",
-        "releasedAt": "2026-12-21",
+        "version": "1.8.0",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "tab-bar",
         "variants": [],
@@ -5092,6 +5464,21 @@
           "path": "registry/free/tab-bar/tab-bar-core/tab-bar-tilt.tsx",
           "type": "registry:lib",
           "target": "components/swipeui/tab-bar/tab-bar-tilt.tsx"
+        },
+        {
+          "path": "registry/free/tab-bar/tab-bar-core/use-tab-bar-slide.tsx",
+          "type": "registry:hook",
+          "target": "components/swipeui/tab-bar/use-tab-bar-slide.tsx"
+        },
+        {
+          "path": "registry/free/tab-bar/tab-bar-core/tab-bar-slide-geometry.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/tab-bar/tab-bar-slide-geometry.ts"
+        },
+        {
+          "path": "registry/free/tab-bar/tab-bar-core/tab-transition.tsx",
+          "type": "registry:lib",
+          "target": "components/swipeui/tab-bar/tab-transition.tsx"
         }
       ]
     },
@@ -5110,8 +5497,8 @@
         "@swipeui/tokens"
       ],
       "meta": {
-        "version": "1.2.0",
-        "releasedAt": "2026-11-17",
+        "version": "1.2.1",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "tab-bar",
         "variants": [],
@@ -6353,11 +6740,12 @@
         "@swipeui/motion",
         "@swipeui/icon-morph",
         "@swipeui/pressable",
-        "@swipeui/text"
+        "@swipeui/text",
+        "@swipeui/tokens"
       ],
       "meta": {
-        "version": "2.0.0",
-        "releasedAt": "2026-11-22",
+        "version": "2.1.0",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -6666,8 +7054,8 @@
         "@swipeui/tokens"
       ],
       "meta": {
-        "version": "2.0.5",
-        "releasedAt": "2026-12-07",
+        "version": "2.0.7",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -6823,8 +7211,8 @@
         "@swipeui/text"
       ],
       "meta": {
-        "version": "1.0.1",
-        "releasedAt": "2026-11-18",
+        "version": "1.0.2",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
@@ -6858,8 +7246,8 @@
       "title": "Tokens",
       "description": "SwipeUI's colour token names, radii, type scale, text limit and touch-target size as TypeScript values, for styles that can't use class names.",
       "meta": {
-        "version": "1.3.0",
-        "releasedAt": "2026-12-07",
+        "version": "1.4.0",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "lib",
         "variants": [],
@@ -6875,6 +7263,11 @@
           "path": "registry/free/lib/tokens/tokens.ts",
           "type": "registry:lib",
           "target": "components/swipeui/lib/tokens.ts"
+        },
+        {
+          "path": "registry/free/lib/tokens/reads-on.ts",
+          "type": "registry:lib",
+          "target": "components/swipeui/lib/reads-on.ts"
         }
       ]
     },
@@ -6884,7 +7277,8 @@
       "title": "Top tabs",
       "description": "Tabs for sections inside a screen: a label strip with icons, badges and an underline or pill indicator, over swipeable pages.",
       "dependencies": [
-        "react-native-reanimated"
+        "react-native-reanimated",
+        "uniwind"
       ],
       "registryDependencies": [
         "@swipeui/badge",
@@ -6895,11 +7289,12 @@
         "@swipeui/tab-bar-icon",
         "@swipeui/text",
         "@swipeui/use-controllable-state",
-        "@swipeui/use-haptics"
+        "@swipeui/use-haptics",
+        "@swipeui/tokens"
       ],
       "meta": {
-        "version": "1.1.3",
-        "releasedAt": "2026-12-03",
+        "version": "1.1.4",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "tab-bar",
         "variants": [
@@ -7108,7 +7503,7 @@
       "name": "week-strip",
       "type": "registry:ui",
       "title": "Week strip",
-      "description": "A wrapping week of local-day choices with button and swipe navigation.",
+      "description": "Seven days in a row to choose from, with paging by swipe or button, marker dots and a tinted or solid chosen day.",
       "dependencies": [
         "react-native-reanimated",
         "react-native-gesture-handler",
@@ -7128,12 +7523,13 @@
         "@swipeui/use-controllable-state"
       ],
       "meta": {
-        "version": "2.1.0",
-        "releasedAt": "2026-12-18",
+        "version": "2.2.0",
+        "releasedAt": "2026-12-31",
         "pro": false,
         "family": "ui",
         "variants": [
-          "weekly-planner"
+          "weekly-planner",
+          "solid-day"
         ],
         "platforms": [
           "ios",

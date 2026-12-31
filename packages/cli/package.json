@@ -1,6 +1,6 @@
 {
   "name": "@swipeui/cli",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "license": "MIT",
   "description": "Add SwipeUI components and blocks to your Expo or React Native app.",
   "homepage": "https://swipeui.app/docs/cli",

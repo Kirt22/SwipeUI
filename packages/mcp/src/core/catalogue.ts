@@ -1,4 +1,4 @@
-import { isListed, isScreenBlock } from '@repo/registry-core';
+import { isListedInRegistry, isScreenBlock } from '@repo/registry-core';
 import type { RichCatalogueItem } from '@repo/registry-core';
 
 /**
@@ -22,7 +22,7 @@ export function jobOf(item: RichCatalogueItem) {
 
 /** One line per item: name, title, tier, kind and job. */
 export function itemLine(item: RichCatalogueItem) {
-  const unlisted = isListed(item) ? '' : ' · unlisted';
+  const unlisted = isListedInRegistry(item) ? '' : ' · unlisted';
   return `${item.name} · ${item.title} · ${item.tier} · ${itemKind(item)}${unlisted} — ${jobOf(item)}`;
 }
 

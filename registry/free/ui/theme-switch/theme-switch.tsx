@@ -1,4 +1,4 @@
-// swipeui:theme-switch@2.0.0
+// swipeui:theme-switch@2.1.0
 import { useEffect, useState } from 'react';
 import {
   I18nManager,
@@ -23,6 +23,7 @@ import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { useTheme, useThemeSurface } from '@/components/swipeui/lib/theme';
 import type { ThemeScheme } from '@/components/swipeui/lib/theme';
+import { readsOn } from '@/components/swipeui/lib/reads-on';
 import { ICON_MORPHS, IconMorph, defineIconMorph } from '@/components/swipeui/ui/icon-morph';
 import type { IconMorphPrimitive } from '@/components/swipeui/ui/icon-morph';
 import { Pressable } from '@/components/swipeui/ui/pressable';
@@ -83,7 +84,7 @@ export type ThemeSwitchProps = {
   className?: string;
   /** Native control styles. @default undefined */
   style?: StyleProp<ViewStyle>;
-  /** Base ID; radio options append -light, -dark and -system. @default undefined */
+  /** Base ID; radio options append -light, -dark and -system, the slider's thumb -thumb. @default undefined */
   testID?: string;
 };
 
@@ -185,7 +186,12 @@ export function ThemeSwitch({
         className="relative flex-row"
         onLayout={(event) => setTrackWidth(event.nativeEvent.layout.width)}
       >
-        <SlidingSelection scheme={theme.scheme} segmentWidth={trackWidth / 3} motion={motion} />
+        <SlidingSelection
+          scheme={theme.scheme}
+          segmentWidth={trackWidth / 3}
+          motion={motion}
+          testID={testID ? `${testID}-thumb` : undefined}
+        />
         {SCHEMES.map((scheme) => {
           const checked = theme.scheme === scheme;
           return (
@@ -217,12 +223,21 @@ function SlidingSelection({
   scheme,
   segmentWidth,
   motion,
+  testID,
 }: {
   scheme: ThemeScheme;
   segmentWidth: number;
   motion?: MotionOverride;
+  testID?: string;
 }) {
   const feel = useMotion('select', motion);
+  const [foreground, accent, muted] = useCSSVariable([
+    '--color-foreground',
+    '--color-accent',
+    '--color-muted',
+  ]).map(String);
+  // The thumb slides under every label, so a strong accent changes the thumb and not the text.
+  const readable = readsOn(foreground ?? '', accent ?? '', 4.5, muted);
   const target = SCHEMES.indexOf(scheme);
   const position = useSharedValue(target);
   const isRTL = I18nManager.isRTL;
@@ -236,7 +251,11 @@ function SlidingSelection({
   return (
     <Animated.View
       pointerEvents="none"
-      className="absolute inset-y-0 left-0 rounded-control bg-accent"
+      testID={testID}
+      className={cn(
+        'absolute inset-y-0 left-0 rounded-control',
+        readable ? 'bg-accent' : 'bg-foreground/16',
+      )}
       style={[{ width: segmentWidth }, indicator]}
     />
   );

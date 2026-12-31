@@ -4,17 +4,24 @@
   "title": "SwipeUI",
   "description": "SwipeUI components, themes and guidance for React Native and Expo apps, read-only.",
   "websiteUrl": "https://swipeui.app/docs/ai",
+  "icons": [
+    {
+      "src": "https://swipeui.app/apple-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Kirt22/SwipeUI",
     "source": "github",
     "subfolder": "packages/mcp"
   },
-  "version": "0.1.2",
+  "version": "0.1.4",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@swipeui/mcp",
-      "version": "0.1.2",
+      "version": "0.1.4",
       "transport": {
         "type": "stdio"
       }

@@ -1,4 +1,4 @@
-// swipeui:calendar@2.2.1
+// swipeui:calendar@2.2.2
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import {

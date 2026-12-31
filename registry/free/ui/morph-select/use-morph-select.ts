@@ -1,4 +1,4 @@
-// swipeui:morph-select@1.1.2
+// swipeui:morph-select@1.1.3
 import { useMemo } from 'react';
 import { Gesture } from 'react-native-gesture-handler';
 import { scheduleOnRN } from 'react-native-worklets';

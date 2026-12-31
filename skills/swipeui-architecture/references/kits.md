@@ -6,14 +6,14 @@ For the screens themselves (which kit, which props, which variant), read the des
 
 ## How the parts map
 
-| Kit part                                                                 | Your architecture                                                       |
-| ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `<kit>-<screen>.tsx` (view) and its `use-<kit>-<screen>.ts` (view-model) | Installed as they are; configure them through props                     |
-| The kit's `data` prop                                                    | Content you own: from a query, a store or a constant                    |
-| The kit's adapter (`SettingsAdapter`, …)                                 | A repository: an object of async methods that do the I/O                |
-| `createMock<Kit>Adapter()`                                               | An in-memory repository: start here, and keep it for previews and tests |
-| The kit's provider (`SettingsProvider`, …)                               | Shared state for the flow, mounted in the flow's layout                 |
-| Callbacks (`onOpenPage`, `onBack`)                                       | Navigation, passed from the route                                       |
+| Kit part                                                                  | Your architecture                                                       |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `<kit>-<screen>.tsx` (view) and its `use-<kit>-<screen>.ts` (view-model)  | Installed as they are; configure them through props                     |
+| The kit's `data` prop                                                     | Content you own: from a query, a store or a constant                    |
+| The kit's adapter (`SettingsAdapter`, …)                                  | A repository: an object of async methods that do the I/O                |
+| The kit's mock adapter (`createMockSettingsAdapter`; its recipe names it) | An in-memory repository: start here, and keep it for previews and tests |
+| The kit's provider (`SettingsProvider`, …)                                | Shared state for the flow, mounted in the flow's layout                 |
+| Callbacks (`onOpenPage`, `onBack`)                                        | Navigation, passed from the route                                       |
 
 ## Wiring, step by step
 

@@ -1,4 +1,4 @@
-// swipeui:menu@1.8.1
+// swipeui:menu@1.8.2
 import { useThemeSurface } from '@/components/swipeui/lib/theme';
 import Animated, { FadeIn, FadeInDown, FadeOut } from 'react-native-reanimated';
 import { useMotion } from '@/components/swipeui/lib/motion';
@@ -31,6 +31,7 @@ import type { LayoutRectangle } from 'react-native';
 import { Button, BUTTON_ICON_SIZE } from '@/components/swipeui/ui/button';
 import { Text as MenuText } from '@/components/swipeui/ui/text';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
+import { readsOn } from '@/components/swipeui/lib/reads-on';
 import type { ButtonIcon } from '@/components/swipeui/ui/button';
 import type { ComponentRef, ReactNode } from 'react';
 import { unsupportedMenuProps } from '@/components/swipeui/overlay/menu-support';
@@ -206,12 +207,20 @@ export function Menu({
     );
   }, [actions, disabled, onActionFramesChange, rows, viewport, visible]);
   const feedback = useHaptics(haptics);
-  const [destructive, foreground, muted, primary] = useCSSVariable([
+  const [destructive, foreground, muted, primary, accent, popover] = useCSSVariable([
     '--color-destructive',
     '--color-foreground',
     '--color-muted-foreground',
     '--color-primary',
+    '--color-accent',
+    '--color-popover',
   ]);
+  // Three inks cross the highlighted row; a strong accent gives way to the press colour.
+  const highlight = [foreground, muted, destructive].every((ink) =>
+    readsOn(String(ink), String(accent), 4.5, String(popover)),
+  )
+    ? 'bg-accent'
+    : 'bg-foreground/8';
   useEffect(() => {
     if (!__DEV__) return;
     for (const note of unsupportedMenuProps(
@@ -275,7 +284,7 @@ export function Menu({
             accessibilityLabel={action.label}
             accessibilityHint={action.description}
             testID={testID ? `${testID}-${action.id}` : undefined}
-            className={`flex-row items-center gap-3 px-3 py-2 active:bg-foreground/8${activeAction === action.id && !action.disabled ? ' bg-accent' : ''}`}
+            className={`flex-row items-center gap-3 px-3 py-2 active:bg-foreground/8${activeAction === action.id && !action.disabled ? ` ${highlight}` : ''}`}
             accessibilityState={{
               selected: activeAction === action.id || undefined,
               expanded: action.children?.length ? level?.id === action.id : undefined,

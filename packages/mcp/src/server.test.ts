@@ -2,9 +2,10 @@ import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { SKILL_FILE_NAMES, defaultSkillRoot, readSkillVersion } from './core/skill-files.ts';
+import { SERVER_INFO } from './core/identity.ts';
 import { SERVER_INSTRUCTIONS, SERVER_VERSION, TOOLS } from './server.ts';
 import { PROMPTS } from './prompts.ts';
 import { fixtureApp, startFixtureRegistry } from './test/fixtures.ts';
@@ -17,10 +18,15 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const entry = path.join(here, 'index.ts');
 const skillRoot = defaultSkillRoot();
 
+/** How long `converse` waits; past it, its error shows what the server had said. */
+const ANSWER_LIMIT_MS = 10_000;
+// Every test starts the server, which a busy machine slows down: the wait above has to end first.
+vi.setConfig({ testTimeout: ANSWER_LIMIT_MS + 5_000 });
+
 type Reply = {
   id?: number;
   result?: Record<string, unknown>;
-  error?: { code: number; message: string };
+  error?: { code: number; message: string; data?: unknown };
 };
 type ToolReply = { content: { type: string; text: string }[]; isError?: boolean };
 
@@ -41,7 +47,7 @@ function converse(
     const timer = setTimeout(() => {
       child.kill();
       reject(new Error(`The server did not answer in time. stdout: ${stdout} stderr: ${stderr}`));
-    }, 10_000);
+    }, ANSWER_LIMIT_MS);
     child.stdout.on('data', (chunk: Buffer) => {
       stdout += chunk.toString();
       if (stdout.split('\n').filter(Boolean).length >= expected) child.stdin.end();
@@ -85,7 +91,13 @@ describe('the stdio server', () => {
   it('identifies itself and tells the agent when to use it', async () => {
     const { replies } = await converse(handshake);
     const result = reply(replies, 1)?.result;
-    expect(result?.serverInfo).toEqual({ name: 'swipeui', version: SERVER_VERSION });
+    expect(result?.serverInfo).toEqual(SERVER_INFO);
+    expect(SERVER_INFO).toMatchObject({ name: 'swipeui', version: SERVER_VERSION });
+    // The lists are fixed for a release, so the server doesn't promise to announce changes.
+    expect(result?.capabilities).toEqual({
+      tools: { listChanged: false },
+      prompts: { listChanged: false },
+    });
     expect(result?.instructions).toBe(SERVER_INSTRUCTIONS);
     expect(SERVER_INSTRUCTIONS).toMatch(/call get_skill with no arguments/);
     expect(SERVER_INSTRUCTIONS).toMatch(/read-only/);
@@ -254,6 +266,93 @@ describe('the stdio server', () => {
     for (const line of stdout.split('\n').filter(Boolean)) {
       expect(JSON.parse(line)).toMatchObject({ jsonrpc: '2.0' });
     }
+  });
+});
+
+/** A request on protocol revision 2026-07-28: no handshake, the version and client on every call. */
+const modern = (id: number, method: string, params: object = {}, version = '2026-07-28') => ({
+  id,
+  method,
+  params: {
+    ...params,
+    _meta: {
+      'io.modelcontextprotocol/protocolVersion': version,
+      'io.modelcontextprotocol/clientInfo': { name: 'swipeui-test', version: '0.0.0' },
+      'io.modelcontextprotocol/clientCapabilities': {},
+    },
+  },
+});
+
+describe('the protocol revisions over stdio', () => {
+  it('serves 2026-07-28: discovery, both lists, a tool and a prompt, without a handshake', async () => {
+    const { replies, stderr } = await converse([
+      modern(1, 'server/discover'),
+      modern(2, 'tools/list'),
+      modern(3, 'prompts/list'),
+      modern(4, 'tools/call', { name: 'get_skill', arguments: { file: 'house-style' } }),
+      modern(5, 'prompts/get', { name: 'review', arguments: { path: 'src' } }),
+    ]);
+    const discovered = reply(replies, 1)?.result;
+    expect(discovered?.supportedVersions).toEqual(['2026-07-28']);
+    expect(discovered?.instructions).toBe(SERVER_INSTRUCTIONS);
+    expect(reply(replies, 2)?.result?.tools).toHaveLength(TOOLS.length);
+    expect(reply(replies, 3)?.result?.prompts).toHaveLength(PROMPTS.length);
+    // Discovery and the lists are the same for everyone and fixed for a release: cached an hour.
+    for (const id of [1, 2, 3])
+      expect(reply(replies, id)?.result, `reply ${id}`).toMatchObject({
+        ttlMs: 3_600_000,
+        cacheScope: 'public',
+      });
+    expect(tool(replies, 4)?.content[1]?.text).toBe(
+      readFileSync(path.join(skillRoot, 'references/house-style.md'), 'utf8'),
+    );
+    expect(reply(replies, 5)?.result?.messages).toHaveLength(1);
+    for (const { result } of replies) {
+      expect(result?.resultType).toBe('complete');
+      expect(result?._meta).toEqual({ 'io.modelcontextprotocol/serverInfo': SERVER_INFO });
+    }
+    expect(stderr).toBe('');
+  });
+
+  // 2026-07-28 has no handshake, so a client that offers it in one gets the newest that has.
+  it.each([
+    ['2024-11-05', '2024-11-05'],
+    ['2025-03-26', '2025-03-26'],
+    ['2025-06-18', '2025-06-18'],
+    ['2025-11-25', '2025-11-25'],
+    ['2026-07-28', '2025-11-25'],
+  ])('answers a handshake that offers %s with %s', async (offered, answered) => {
+    const [hello] = handshake;
+    const { replies } = await converse([
+      { ...hello, params: { ...hello?.params, protocolVersion: offered } },
+      { method: 'notifications/initialized' },
+      { id: 2, method: 'tools/list', params: {} },
+    ]);
+    expect(reply(replies, 1)?.result?.protocolVersion).toBe(answered);
+    const list = reply(replies, 2)?.result;
+    expect(list?.tools).toHaveLength(TOOLS.length);
+    // Fields of the newer revision never reach an older client.
+    expect(list).not.toHaveProperty('ttlMs');
+    expect(list).not.toHaveProperty('resultType');
+  });
+
+  it('lets a client ask about 2026-07-28 first and then shake hands on 2025-06-18', async () => {
+    const { replies } = await converse([
+      modern(9, 'server/discover'),
+      ...handshake,
+      { id: 2, method: 'tools/list', params: {} },
+    ]);
+    expect(reply(replies, 9)?.result?.supportedVersions).toEqual(['2026-07-28']);
+    expect(reply(replies, 1)?.result?.protocolVersion).toBe('2025-06-18');
+    expect(reply(replies, 2)?.result?.tools).toHaveLength(TOOLS.length);
+  });
+
+  it('names what it supports when a client asks for a revision it does not know', async () => {
+    const { replies } = await converse([modern(1, 'tools/list', {}, '2099-01-01')]);
+    expect(reply(replies, 1)?.error).toMatchObject({
+      code: -32022,
+      data: { supported: ['2026-07-28'], requested: '2099-01-01' },
+    });
   });
 });
 

@@ -1,4 +1,4 @@
-// swipeui:morph-select@1.1.2
+// swipeui:morph-select@1.1.3
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentRef } from 'react';
 import {
@@ -441,11 +441,11 @@ export function MorphSelect<T extends string>({
       className="absolute left-0 top-0 right-0 bottom-0"
       pointerEvents="box-none"
       onLayout={measureLayer}
-      onKeyDown={
-        ((event: SelectionKeyEvent) => {
+      {...({
+        onKeyDown: (event: SelectionKeyEvent) => {
           if (keyOf(event) === 'Escape') close();
-        }) as never
-      }
+        },
+      } as object)}
     >
       {/* A tap outside closes. */}
       <NativePressable

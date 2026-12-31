@@ -26,6 +26,20 @@ const DESIGN_FILES = {
     path: 'INSTRUCTIONS.md',
     summary: 'Short always-on rules to paste into AGENTS.md, CLAUDE.md or editor rules',
   },
+  foundations: {
+    path: 'references/foundations.md',
+    summary:
+      'What to settle before any component: the order, the sheet, and numbers for gaps, side margins, edges and corners',
+  },
+  'type-and-colour': {
+    path: 'references/type-and-colour.md',
+    summary: 'Faces, text sizes by job, where the one bright colour goes, dark mode and contrast',
+  },
+  refine: {
+    path: 'references/refine.md',
+    summary:
+      'Making a plain screen look finished: the passes, plain parts and what they become, twelve checks and an example',
+  },
   composition: {
     path: 'references/composition.md',
     summary:
@@ -77,6 +91,16 @@ const DESIGN_FILES = {
     path: 'references/effects.md',
     summary:
       'Confetti and snowfall over a screen: one effect per moment, how to fire it and what it costs',
+  },
+  'icon-effects': {
+    path: 'references/icon-effects.md',
+    summary:
+      'Icons that perform when tapped: when to use one, which effect for which job, and how to wire it',
+  },
+  island: {
+    path: 'references/island.md',
+    summary:
+      "The iPhone's Dynamic Island: setting it up once, the rules all the Island components share, and which one fits which job",
   },
   profile: {
     path: 'references/profile.md',

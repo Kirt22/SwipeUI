@@ -3,12 +3,14 @@ import { catalogue, items } from './test/fixtures.ts';
 import { CliError } from './errors.ts';
 import { formatCommand, installCommands } from './install.ts';
 import {
+  isOlderVersion,
   itemNotes,
   parseItemArgument,
   planDependencies,
   planItemFiles,
   resolveItems,
   rewriteItemImports,
+  skippedNotes,
 } from './items.ts';
 
 const fetchItem = async (name: string) => {
@@ -99,7 +101,24 @@ describe('planItemFiles', () => {
     expect(skipped?.action).toBe('skip');
     expect(skipped?.detail).toContain('--overwrite');
     expect(skipped?.content).toBeUndefined();
+    expect(skipped?.outdated).toBeUndefined();
+    expect(skippedNotes(planItemFiles([button], project, edited, { overwrite: false }))).toEqual([
+      '1 file was left as it was because it differs from the registry. Use --overwrite to replace it.',
+    ]);
     expect(planItemFiles([button], project, edited, { overwrite: true })[0]?.action).toBe('update');
+  });
+
+  it('names the items that are an older version here, with the command that updates them', () => {
+    const older = (first?.content ?? '').replace('button@1.0.0', 'button@0.9.12');
+    const changes = planItemFiles([button], project, new Map([[first?.path ?? '', older]]), {
+      overwrite: false,
+    });
+    expect(changes[0]?.outdated).toEqual({ name: 'button', installed: '0.9.12', latest: '1.0.0' });
+    expect(skippedNotes(changes)[1]).toBe(
+      'Older versions here: button 0.9.12 (1.0.0 is out). What you add may need the newer ones. To update, which replaces any edits: npx @swipeui/cli add button --overwrite',
+    );
+    expect(isOlderVersion('1.10.0', '1.9.3')).toBe(false);
+    expect(isOlderVersion('1.9.3', '1.10.0')).toBe(true);
   });
 });
 
@@ -138,7 +157,9 @@ describe('dependencies', () => {
 
   it('notes items that need a development build and new native packages', () => {
     const plan = planDependencies(resolved, {});
-    expect(itemNotes(resolved, plan, 'expo')).toEqual([
+    const expo = { kind: 'expo', dependencies: { expo: '~58.0.16' }, expoSdk: 58 } as const;
+    const bare = { kind: 'bare', dependencies: { expo: '~58.0.16' }, expoSdk: 58 } as const;
+    expect(itemNotes(resolved, plan, expo, true)).toEqual([
       'button needs a development build; it doesn’t run in Expo Go.',
       'New native package (expo-haptics): if you use a development build, rebuild it (npx expo run:ios, npx expo run:android).',
     ]);
@@ -146,11 +167,47 @@ describe('dependencies', () => {
       'expo-haptics': '1',
       'class-variance-authority': '1',
     });
-    expect(itemNotes(resolved, installed, 'expo')).toEqual([
+    expect(itemNotes(resolved, installed, expo, true)).toEqual([
       'button needs a development build; it doesn’t run in Expo Go.',
     ]);
-    expect(itemNotes(resolved, plan, 'bare')).toEqual([
+    expect(itemNotes(resolved, plan, bare, true)).toEqual([
       'New native package (expo-haptics): run pod install in ios/, then rebuild the app.',
+    ]);
+  });
+
+  it('names the items that need a newer Expo SDK than the project has', () => {
+    const [button] = resolved;
+    if (!button) throw new Error('fixture item is missing');
+    const newer = { ...button, meta: { ...button.meta, minExpoSdk: 58, needsDevBuild: false } };
+    const notes = (expoSdk: number | undefined) =>
+      itemNotes(
+        [newer],
+        { dependencies: [], devDependencies: [] },
+        { kind: 'expo', dependencies: {}, expoSdk },
+        true,
+      );
+    expect(notes(57)).toEqual([
+      'button needs Expo SDK 58 or later, and this project is on SDK 57. Upgrade Expo first: it wasn’t made for SDK 57.',
+    ]);
+    expect(notes(58)).toEqual([]);
+    expect(notes(undefined)).toEqual([]);
+  });
+
+  it('tells a bare app what the new packages need: the Babel plugin and Expo modules', () => {
+    const plan = {
+      dependencies: ['react-native-reanimated', 'react-native-worklets', 'expo-haptics'],
+      devDependencies: [],
+    };
+    const notes = itemNotes(
+      [],
+      plan,
+      { kind: 'bare', dependencies: {}, expoSdk: undefined },
+      false,
+    );
+    expect(notes).toEqual([
+      expect.stringContaining('run pod install in ios/'),
+      expect.stringContaining("add 'react-native-worklets/plugin' as the last entry"),
+      "expo-haptics needs Expo modules, which this app doesn't have: npx install-expo-modules@latest",
     ]);
   });
 });

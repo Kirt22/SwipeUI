@@ -1,8 +1,12 @@
+import { RegistryError } from '@repo/registry-core';
+import type { RegistryClient } from '@repo/registry-core';
 import type { Env } from '@repo/project-core/env';
 import type { ConfigEdit } from '@repo/project-core/config-files';
+import { CliError } from '@repo/project-core/errors';
 import { formatCommand } from '@repo/project-core/install';
 import type { Command } from '@repo/project-core/install';
 import type { FileChange } from '@repo/project-core/items';
+import { requirePreset } from '@repo/project-core/theme-file';
 import { runCommand } from '../io/exec.ts';
 import { writeFiles } from '../io/fs.ts';
 import type { Output } from '../io/output.ts';
@@ -73,4 +77,18 @@ export function dependencyLines(commands: readonly Command[]) {
     const tool = [file, ...args.slice(0, args.length - packages.length)].join(' ');
     return `↓ ${packages.join(' ')}   (${tool})`;
   });
+}
+
+/** A theme preset by its short name. An unknown one points at the presets, not at the items. */
+export async function fetchPreset(client: RegistryClient, name: string) {
+  const item = await client.getItem(`theme-${name}`).catch((error: unknown) => {
+    if (error instanceof RegistryError && ['not-found', 'invalid-name'].includes(error.code))
+      throw new CliError(
+        error.code,
+        `"${name}" isn't a theme preset.`,
+        'Run `npx @swipeui/cli theme list` to see every preset.',
+      );
+    throw error;
+  });
+  return requirePreset(item);
 }

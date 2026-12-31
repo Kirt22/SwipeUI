@@ -71,6 +71,14 @@ export function runChecks(
     );
   } else if (SUPPORTED_EXPO_SDKS.includes(project.expoSdk)) {
     checks.push(ok('expo-sdk', `Expo SDK ${project.expoSdk} (supported: ${supported})`));
+  } else if (project.expoSdk > Math.max(...SUPPORTED_EXPO_SDKS)) {
+    checks.push(
+      warn(
+        'expo-sdk',
+        `Expo SDK ${project.expoSdk} is newer than the SDKs this CLI was tested with (${supported}).`,
+        'Run npx @swipeui/cli@latest doctor to see whether a newer CLI supports it. Until then, items may need changes.',
+      ),
+    );
   } else {
     const latest = Math.max(...SUPPORTED_EXPO_SDKS);
     checks.push(
@@ -163,10 +171,8 @@ export function runChecks(
           const theme = inspectTheme(themeCss);
           const variants = theme.variants;
           const all = new Set([...variants.values()].flatMap((values) => Object.keys(values)));
-          const incomplete =
-            !variants.has('light') ||
-            !variants.has('dark') ||
-            [...variants.values()].some((values) => {
+          const incomplete = [...variants]
+            .filter(([, values]) => {
               const missing = missingTokens(
                 Object.keys(values)
                   .map((key) => `--${key}: present;`)
@@ -181,13 +187,33 @@ export function runChecks(
                   missing.extra.length >
                   0
               );
-            });
+            })
+            .map(([name]) => name);
+          // `init` completes the base theme only; an extra preset is completed by adding it again.
+          const presets = [
+            ...new Set(
+              incomplete
+                .filter((name) => theme.extras.includes(name))
+                .map((name) => name.replace(/-(?:light|dark)$/, '')),
+            ),
+          ];
+          const base =
+            !variants.has('light') ||
+            !variants.has('dark') ||
+            incomplete.some((name) => !theme.extras.includes(name));
           checks.push(
-            incomplete
+            base || presets.length > 0
               ? problem(
                   'theme-variants',
-                  'Theme variants have incomplete variable sets.',
-                  'npx @swipeui/cli init',
+                  incomplete.length > 0
+                    ? `Theme variants have incomplete variable sets: ${incomplete.join(', ')}.`
+                    : 'The theme needs both a light and a dark variant.',
+                  [
+                    ...(base ? ['npx @swipeui/cli init'] : []),
+                    ...(presets.length > 0
+                      ? [`npx @swipeui/cli theme add ${presets.join(' ')}`]
+                      : []),
+                  ].join(' && '),
                 )
               : ok('theme-variants', 'Complete variable sets in every theme'),
           );

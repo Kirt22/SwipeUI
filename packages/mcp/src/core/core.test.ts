@@ -77,6 +77,17 @@ describe('search', () => {
     expect(terms('Toggles for the settings')).toEqual(['toggle', 'setting']);
   });
 
+  it('reads a word and its plural as one', () => {
+    for (const [one, many] of [
+      ['story', 'stories'],
+      ['category', 'categories'],
+      ['movie', 'movies'],
+      ['pie', 'pies'],
+      ['toggle', 'toggles'],
+    ] as const)
+      expect(terms(many), many).toEqual(terms(one));
+  });
+
   it('ranks the exact name first and is deterministic', () => {
     const first = searchItems(richCatalogue.items, 'button');
     expect(first[0]?.item.name).toBe('button');

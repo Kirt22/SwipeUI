@@ -1,4 +1,4 @@
-// swipeui:progress@3.1.0
+// swipeui:progress@3.2.0
 import { useState } from 'react';
 import { View } from 'react-native';
 import type { LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native';
@@ -45,6 +45,12 @@ export type ProgressProps = {
    * @default true
    */
   seasonal?: boolean;
+  /**
+   * Classes merged over the filled part of the linear and segmented shapes, such as `bg-chart-1`
+   * for a data colour. It doesn't reach the circular arc, which is always the primary colour, or
+   * the rainbow that plays over a finished segmented bar.
+   */
+  fillClassName?: string;
   /** Root classes. */
   className?: string;
   /** Native layout escape hatch. */
@@ -60,11 +66,13 @@ function Segment({
   complete,
   colors,
   pulse,
+  fillClassName,
 }: {
   wave: ReturnType<typeof useMotionValue>;
   complete: boolean;
   colors: string[];
   pulse: boolean;
+  fillClassName?: string;
   index: number;
   count: number;
   progress: ReturnType<typeof useMotionValue>;
@@ -81,7 +89,7 @@ function Segment({
   });
   return (
     <View className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
-      <Animated.View className="h-full rounded-full bg-primary" style={fill} />
+      <Animated.View className={cn('h-full rounded-full bg-primary', fillClassName)} style={fill} />
       {complete ? (
         <Animated.View className="absolute inset-0 rounded-full" style={rainbow} />
       ) : null}
@@ -102,6 +110,7 @@ export function Progress({
   showValue,
   motion,
   seasonal = true,
+  fillClassName,
   className,
   style,
   testID,
@@ -183,6 +192,7 @@ export function Progress({
               complete={clamped === 1 && completionEffect && !reduced}
               colors={rainbowColors}
               pulse={completionPulse}
+              fillClassName={fillClassName}
             />
           ))}
         </View>
@@ -197,7 +207,11 @@ export function Progress({
             : null)}
         >
           <Animated.View
-            className={cn('h-full rounded-full bg-primary', decoration && 'overflow-hidden')}
+            className={cn(
+              'h-full rounded-full bg-primary',
+              fillClassName,
+              decoration && 'overflow-hidden',
+            )}
             style={fill}
           >
             {decoration && trackWidth > 0 ? (

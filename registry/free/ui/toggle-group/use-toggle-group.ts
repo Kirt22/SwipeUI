@@ -1,4 +1,4 @@
-// swipeui:toggle-group@1.0.1
+// swipeui:toggle-group@1.0.2
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentRef } from 'react';
 import type { View } from 'react-native';

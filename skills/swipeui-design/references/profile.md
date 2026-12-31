@@ -17,11 +17,11 @@ If a request contradicts the recorded profile ("make this one screen dense" in a
 
 All three are plain files committed to the user's repository, so changes show up in review.
 
-| File                      | What it holds                                                                                         |
-| ------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `DESIGN.md`               | Tokens, type, spacing and the reasons behind them, in prose and tables, in the open DESIGN.md format  |
-| `.swipeui/profile.json`   | The machine-readable profile (below)                                                                  |
-| `.swipeui/generated.json` | Which files the skill generated, from which items and variants, at which commit. Used only by `learn` |
+| File                      | What it holds                                                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DESIGN.md`               | Tokens, type, spacing, the finished screens' [sheet](foundations.md#the-sheet) and the reasons, in prose and tables, in the open DESIGN.md format |
+| `.swipeui/profile.json`   | The machine-readable profile (below)                                                                                                              |
+| `.swipeui/generated.json` | Which files the skill generated, from which items and variants, at which commit. Used only by `learn`                                             |
 
 `.swipeui/profile.json`:
 
@@ -37,7 +37,7 @@ All three are plain files committed to the user's repository, so changes show up
   },
   "navigation": {
     "tabBar": "native-tabs-preset",
-    "header": "native-large-title",
+    "header": "header-search",
     "sheet": "sheet"
   },
   "preferredVariants": { "paywall": "paywall-plan-picker" },

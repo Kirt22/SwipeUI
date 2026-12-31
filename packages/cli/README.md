@@ -33,10 +33,10 @@ Options: `--cwd <path>`, `-y, --yes` (no prompt), `--dry-run` (show the plan, ch
 - Imports between SwipeUI files use your tsconfig alias (such as `@/`) in Expo projects. In apps started with the React Native CLI, whose Metro doesn't read tsconfig paths, they are relative.
 - Packages install with `npx expo install` when your project depends on `expo`, so versions match your SDK, and with your package manager otherwise.
 - `init` only adds theme tokens that are missing, so your values always win. It recognises shadcn-style tokens and derives the SwipeUI extras from them; when another component library already defines theme variables, it maps the SwipeUI tokens onto them.
-- If you've edited a file, `add` leaves it alone and tells you; `--overwrite` replaces it.
+- If a file differs from the registry, because you edited it or a newer version is out, `add` leaves it alone and tells you; `--overwrite` replaces it.
 - TypeScript learns `className` from `uniwind-types.d.ts`, which Uniwind writes when Metro starts. When that file is missing, `init` writes it with your project's Uniwind (`uniwind generate-artifacts`), so a typecheck works before Metro has run.
 
-The registry is shadcn-compatible, so `npx shadcn add @swipeui/button` also works with the `components.json` that `init` writes. shadcn removes the version line, though, so prefer this CLI.
+Use this CLI rather than `npx shadcn add`. The registry is in shadcn's format, so the shadcn CLI can read it with the `components.json` that `init` writes, but in an Expo app it removes the version line, asks whether to overwrite `cn.ts`, and installs native packages without matching them to your Expo SDK. After that, the next `shadcn add` can fail on a version conflict.
 
 ## Agent skills
 
@@ -59,15 +59,23 @@ npx @swipeui/cli skills add swipeui-design   # only the ones you name
   "ok": true,
   "command": "add",
   "dryRun": false,
-  "project": { "kind": "expo" },
+  "project": {
+    "kind": "expo",
+    "expoSdk": 58,
+    "reactNative": "0.88.2",
+    "packageManager": "npm",
+    "importStyle": "alias",
+    "componentsDir": "src/components/swipeui"
+  },
   "files": [{ "path": "src/components/swipeui/ui/button.tsx", "action": "create" }],
   "dependencies": { "installed": ["expo-haptics"], "command": "npx expo install expo-haptics" },
   "notes": [],
-  "nextSteps": []
+  "nextSteps": [],
+  "items": [{ "name": "button", "version": "2.5.0" }]
 }
 ```
 
-File actions are `create`, `update`, `skip` and `unchanged`. Errors look like `{ "ok": false, "command": "add", "error": { "code": "not-found", "message": "…", "fix": "…" } }`. Exit codes: 0 success, 1 error, 2 when `doctor` finds problems.
+Some commands add fields of their own, such as `checks` for `doctor`. File actions are `create`, `update`, `skip` and `unchanged`. Errors look like `{ "ok": false, "command": "add", "error": { "code": "not-found", "message": "…", "fix": "…" } }`. Exit codes: 0 success, 1 error, 2 when `doctor` finds problems.
 
 ## Environment
 

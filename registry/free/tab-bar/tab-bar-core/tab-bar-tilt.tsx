@@ -1,4 +1,4 @@
-// swipeui:tab-bar-core@1.7.1
+// swipeui:tab-bar-core@1.8.0
 import { useMotion } from '@/components/swipeui/lib/motion';
 import type { MotionOverride } from '@/components/swipeui/lib/motion';
 import { useEffect, useMemo, useReducer, useState, useSyncExternalStore } from 'react';
